@@ -155,11 +155,16 @@
   #valSeg { flex-wrap: wrap; max-width: 100%; } #valSeg button { flex: 0 1 auto; }
   pre.rules { max-width: 100%; overflow-x: auto; } #rulesCard { min-width: 0; }
   @media (max-width: 1000px) { .form-grid { grid-template-columns: minmax(0, 1fr) !important; } }   /* tablets: side cards go under the tabs */
-  @media (min-width: 701px) and (max-width: 1180px) { #kitList .kit-top { grid-template-columns: 46px auto minmax(0, 1fr) 64px; grid-template-areas: 'name name name del' 'pic own type qty'; } #kitList .kit-top .k-name { grid-area: name; } #kitList .kit-top .k-del { grid-area: del; justify-self: end; } #kitList .kit-top .k-pic { grid-area: pic; } #kitList .kit-top .kownt { grid-area: own; } #kitList .kit-top .k-type { grid-area: type; } #kitList .kit-top .k-qty { grid-area: qty; } }
-  @media (min-width: 701px) and (max-width: 1100px) { .main table.list { display: block; max-width: 100%; overflow-x: auto; } }   /* tablets: wide tables scroll in place (phones already do) */
+  </style>
+<style class="kbl-wide" media="(min-width: 701px) and (max-width: 1180px)" data-q="(min-width: 701px) and (max-width: 1180px)"> #kitList .kit-top { grid-template-columns: 46px auto minmax(0, 1fr) 64px; grid-template-areas: 'name name name del' 'pic own type qty'; } #kitList .kit-top .k-name { grid-area: name; } #kitList .kit-top .k-del { grid-area: del; justify-self: end; } #kitList .kit-top .k-pic { grid-area: pic; } #kitList .kit-top .kownt { grid-area: own; } #kitList .kit-top .k-type { grid-area: type; } #kitList .kit-top .k-qty { grid-area: qty; } </style>
+<style>
+  </style>
+<style class="kbl-wide" media="(min-width: 701px) and (max-width: 1100px)" data-q="(min-width: 701px) and (max-width: 1100px)"> .main table.list { display: block; max-width: 100%; overflow-x: auto; } </style>
+<style>   /* tablets: wide tables scroll in place (phones already do) */
   .side-card .select, .side-card select { width: 100%; } .side-card .btnrow .select, .side-card .stools .select { width: auto; }
   .costwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; } .costtbl td:not(.num) { overflow-wrap: anywhere; }
-  @media (max-width: 700px) {
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)">
     /* phones: each row of the paid / retail table is a small block: the item on one line, then Paid · Retail · Difference with their names */
     .costtbl, .costtbl tbody, .costtbl tfoot { display: block; } .costtbl thead { display: none; }
     .costtbl tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 10px; padding: 8px 0; border-bottom: var(--bw) var(--bs) var(--line); }
@@ -174,7 +179,8 @@
     .pagehead .tools:has([data-addmenu]) > [data-addmenu], .pagehead .tools:has([data-addmenu]) > #addMenuWrap, .pagehead .tools:has([data-addmenu]) > .addwrap { order: -2; flex: 1 1 100%; justify-content: center; }
     .pagehead .tools:has([data-addmenu]) > select[aria-label="Sort"], .pagehead .tools:has([data-addmenu]) > select[data-listfilter] { order: -1; flex: 1 1 40%; min-width: 0; }
     .pagehead .tools:has([data-addmenu]) > #btnSelect, .pagehead .tools:has([data-addmenu]) > .hmenu { flex: 1 1 0; } .pagehead .tools:has([data-addmenu]) > .hmenu > .hmb { width: 100%; justify-content: center; } .pagehead .tools:has([data-addmenu]) > #btnSelect { justify-content: center; }
-  }
+  </style>
+<style>
   #rbCard [hidden] { display: none !important; }
   .mp-card { margin-top: 18px; padding-top: 14px; border-top: var(--bw) var(--bs) var(--line); }
   .mp-list { display: grid; gap: 0; border: var(--bw) var(--bs) var(--line-2); border-radius: var(--radius-s); overflow: hidden; font-size: 13px; }
@@ -182,7 +188,9 @@
   .mp-row:first-child { border-top: 0; } .mp-row.mp-first { background: var(--bg-2); } .mp-row.mp-tot { background: var(--bg-2); }
   .mp-n { color: var(--text-3); font-variant-numeric: tabular-nums; } .mp-p, .mp-c { text-align: right; font-variant-numeric: tabular-nums; } .mp-a { text-align: right; } .mp-a .sub { font-size: 11.5px; margin: 0; }
   .mp-s { overflow-wrap: anywhere; } .mp-x { color: var(--bad-text); }
-  @media (max-width: 700px) { .mp-row { grid-template-columns: 22px minmax(0, 1fr) auto; } .mp-d { grid-column: 2; } .mp-s { grid-column: 2 / -1; } .mp-c { grid-column: 2; text-align: left; } .mp-p { grid-column: 3; grid-row: 1; } .mp-a { grid-column: 2 / -1; text-align: left; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .mp-row { grid-template-columns: 22px minmax(0, 1fr) auto; } .mp-d { grid-column: 2; } .mp-s { grid-column: 2 / -1; } .mp-c { grid-column: 2; text-align: left; } .mp-p { grid-column: 3; grid-row: 1; } .mp-a { grid-column: 2 / -1; text-align: left; } </style>
+<style>
   .mp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; } .mp-grid > label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-2); } .mp-grid > .wide { grid-column: 1 / -1; }
   @media (max-width: 600px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
   .mp-totline { margin: 12px 0 0; }
@@ -201,7 +209,9 @@
   .rcpt-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: var(--bw) var(--bs) var(--line); color: var(--text); } .rcpt-row:last-child { border-bottom: 0; }
   .rcpt-ic { font-size: 20px; } .rcpt-main { min-width: 0; overflow-wrap: anywhere; } .rcpt-btns { display: flex; gap: 6px; } .rcpt-btns .btn { padding: 5px 10px; }
   .rcpt-mini { margin-top: 6px; } pre.rcpttext { white-space: pre-wrap; max-height: 60vh; overflow: auto; font-size: 12px; background: var(--bg-2); padding: 12px; border-radius: var(--radius-s); }
-  @media (max-width: 700px) { .rb-sel { grid-template-columns: 1fr; } .rcpt-row { grid-template-columns: auto minmax(0, 1fr); } .rcpt-btns { grid-column: 1 / -1; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .rb-sel { grid-template-columns: 1fr; } .rcpt-row { grid-template-columns: auto minmax(0, 1fr); } .rcpt-btns { grid-column: 1 / -1; } </style>
+<style>
   .pw-card { max-width: 900px; width: 100%; } .pw-tabs { margin: 4px 0 12px; } .pw-panel > .side-card { margin: 0; border: 0; padding: 0; background: none; box-shadow: none; }
   #picWin [data-openpics] { display: none; } .pw-kits { display: grid; gap: 8px; } .pw-kit { display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: center; padding: 8px; border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-s); }
   .pw-kit.pw-not { border-style: dashed; } .pw-kit.pw-not .pw-kimg img { filter: grayscale(1) brightness(.8); opacity: .6; } .pw-kimg { width: 96px; height: 72px; border-radius: 8px; overflow: hidden; background: var(--bg-2); display: grid; place-items: center; }
@@ -209,7 +219,9 @@
   .pw-frame { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 16px; align-items: start; } .pw-fbox { aspect-ratio: 4 / 3; border-radius: var(--radius-s); overflow: hidden; background: var(--bg-2); }
   .pw-fbox img { width: 100%; height: 100%; display: block; } .pw-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); } .pw-row span { color: var(--text-2); }
   .pw-sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1px solid var(--line-2); }
-  @media (max-width: 700px) { .pw-kit { grid-template-columns: 72px 1fr; } .pw-kimg { width: 72px; height: 54px; } .pw-kbtns { grid-column: 1 / -1; justify-content: flex-start; } .pw-frame { grid-template-columns: 1fr; } .pw-tabs { overflow-x: auto; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .pw-kit { grid-template-columns: 72px 1fr; } .pw-kimg { width: 72px; height: 54px; } .pw-kbtns { grid-column: 1 / -1; justify-content: flex-start; } .pw-frame { grid-template-columns: 1fr; } .pw-tabs { overflow-x: auto; } </style>
+<style>
   .hpop .hitem { width: 100%; justify-content: flex-start; text-align: left; margin: 0; } .hpop button.hitem:not(.seg) { border-color: transparent; background: transparent; } .hpop button.hitem:not(.seg):hover { background: var(--bg-2); } .hpop select.hitem { width: 100%; } .hpop .seg.hitem { display: flex; }
   .addmenu { position: absolute; z-index: 60; padding: 6px; display: grid; gap: 2px; box-shadow: 0 12px 32px rgba(0,0,0,.35); } .addmenu a { display: grid; gap: 2px; padding: 9px 10px; border-radius: var(--radius-s); color: var(--text); text-decoration: none; } .addmenu a:hover, .addmenu a:focus-visible { background: var(--bg-2); } .addmenu a span { font-size: 12.5px; color: var(--text-2); }
   .k-pic { width: 46px; height: 36px; padding: 0; border-radius: 6px; border: var(--bw) var(--bs) var(--line-2); background: var(--bg); color: var(--text-3); cursor: pointer; overflow: hidden; display: grid; place-items: center; font-size: 15px; } .k-pic img { width: 100%; height: 100%; object-fit: cover; display: block; } .k-pic:hover { border-color: var(--kc); }
@@ -311,7 +323,9 @@
   .calc .tot b { font-size: 22px; color: var(--accent); }
   #helpFab { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 40px; height: 40px; border-radius: 50%; border: var(--bw) var(--bs) var(--line); background: var(--bg-1); color: var(--text-2); font-weight: 700; font-size: 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
   #helpFab:hover { color: var(--text); border-color: var(--accent); }
-  @media (max-width: 700px) { #helpFab { top: 10px; bottom: auto; right: 12px; width: 34px; height: 34px; font-size: 15px; box-shadow: none; z-index: 60; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> #helpFab { top: 10px; bottom: auto; right: 12px; width: 34px; height: 34px; font-size: 15px; box-shadow: none; z-index: 60; } </style>
+<style>
   .help-a { border-top: var(--bw) var(--bs) var(--line); padding: 8px 0; } .help-a summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; } .help-a summary .sub { font-size: 11.5px; margin: 0; }
   .help-a ol, .help-r ol { margin: 8px 0 8px 18px; padding: 0; line-height: 1.5; font-size: 13.5px; } .help-a li, .help-r li { margin: 3px 0; }
   .help-g h4 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); }
@@ -319,6 +333,8 @@
   .help-q { align-self: flex-end; background: var(--accent); color: var(--on-accent, #0b0d10); padding: 7px 12px; border-radius: 14px 14px 4px 14px; max-width: 80%; font-size: 13.5px; }
   .help-r { align-self: flex-start; background: var(--bg-2); border: var(--bw) var(--bs) var(--line); padding: 10px 14px; border-radius: 14px 14px 14px 4px; max-width: 92%; font-size: 13.5px; }
   .tgtbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border-color: var(--accent); margin-bottom: 14px; }
+  .rdfill-g { border-top: var(--bw) var(--bs) var(--line); padding: 8px 0; } .rdfill-row { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; } .rdfill-row span { overflow-wrap: anywhere; }
+  .kuserow { align-items: flex-start; } .kuse { margin: 2px 0 0; font-size: 12px; } .kuse .chip { font-size: 11px; } .kspread { margin-top: 4px; } .ksp-t td, .ksp-t th { vertical-align: middle; } .ksp-t .money-in { max-width: 130px; margin-left: auto; }
   .readinto { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; } .readinto .sub { margin: 0; font-size: 12px; }
   .pr-up { color: var(--bad-text); font-weight: 650; } .pr-dn { color: var(--ok-text); font-weight: 650; } .pr-eq { color: var(--text-2); }
   .vsret { grid-column: 1 / -1; padding: 10px 14px; border-radius: var(--radius-s); background: var(--bg-2); border: var(--bw) var(--bs) var(--line); font-size: 13px; color: var(--text-2); }
@@ -344,7 +360,9 @@
   .rc-amt .input { width: 100%; box-sizing: border-box; } .rc-del { padding: 6px 10px; }
   .rc-to { display: flex; flex-wrap: wrap; gap: 6px; } .rc-to .select, .rc-to .input { padding: 7px 9px; font-size: 13px; min-width: 0; max-width: 100%; } .rc-to .rc-item, .rc-to .rc-name { flex: 1 1 220px; width: 0; } .rc-to .rc-kit { flex: 0 1 200px; }
   .rc-calc { font-size: 12.5px; color: var(--text-2); line-height: 1.5; } .rc-rep { display: block; margin-top: 4px; color: var(--warn); } .rc-done { margin: 0 0 14px; padding-left: 18px; line-height: 1.9; }
-  @media (max-width: 700px) { .rc-head { grid-template-columns: 1fr 1fr; } .rc-top { grid-template-columns: minmax(0, 1fr) 96px auto; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .rc-head { grid-template-columns: 1fr 1fr; } .rc-top { grid-template-columns: minmax(0, 1fr) 96px auto; } </style>
+<style>
   .use-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; } .use-tools .input { flex: 1 1 220px; min-width: 0; padding: 7px 10px; }
   .use-list { max-height: 420px; overflow: auto; border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-s); }
   .use-list a { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 8px 12px; text-decoration: none; color: inherit; border-bottom: 1px solid var(--line); } .use-list a:last-child { border-bottom: 0; } .use-list a:hover { background: var(--surface-2); }
@@ -354,7 +372,8 @@
   .boxbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; font-size: 12.5px; color: var(--text-2); } .boxbar span { flex: 1 1 100%; } .boxbar .lnk { background: none; border: 0; cursor: pointer; font: inherit; padding: 0; }
   .boxmove { display: flex; gap: 6px; justify-content: flex-end; margin: -4px 0 8px; } .boxmove .btn { padding: 2px 10px; } .arranging > .card { outline: 1.5px dashed var(--line-2); outline-offset: 2px; }
   #galSize { display: none; }
-  @media (min-width: 701px) { #galSize { display: inline-block; }
+  </style>
+<style class="kbl-wide" media="(min-width: 701px)" data-q="(min-width: 701px)"> #galSize { display: inline-block; }
     #view[data-gal="xs"] .gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } #view[data-gal="xs"] .kcard .meta { padding: 8px 10px 10px; } #view[data-gal="xs"] .kcard .meta b { font-size: 13px; } #view[data-gal="xs"] .kcard .meta span { font-size: 11.5px; }
     #view[data-gal="s"] .gallery { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; } #view[data-gal="s"] .kcard .meta b { font-size: 14px; }
     #view[data-gal="l"] .gallery { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
@@ -362,7 +381,8 @@
     #view[data-gal="wide"] .gallery { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; } #view[data-gal="wide"] .kcard .ph { aspect-ratio: 16 / 9; }
     #view[data-gal="wall"] .gallery { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; } #view[data-gal="wall"] .kcard { position: relative; border-radius: var(--radius-s); }
     #view[data-gal="wall"] .kcard .meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 10px 8px; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); pointer-events: none; } #view[data-gal="wall"] .kcard .meta > :not(b) { display: none; }
-    #view[data-gal="wall"] .kcard .meta b { color: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+    #view[data-gal="wall"] .kcard .meta b { color: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } </style>
+<style>
   .rd-urlrow { display: flex; gap: 8px; } .rd-urlrow .input { flex: 1; min-width: 0; }
   .rd-prod { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; } .rd-prod img { width: 120px; height: 90px; object-fit: contain; background: #fff; border-radius: var(--radius-s); }
   .rd-shoptext { font-size: 13px; line-height: 1.6; color: var(--text-2); margin-top: 8px; max-height: 360px; overflow: auto; white-space: normal; }
@@ -387,10 +407,14 @@
   .mgopt.on { border-color: var(--kb); background: color-mix(in srgb, var(--kb) 12%, transparent); } .mgopt input { margin-top: 3px; }
   .mgtag { flex: none; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); width: 72px; padding-top: 2px; } .mgval { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 9em; overflow: auto; }
   .mgfills { display: grid; gap: 4px; font-size: 13px; } .mgfills > div { display: grid; grid-template-columns: 160px 1fr; gap: 10px; } .mgfills > div > span:last-child { overflow-wrap: anywhere; max-height: 4.5em; overflow: hidden; }
-  @media (max-width: 700px) { .mgfills > div { grid-template-columns: 1fr; gap: 0; } .mgtag { width: 62px; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .mgfills > div { grid-template-columns: 1fr; gap: 0; } .mgtag { width: 62px; } </style>
+<style>
   .sp-line { border-top: var(--bw) var(--bs) var(--line); padding: 10px 0; } .sp-line.off .sp-grid { opacity: .45; } .sp-from { display: block; margin: 2px 0 0; font-size: 12px; }
   .sp-grid { display: grid; grid-template-columns: 130px 170px 1fr 130px; gap: 8px; align-items: end; margin-top: 6px; } .sp-inst { grid-column: 1 / -1; } .sp-grid > * { min-width: 0; } .sp-grid .select, .sp-grid .input { width: 100%; min-width: 0; box-sizing: border-box; }
-  @media (max-width: 700px) { .sp-grid { grid-template-columns: 1fr 1fr; } .sp-name { grid-column: 1 / -1; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .sp-grid { grid-template-columns: 1fr 1fr; } .sp-name { grid-column: 1 / -1; } </style>
+<style>
   .sumkits .kno b { color: var(--text-3); font-weight: 500; }
   .pickpic { position: fixed; inset: 0; z-index: 400; background: #0b0d10; color: var(--text); display: flex; flex-direction: column; } .pickpic .pp-stage { flex: 1; }
   body.pp-open { overflow: hidden; }
@@ -411,10 +435,12 @@
   .pp-pal { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; border-top: 1px solid #222; max-height: 132px; overflow-y: auto; } .pp-palh { flex-basis: 100%; margin: 0; font-size: 12px; }
   .pp-pc { display: inline-flex; gap: 6px; align-items: center; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 3px 8px 3px 3px; color: #ddd; font: inherit; font-size: 12px; cursor: pointer; } .pp-pc span { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2); } .pp-pc small { color: #999; } .pp-pc.on { border-color: var(--kc); }
   .pp-sizes[hidden], .pp-nudge[hidden], .pp-strip[hidden] { display: none; }
-  @media (max-width: 700px) { .pp-tools { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 6px 8px; scrollbar-width: none; } .pp-tools > * { flex: none; } .pp-tools .btn, .pp-tools .seg button { padding: 5px 8px; font-size: 12.5px; }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .pp-tools { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 6px 8px; scrollbar-width: none; } .pp-tools > * { flex: none; } .pp-tools .btn, .pp-tools .seg button { padding: 5px 8px; font-size: 12.5px; }
     .pp-pal { flex-wrap: nowrap; overflow-x: auto; max-height: none; padding: 6px 8px; } .pp-pal .pp-pc { flex: none; } .pp-palh { flex-basis: auto; flex: none; max-width: 150px; white-space: normal; }
     .pp-strip { padding: 6px 8px; gap: 6px; } .pp-th { width: 58px; } .pp-th img { width: 52px; height: 39px; } .pp-th span { display: none; }
-    .pp-textip, .pp-tip { display: none; } .pp-texrow { padding: 4px 8px; } .pp-bar { padding: 8px; gap: 8px; flex-wrap: nowrap; } .pp-txt { min-width: 0; } .pp-bar .btn { padding: 8px 10px; } }
+    .pp-textip, .pp-tip { display: none; } .pp-texrow { padding: 4px 8px; } .pp-bar { padding: 8px; gap: 8px; flex-wrap: nowrap; } .pp-txt { min-width: 0; } .pp-bar .btn { padding: 8px 10px; } </style>
+<style>
   .pp-area { position: absolute; border: 2px dashed #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.6); pointer-events: none; }
   .pp-texrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 14px; border-top: 1px solid #222; } .pp-texrow .check { margin: 0; } .pp-sizes { display: flex; gap: 6px; } .pp-sizes .btn { padding: 4px 10px; font-size: 12.5px; } .pp-sizes .btn.on { border-color: var(--kc); color: var(--kc); } .pp-textip { margin: 0; font-size: 11.5px; flex-basis: 100%; }
   .pp-tile { width: 40px; height: 40px; border-radius: 8px; border: 1px solid #444; flex: none; background-size: cover; background-position: center; }
@@ -425,7 +451,9 @@
   .pchip.avown { border-style: dashed; } .avown-list { display: grid; gap: 6px; } .avown-row { display: flex; flex-direction: column; gap: 2px; padding: 8px 11px; border: var(--bw) var(--bs) var(--line); border-radius: 9px; color: var(--text); text-decoration: none; background: var(--bg-2); } .avown-row span { font-size: 12.5px; color: var(--text-3); } .avown-row.me { border-color: var(--kb); } a.avown-row:hover { border-color: var(--kb); }
   .av-g { border-top: var(--bw) var(--bs) var(--line); padding: 10px 0; display: grid; gap: 6px; } .av-gh { display: flex; gap: 6px; } .av-gh .input { flex: 1; }
   .avail + .avail { margin-top: 12px; } .avail .pchip { cursor: default; } .avail-h { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; } .incl { margin: 0; padding-left: 18px; line-height: 1.7; font-size: 13.5px; }
-  @media (max-width: 700px) { .rd-row { grid-template-columns: 1fr; } .rd-img { width: 100%; height: 160px; } .rd-grid .rd-wide { grid-column: 1 / -1; } .rd-prod { grid-template-columns: 80px minmax(0, 1fr); } .rd-prod img { width: 80px; height: 60px; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .rd-row { grid-template-columns: 1fr; } .rd-img { width: 100%; height: 160px; } .rd-grid .rd-wide { grid-column: 1 / -1; } .rd-prod { grid-template-columns: 80px minmax(0, 1fr); } .rd-prod img { width: 80px; height: 60px; } </style>
+<style>
   .drop { border: 1.5px dashed var(--line-2); border-radius: var(--radius-s); padding: 16px 12px; text-align: center; cursor: pointer; display: grid; gap: 4px; background: var(--bg-2); outline: none; }
   .drop b { font-size: 13px; } .drop span { font-size: 11.5px; color: var(--text-3); }
   .drop:hover, .drop:focus-visible, .drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg-2)); }
@@ -472,7 +500,9 @@
   .aadd .select, .aadd .input { padding: 7px 8px; font-size: 12.5px; min-width: 0; }
   .kit { border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-s); padding: 10px; background: var(--bg-2); margin-bottom: 10px; }
   .kit-top { display: grid; grid-template-columns: auto auto 1fr 170px 70px auto; gap: 8px; align-items: center; } .kit-top > * { min-width: 0; }
-  @media (max-width: 700px) { .kit-top { grid-template-columns: 46px auto 1fr 52px; grid-template-areas: 'name name name del' 'pic own type qty'; } .kit-top .k-name { grid-area: name; } .kit-top .k-del { grid-area: del; justify-self: end; } .kit-top .k-pic { grid-area: pic; } .kit-top .kownt { grid-area: own; } .kit-top .k-type { grid-area: type; } .kit-top .k-qty { grid-area: qty; } .kit-grid { grid-template-columns: 1fr 1fr !important; } .kit-grid > * { min-width: 0; } .kit-grid .input, .kit-grid .select { width: 100%; min-width: 0; box-sizing: border-box; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .kit-top { grid-template-columns: 46px auto 1fr 52px; grid-template-areas: 'name name name del' 'pic own type qty'; } .kit-top .k-name { grid-area: name; } .kit-top .k-del { grid-area: del; justify-self: end; } .kit-top .k-pic { grid-area: pic; } .kit-top .kownt { grid-area: own; } .kit-top .k-type { grid-area: type; } .kit-top .k-qty { grid-area: qty; } .kit-grid { grid-template-columns: 1fr 1fr !important; } .kit-grid > * { min-width: 0; } .kit-grid .input, .kit-grid .select { width: 100%; min-width: 0; box-sizing: border-box; } </style>
+<style>
   .kit .bad { border-color: var(--bad) !important; }
   .kit-more summary { cursor: pointer; font-size: 12.5px; color: var(--text-2); margin-top: 8px; }
   .kit-more .k-total { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -572,9 +602,13 @@
   .sumdl { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 6px 14px; margin: 0; font-size: 14px; } .sumdl dt { color: var(--text-3); } .sumdl dd { margin: 0; overflow-wrap: anywhere; }
   .sumkits { display: grid; gap: 6px; } .sumkits div { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; } .sumkits span { color: var(--text-3); text-align: right; }
   .sumsw { display: flex; flex-wrap: wrap; gap: 8px; } .sumsw span { display: flex; align-items: center; gap: 6px; font-size: 13px; } .sumsw i { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--swatch-line); background-size: cover !important; background-position: center !important; }
-  @media (max-width: 700px) { .sumdl { grid-template-columns: 1fr; gap: 0 0; } .sumdl dd { margin-bottom: 8px; } .sumhead img { width: 90px; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .sumdl { grid-template-columns: 1fr; gap: 0 0; } .sumdl dd { margin-bottom: 8px; } .sumhead img { width: 90px; } </style>
+<style>
   .savebar.hasTop #btnSave, .savebar.hasTop #btnCancel { display: none; }
-  @media (min-width: 701px) { .savebar.hasTop:has(.savedhint:empty) { display: none; } }
+  </style>
+<style class="kbl-wide" media="(min-width: 701px)" data-q="(min-width: 701px)"> .savebar.hasTop:has(.savedhint:empty) { display: none; } </style>
+<style>
   .sumrow { display: flex; gap: 8px; align-items: flex-start; } .sumrow .sumv { flex: 1; min-width: 0; } .sumacts { display: flex; gap: 8px; opacity: 0; transition: opacity .15s; flex-shrink: 0; }
   .sumrow:hover .sumacts, .sumrow:focus-within .sumacts, .sumacts.on { opacity: 1; } .sumacts .lnk { font-size: 12px; color: var(--text-3); } .sumacts .lnk:hover { color: var(--text); }
   .sumheadtxt { flex: 1; min-width: 0; display: grid; gap: 2px; } .sumheadtxt .sumrow { align-items: center; } .sumheadtxt textarea.sumed { min-height: 80px; }
@@ -582,7 +616,9 @@
   .ck-row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 8px 0; border-bottom: var(--bw) var(--bs) var(--line); } .ck-row:last-child { border-bottom: 0; }
   .ck-tick { display: flex; gap: 10px; align-items: flex-start; flex: 1; min-width: 240px; } .ck-tick > span { display: grid; gap: 2px; } .ck-why { font-style: italic; } .ck-pick { max-width: 340px; } .ck-opt { margin-right: 12px; white-space: nowrap; }
   .ckb { margin: 4px 0 10px 28px; display: grid; gap: 6px; } .ckb-h, .ckb-r { display: grid; grid-template-columns: minmax(180px, 1.4fr) minmax(170px, 1.3fr) 80px 100px; gap: 8px; align-items: center; } .ckb-h { font-size: 11.5px; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; } .ckb-r > span { display: grid; } .ckb-sum { font-size: 13px; margin-top: 4px; }
-  @media (max-width: 700px) { .ckb { margin-left: 0; } .ckb-h { display: none; } .ckb-r { grid-template-columns: 1fr 1fr; } .ckb-r > span, .ckb-r select { grid-column: 1 / -1; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .ckb { margin-left: 0; } .ckb-h { display: none; } .ckb-r { grid-template-columns: 1fr 1fr; } .ckb-r > span, .ckb-r select { grid-column: 1 / -1; } </style>
+<style>
   .instwrap > .card { border: 0; padding: 0; background: none; box-shadow: none; margin: 14px 0 0; border-radius: 0; } .instwrap > .card + .card { border-top: var(--bw) var(--bs) var(--line); padding-top: 12px; } .instwrap > .card > h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); font-weight: 600; margin-bottom: 8px; }
   .shopopts { margin-top: 10px; } .shopopts > summary { cursor: pointer; font-size: 13px; color: var(--text-2); } .shopopts[open] > summary { margin-bottom: 8px; } .refret { margin: 8px 0 0; font-size: 13px; }
   .impold > summary { cursor: pointer; list-style: none; } .impold > summary::-webkit-details-marker { display: none; } .impold > summary::before { content: '▸ '; color: var(--text-3); } .impold[open] > summary::before { content: '▾ '; }
@@ -592,7 +628,9 @@
   .navtog { margin-left: auto; background: none; border: 0; color: var(--text-3); font-size: 12px; padding: 2px 6px; cursor: pointer; border-radius: 4px; } .navtog:hover { color: var(--text); background: var(--line); }
   .navitem.navsub { padding-left: 34px; font-size: 13px; } .navitem.navsub svg { width: 15px; height: 15px; }
   .sumhid { opacity: .45; } .sumrow .sumed { flex: 1; } .sumadd { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; margin-top: 8px; }
-  @media (hover: none) { .sumacts { opacity: 1; } } @media (max-width: 700px) { .sumadd { grid-template-columns: 1fr; } }
+  @media (hover: none) { .sumacts { opacity: 1; } } </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .sumadd { grid-template-columns: 1fr; } </style>
+<style>
   .sndlist { display: grid; gap: 10px; margin-top: 10px; } .snditem { border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-s); padding: 8px; display: grid; gap: 6px; }
   .snditem audio, .sndnew audio { width: 100%; height: 36px; } .sndmeta { display: grid; gap: 2px; font-size: 13px; } .snditem .btnrow .btn { padding: 3px 10px; font-size: 12.5px; }
   .sndform { display: grid; gap: 8px; } .sndrec { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-s); }
@@ -639,17 +677,20 @@
   .selmode .kcard.sel::after { content: '✓'; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 800; display: grid; place-items: center; font-size: 14px; }
   .keysdl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; } .keysdl dt { font-family: ui-monospace, monospace; font-size: 12.5px; border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-xs); padding: 1px 8px; justify-self: start; } .keysdl dd { margin: 0; }
 
-  @media (max-width: 900px) {
+  </style>
+<style class="kbl-wide" media="(max-width: 900px)" data-q="(max-width: 900px)">
     .shell { grid-template-columns: 72px 1fr; }
     .side { padding-left: 8px; padding-right: 8px; }
     .brandmark div, .navgroup, .navitem .t, .navitem .soon, .side-foot { display: none; }
     .navitem { justify-content: center; }
     .dash-grid, .two, .detail-grid { grid-template-columns: 1fr; }
     .page { padding-left: 18px; padding-right: 18px; }
-  }
+  </style>
+<style>
   /* ===== Step P.1: phone layout (D20) ===== */
   .mtop, .mbar, .mscrim, .camBtn { display: none; }
-  @media (max-width: 700px) {
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)">
     :root { --mbar-h: calc(58px + env(safe-area-inset-bottom, 0px)); }
     body { -webkit-tap-highlight-color: transparent; }
     .shell { display: block; background: var(--bg); }
@@ -684,7 +725,8 @@
     .savebar .savedhint { grid-column: 1 / -1; font-size: 11.5px; } .savebar:has(#btnSave:disabled) { display: none; }
     .topsave { display: none !important; } .savebar.hasTop #btnSave, .savebar.hasTop #btnCancel { display: inline-flex !important; }
     .camBtn { display: flex; } .toast { bottom: calc(var(--mbar-h) + 14px); } .selbar { bottom: calc(var(--mbar-h) + 10px); left: 8px; right: 8px; transform: none; max-width: none; gap: 6px; padding: 8px; } .selbar b { flex-basis: 100%; text-align: center; margin: 0; } .selbar .btn { padding: 5px 9px; font-size: 12.5px; }
-  }
+  </style>
+<style>
   button.lnk { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--accent); } button.lnk:hover { text-decoration: underline; }
   /* charts (Stats page): thin bars, rounded data end, quiet axes; text in ink colors, never the series color */
   .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; } .statgrid .card h3 { margin: 0 0 2px; } .chsub { color: var(--text-3); font-size: 12.5px; margin: 0 0 12px; }
@@ -704,7 +746,9 @@
   .tlist { display: grid; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; } .tlist li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; font-size: 13px; } .tlist time { color: var(--text-3); font-size: 12px; white-space: nowrap; } .tlist .lnk { color: var(--text-3); }
   .pick { border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-s); overflow: hidden; display: flex; flex-direction: column; }
   .pick .pbody { padding: 10px; display: grid; gap: 4px; } .pick small { color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; } .pick label { font-size: 12px; color: var(--text-2); display: flex; gap: 6px; align-items: center; }
-  @media (max-width: 700px) { .statgrid { grid-template-columns: 1fr; } }
+  </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .statgrid { grid-template-columns: 1fr; } </style>
+<style>
   .qrsheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; } .qrlabel { background: #fff; color: #111; border-radius: 8px; padding: 10px; text-align: center; font-family: system-ui, sans-serif; break-inside: avoid; } .qrlabel img { width: 120px; height: 120px; image-rendering: pixelated; display: block; margin: 0 auto 6px; } .qrlabel b { display: block; font-size: 13px; line-height: 1.25; } .qrlabel span { font-size: 11px; color: #555; }
   #printArea { display: none; }
   @media print { body.printing > *:not(#printArea) { display: none !important; } body.printing { background: #fff !important; } body.printing #printArea { display: block; padding: 8mm; } body.printing .qrsheet { grid-template-columns: repeat(4, 1fr); gap: 4mm; } body.printing .qrlabel { border: 1px dashed #999; border-radius: 0; } }
@@ -713,14 +757,18 @@
   .kcard { position: relative; } .kcard:hover .donebtn, .donebtn.on, .donebtn.inq, tr.row .donebtn { opacity: 1; } tr.row .donebtn { position: static; margin-left: 8px; }
   .donebtn.on { background: var(--ok-bg); color: var(--ok-on); border-color: transparent; } .donebtn.inq { border-color: var(--warn); color: var(--warn); } .btn.donestate { background: var(--ok-bg); color: var(--ok-on); border-color: transparent; }
   @media (hover: none) { .donebtn { opacity: 1; } }
-  .bulkrow { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 8px; margin-top: 8px; align-items: center; } @media (max-width: 700px) { .bulkrow { grid-template-columns: 1fr; } }
+  .bulkrow { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 8px; margin-top: 8px; align-items: center; } </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .bulkrow { grid-template-columns: 1fr; } </style>
+<style>
   .kcard .ph { overflow: hidden; }
   .sumcar { position: relative; width: 220px; aspect-ratio: 4/3; flex: none; border-radius: var(--radius-s); overflow: hidden; background: var(--well); } .sumcar[hidden] { display: none; }
   .sumcarimg { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; } .sumhead .sumcar img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; border-radius: 0; display: block; }
   .sumcarnav { position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s; } .sumcarnav.l { left: 6px; } .sumcarnav.r { right: 6px; }
   .sumcar:hover .sumcarnav, .sumcar:hover .sumcarfit { opacity: 1; } .sumcarn { position: absolute; left: 6px; bottom: 6px; font-size: 11px; background: rgba(0,0,0,.55); color: #fff; padding: 1px 7px; border-radius: 999px; }
   .sumcarfit { position: absolute; right: 6px; bottom: 6px; font: inherit; font-size: 11px; background: rgba(0,0,0,.55); color: #fff; border: 0; padding: 2px 8px; border-radius: 999px; cursor: pointer; opacity: 0; transition: opacity .15s; }
-  @media (hover: none) { .sumcarnav, .sumcarfit { opacity: 1; } } @media (max-width: 700px) { .sumcar { width: 132px; } .sumhead { align-items: flex-start; } }
+  @media (hover: none) { .sumcarnav, .sumcarfit { opacity: 1; } } </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .sumcar { width: 132px; } .sumhead { align-items: flex-start; } </style>
+<style>
   .fitbox { width: 100%; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius-s); background: var(--well); touch-action: none; user-select: none; } .fitbox img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .lbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.94); display: flex; flex-direction: column; color: #fff; } .lbtop { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 13px; gap: 10px; }
   .lbtools { display: flex; gap: 6px; } .lbtools button, .lbnav { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 8px; min-width: 36px; height: 34px; font-size: 15px; cursor: pointer; padding: 0 10px; } .lbtools button:hover, .lbnav:hover { background: rgba(255,255,255,.26); }
@@ -734,9 +782,19 @@
   .thcard b { display: block; padding: 7px 10px 8px; font-size: 13px; background: var(--surface-2); }
   .thopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 16px; margin-top: 14px; } .thopts .fld label { display: flex; justify-content: space-between; }
   .thopts input[type=range] { width: 100%; accent-color: var(--accent); } .thopts input[type=color] { width: 100%; height: 38px; padding: 2px; border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-xs); background: var(--surface-2); }
+
+  /* v0.130.0: phone layout on a wider touch screen (unfolded Fold, small tablets) or when chosen in Settings → Appearance */
+  html.phonelay .gallery { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } html.phonelay .kgrid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  html.phonelay .gdlg { align-items: center; } html.phonelay .gdlg > .card { border-radius: var(--radius); }
 </style>
 <script>/* apply the saved theme before the page paints */
 try { var tv = JSON.parse(localStorage.getItem('kbc_theme_vars') || 'null'); if (tv) for (var tk in tv) document.documentElement.style.setProperty(tk, tv[tk]); } catch (e) {}
+/* v0.130.0 (Faraz Dec 3, Galaxy Fold unfolded): phone layout on touch screens up to 1100 px wide (auto), or always / never by choice on this device (kbc_layout) */
+(function () { function kbLay() { var m = 'auto'; try { m = localStorage.getItem('kbc_layout') || 'auto'; } catch (e) {}
+  var w = window.innerWidth, coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches, on = w > 700 && (m === 'phone' || (m === 'auto' && coarse && w <= 1100));
+  var ss = document.querySelectorAll('style.kbl-phone, style.kbl-wide'); for (var i = 0; i < ss.length; i++) { var st = ss[i], ph = st.classList.contains('kbl-phone'); st.media = on ? (ph ? 'all' : 'not all') : st.getAttribute('data-q'); }
+  document.documentElement.classList.toggle('phonelay', on); }
+  window.kbLay = kbLay; kbLay(); window.addEventListener('resize', kbLay); try { matchMedia('(pointer: coarse)').addEventListener('change', kbLay); } catch (e) {} })();
 </script>
 </head>
 <body>
@@ -774,7 +832,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ===================== App constants ===================== */
-const APP_VERSION = 'v0.129.0';
+const APP_VERSION = 'v0.131.0';
 (function takeSharedLink() {   // a page shared to the app from the phone's share sheet arrives as ?url= / ?text=
   try { const q = new URLSearchParams(location.search), raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' '), m = /https?:\/\/[^\s"'<>]+/i.exec(raw);
     if (m) { sessionStorage.setItem('kbc_link', m[0]); history.replaceState(null, '', location.pathname + '#/import/link'); } } catch (e) {}
@@ -1178,7 +1236,7 @@ async function mgRun(type, keepId, sacId, choice) {
     savedSwitches.forEach(w => { const al = allocsOf(w); if (!al.some(a => a.keyboardId === sacId)) return; const m = new Map();
       al.forEach(a => { const id = a.keyboardId === sacId ? keepId : a.keyboardId, p = m.get(id); m.set(id, p ? Object.assign({}, p, { count: (Number(p.count) || 0) + (Number(a.count) || 0) }) : Object.assign({}, a, { keyboardId: id })); });
       touch(swCol().doc(w.id), { allocations: al }, { allocations: [...m.values()] }); });
-    savedKeycaps.forEach(s => { if (!kitsOf(s).some(k => k.installedOn === sacId)) return; touch(kcCol().doc(s.id), { kits: s.kits }, { kits: kitsOf(s).map(k => k.installedOn === sacId ? Object.assign({}, k, { installedOn: keepId }) : k) }); });
+    savedKeycaps.forEach(s => { if (!kitsOf(s).some(k => k.installedOn === sacId || (k.alsoOn || []).some(x => x.kb === sacId))) return; touch(kcCol().doc(s.id), { kits: s.kits }, { kits: kitsOf(s).map(k => { let c = k.installedOn === sacId ? Object.assign({}, k, { installedOn: keepId }) : k; if ((c.alsoOn || []).some(x => x.kb === sacId)) c = Object.assign({}, c, { alsoOn: c.alsoOn.map(x => x.kb === sacId ? Object.assign({}, x, { kb: keepId }) : x).filter(x => x.kb !== c.installedOn) }); return c; }) }); });   // v0.131.0
     partsOn(sacId).forEach(({ t, x }) => touch(partCol(t).doc(x.id), x, { installedOn: keepId }));
     (await withTimeout(tlCol().where('keyboardId', '==', sacId).get(), 60000)).docs.forEach(p => touch(p.ref, p.data(), { keyboardId: keepId }));
     (await withTimeout(soundCol().where('keyboardId', '==', sacId).get(), 60000)).docs.forEach(p => touch(p.ref, p.data(), { keyboardId: keepId, keyboardName: finalName }));
@@ -1579,7 +1637,7 @@ async function duplicateItem(type, id, opts, name, groups) {
     groups.forEach(([k, , fields]) => { if (!opts[k]) fields.forEach(f => delete d[f]); });
     if (opts.fav) d.isFavorite = !!snap.data().isFavorite; if (opts.values) d.values = snap.data().values || [];
     d.name = name; d.source = 'app'; d.appVersion = APP_VERSION; d.createdAt = d.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
-    if (type === 'keycaps') d.kits = opts.kits ? (d.kits || []).map(k => { const c = Object.assign({}, k, { id: 'k' + Math.random().toString(36).slice(2, 10), source: 'app' }); ['installedOn', 'installedOnText', 'importKey', 'excelRow', 'excelTotal', 'importedTotal', 'kitsPurchasedExcel'].forEach(f => delete c[f]); return c; }) : [];
+    if (type === 'keycaps') d.kits = opts.kits ? (d.kits || []).map(k => { const c = Object.assign({}, k, { id: 'k' + Math.random().toString(36).slice(2, 10), source: 'app' }); ['installedOn', 'installedOnText', 'importKey', 'excelRow', 'excelTotal', 'importedTotal', 'kitsPurchasedExcel', 'use', 'alsoOn'].forEach(f => delete c[f]); return c; }) : [];
     const ref = colOfType(type).doc(); let nPhotos = 0;
     if (opts.photos) {
       const ps = await withTimeout(photoCol().where('itemId', '==', id).get(), 60000), src = snap.data(); let bytes = 0;
@@ -1679,7 +1737,7 @@ function organizeHeader() {
     const share = hmenuOf(tools, 'share', 'Share', 'Build card and QR label'), org = hmenuOf(tools, 'org', 'Organize', 'Merge, duplicate, move or split this entry'), tl = hmenuOf(tools, 'tools', 'Tools', 'Done mark, read a webpage or a receipt into this entry');
     hmenuFill(share, [$('btnBuildCard'), $('btnQr')]); hmenuFill(org, [$('btnMerge'), $('btnDup'), $('btnMove'), $('btnSplit'), $('btnBundle')]);
     const pop = tl.querySelector('.hpop');
-    if (!pop.querySelector('[data-hread]')) pop.insertAdjacentHTML('beforeend', `<button class="btn hitem" type="button" data-hread="box" title="Read a receipt or a shop page into this entry (the Read box opens with this entry as the target)">Read a receipt or webpage into it…</button>`);
+    if (!pop.querySelector('[data-hread]')) pop.insertAdjacentHTML('beforeend', `<button class="btn hitem" type="button" data-hread="box" title="Read a receipt or a shop page into this entry (the Read box opens with this entry as the target)">Read a receipt or webpage into it…</button><button class="btn hitem" type="button" data-hread="fill" title="Read another shop's page and fill only the details this entry is missing (you tick each one)">Fill missing details from another page…</button>`);
     hmenuFill(tl, [$('btnDone')].filter(Boolean)); if ($('btnDone') && pop.firstChild !== $('btnDone')) pop.insertBefore($('btnDone'), pop.firstChild);
     /* v0.116.0: move nodes only when they are out of place. v0.115.0 moved them on every call, which set off the observer again,
        so the header was rebuilt about 100 times a second and a real (slow) click often lost its button between press and release. */
@@ -1704,6 +1762,10 @@ document.addEventListener('click', e => {
     const m = location.hash.match(/^#\/(\w+)\/([^/?]+)/), t = m && m[1], x = t && itemsOfType(t).find(y => y.id === m[2]); if (!x) return;
     if (formDirty) { toast('Save or discard your changes first'); return; }
     sessionStorage.setItem('kbc_rbtarget', JSON.stringify({ type: t, id: x.id, label: rcLabel(t, x) || x.name || 'this entry' })); rbState = { what: '', src: '', user: false }; location.hash = '#/import'; return; }
+  if (rd && rd.dataset.hread === 'fill') {   // v0.130.0
+    const m = location.hash.match(/^#\/(\w+)\/([^/?]+)/), t = m && m[1], x = t && itemsOfType(t).find(y => y.id === m[2]); if (!x) return;
+    if (formDirty) { toast('Save or discard your changes first'); return; }
+    setReadTarget({ kind: 'page', type: t, id: x.id, label: rcLabel(t, x) || x.name || 'this entry', fill: true }); rdState = null; location.hash = '#/import/link'; return; }
   if (rd) {
     const b = document.getElementById(rd.dataset.hread === 'page' ? 'refReread' : 'readIntoRc'); if (b) { b.click(); return; }
     if (rd.dataset.hread === 'page') { /* keycap sets have no From the shop card: start the reader here */
@@ -3048,6 +3110,12 @@ const HELP = [
   // ---------- Data and tools ----------
   { id: 'check', t: 'Check my data (fix mistakes)', g: 'Data and tools', ctx: ['check'], k: 'not owned kit records duplicate catalog check my data fix errors spelling duplicates categories keyboard type cleanup tidy',
     s: ['Tools → Check my data: fixes waiting (tick, then "Apply ticked fixes"; a copy is saved first) and checks that update every time: spellings, keyboards with no type, accessories with no category, same names, categories to sort.', '"Not-owned kit records the GMK catalog already lists": per set, the not-owned kits that only repeat a catalog kit (they still show greyed from the catalog after removal). Sets whose records hold a shop picture or a price start unticked.', 'Sellers: entries saved from a PayPal payment as "PayPal P2P (person)" can be changed to "Mechmarket (person)" in one go (receipt copies relabelled too); plain "PayPal P2P" from the workbook stays.', 'At the end, checks worked out every time: "Owned kits with no price paid" (by set, linked) and "GMK sets not linked to the catalog" (Link to the suggested catalog set, or "Not in the catalog" to leave a set out of the list).'], go: '#/check' },
+  { id: 'keysused', t: 'Which keys of a kit are on a keyboard', g: 'Keycaps', ctx: ['keyboards', 'keycaps'], k: 'keys used some keys spacebar novelties accents part of a kit several keyboards two boards whole kit note',
+    s: ['Keyboard page → Installed keycaps: every kit on the board shows "Whole kit" or "Some keys: …". Press "✎ Keys used" to choose Whole kit or Some keys, type which keys (e.g. Spacebar 7u), how many, and an optional note; Save keeps it at once (Undo in the message).', 'The same kit can be on more than one keyboard: in the "Choose a kit…" list, kits already on another keyboard are under "On another keyboard: use some of its keys here". Add one, then say which keys. Its main keyboard stays where it was and its price is counted there only.', 'The keycap set\'s "Installed on" card shows each kit\'s keys used and "Also on …" for other keyboards (✎ to change, ✕ to take it off that keyboard).', 'The keyboard\'s Summary, its build card and the Excel export show the keys used next to the kit.'], go: '#/keyboards' },
+  { id: 'spreadfullset', t: 'Spread a Full Set over its kits', g: 'Keycaps', ctx: ['keycaps'], k: 'full set split spread kits share price base accents novelties bundle distribute',
+    s: ['Open the keycap set → Kits tab → the "Full Set" kit → Purchase details → "Spread this full set over the kits…" (shown on a saved kit named or typed Full set).', 'Tick the kits it covers (kits that already have their own price start unticked) and choose how to share the price: Equally, By each kit\'s retail price, or type each share. The total must match the full set\'s price; shipping and discounts are shared the same way.', 'Press "Spread it and remove …": each ticked kit gets its share plus the full set\'s date, seller, receipt, order, tax rate and "came with keyboard", and a kit note. The Full Set line is removed (Undo for 10 seconds).', 'A workbook import does not bring the Full Set row back: the set remembers it was spread.'], go: '#/keycaps' },
+  { id: 'filldetails', t: 'Fill missing details from another shop', g: 'Adding and reading', ctx: ['keyboards', 'switches', 'keycaps', 'pcbs', 'accessories', 'artisans', 'deskmats', 'switchparts', 'import'], k: 'fill missing details gaps another shop second site supplement specs empty fields divinikey kbdfans',
+    s: ['Open the entry → Tools ▾ → "Fill missing details from another page…".', 'Paste the link of another shop that sells the same item (even in another color) and press Read page. The line says "Fill missing details of an entry I have" and points at your entry (in any read you can also pick that in "Save as").', 'Press Save: a window lists only the details your entry is missing (size, layout, mount, materials, angle, front height, what\'s included, designer…), each with a tick, plus "Options the shop sells" (unticked). Tick what you want and press "Fill the ticked details".', 'Your picture, link, color, price and shop text are never changed. The Summary gets "Details from other pages" with the shop, date and the details it filled.'], go: '#/import/link' },
   { id: 'archive', t: 'Archive a year of pictures, receipts and recordings', g: 'Data and tools', ctx: ['settings'], k: 'archive free space storage full firebase old pictures receipts recordings sounds year zip pc move remove thumbnail',
     s: ['Settings → Backup and restore → "Archive pictures, receipts and recordings…". Pick a year (pictures count in the year their entry was bought, keycap sets by the latest kit you own, else the year it was added; receipts by their own date; recordings by the day they were recorded) and tick what to archive: Pictures, Receipts, Sound recordings.', 'Step 1 "Make the archive file": Archive_<year>.zip downloads (Archive_<year>_pictures-receipts.zip and so on when not all three are ticked): pictures and recordings by list and entry, receipts named date · seller · order number. Save it on your PC, ideally twice.', 'Step 2 "Choose the saved file…": the app opens the file and compares everything in it with Firebase. Only when all match can you go on.', 'Step 3 "Remove them from Firebase": after a yes, a copy of the file is kept on this device, the full-size pictures are replaced by their small thumbnail, the receipt files are removed and the recordings lose their sound (keyboard, keycaps and note stay). Records, prices, dates, sellers and notes stay.', 'Archived pictures show "🗄 Archived" (Crop is off for them); archived receipts and recordings say which file holds them (Sound compare shows 🗄 and skips them). To bring them back: Settings → Restore from a backup → the archive file.'], go: '#/settings' },
   { id: 'backup', t: 'Back up and restore', g: 'Data and tools', ctx: ['settings'], k: 'backup restore save my data download json zip safe copy pictures photos folder desktop file',
@@ -3729,7 +3797,7 @@ let calcCtx = null;
 /* v0.96.0: read a receipt or a webpage straight into one entry. The entry travels in sessionStorage (kbc_target) to the reader, which then fills only that entry. */
 function readTarget(kind) { try { const t = JSON.parse(sessionStorage.getItem('kbc_target') || 'null'); return t && t.id && (!kind || t.kind === kind) ? t : null; } catch (e) { return null; } }
 function setReadTarget(t) { try { if (t) sessionStorage.setItem('kbc_target', JSON.stringify(t)); else sessionStorage.removeItem('kbc_target'); } catch (e) {} }
-function targetBannerHtml(t) { return `<div class="card tgtbar" id="tgtBar"><span>Reading into <a class="lnk" href="#/${t.type}/${esc(t.id)}"><b>${esc(t.label)}</b></a></span><span class="sub" style="margin:0">${t.kind === 'receipt' ? 'The matching line fills this entry; the other lines start as Skip (change any of them if you want them too).' : 'The option you pick fills this entry (empty fields only; tick Replace to refresh). Nothing new is created unless you change the line.'}</span><button class="btn" type="button" id="tgtStop">Stop reading into it</button></div>`; }
+function targetBannerHtml(t) { return `<div class="card tgtbar" id="tgtBar"><span>${t.fill ? 'Filling missing details of' : 'Reading into'} <a class="lnk" href="#/${t.type}/${esc(t.id)}"><b>${esc(t.label)}</b></a></span><span class="sub" style="margin:0">${t.fill ? 'Paste the link of another shop that has more details. Only details the entry is missing are offered, each with a tick; its picture, link, color, price and shop text stay.' : t.kind === 'receipt' ? 'The matching line fills this entry; the other lines start as Skip (change any of them if you want them too).' : 'The option you pick fills this entry (empty fields only; tick Replace to refresh). Nothing new is created unless you change the line.'}</span><button class="btn" type="button" id="tgtStop">Stop reading into it</button></div>`; }
 function wireTargetBanner(redraw) { const b = document.getElementById('tgtStop'); if (b) b.onclick = () => { setReadTarget(null); toast('Back to the normal reader: lines go wherever you choose'); redraw(); }; }
 function addReadIntoButtons(view, x, type) {   // Purchase tab (Kits tab for keycap sets): "Read a receipt into this entry"
   if (!x || !x.id || view.querySelector('#readIntoRc')) return;
@@ -4533,6 +4601,7 @@ function kitRowHtml(k, i) {
         <label class="wide">Receipt<input class="input k-receipt" placeholder="Order number or link" value="${val(k.receipt)}"></label>
         <label class="wide">Kit notes<input class="input k-notes" placeholder="e.g. Sealed, extra keys, sold the spares" value="${val(k.kitNotes)}"></label>
         <div class="wide kmp">${kitMpHtml(k)}</div>
+        ${isFullSetKit(k) && editing && editing.id && kitsOf(savedKeycaps.find(x => x.id === editing.id) || {}).some(y => y.id === k.id) ? `<div class="wide kspread"><button type="button" class="btn" data-kspread="${esc(k.id)}" title="Share this full set's price and purchase details over the set's other kits, then remove this line">Spread this full set over the kits…</button></div>` : ''}
         ${k.installedOnText ? `<p class="sub wide" style="margin:0">Excel "Installed On": ${esc(k.installedOnText)}</p>` : ''}
         ${k.excelRow ? `<p class="sub wide" style="margin:0">From Excel row ${k.excelRow}${k.kitsPurchasedExcel && k.kitsPurchasedExcel !== k.name ? ` · "${esc(k.kitsPurchasedExcel)}"` : ''}</p>` : ''}
       </div></details>
@@ -5061,7 +5130,9 @@ function paletteStripHtml(s) { const p = paletteOf(s).filter(c => normHex(c.hex)
 /* ===================== Step 5.4: Keycap kits installed on keyboards =====================
    Each kit keeps installedOn: <keyboardId> (a kit is on one board at a time). Unallocated kit = no installedOn. */
 function kitLabel(s, k) { return `${s.name} — ${k.name}`; }
-function kitsOn(kbId) { return savedKeycaps.flatMap(s => kitsOf(s).filter(k => k.installedOn === kbId).map(k => ({ s, k }))); }
+function kitsOn(kbId) { return savedKeycaps.flatMap(s => kitsOf(s).filter(k => k.installedOn === kbId || (Array.isArray(k.alsoOn) && k.alsoOn.some(x => x.kb === kbId))).map(k => ({ s, k, use: kitUseOn(k, kbId), extra: k.installedOn !== kbId }))); }   // v0.131.0: also kits that give this board some keys
+const kitUseShort = u => !u || (u.whole !== false && !u.note) ? '' : kitUseText(u);
+const toastUndo = (msg, fn) => toast(msg, { action: 'Undo', ms: 10000, onAction: async () => { try { await fn(); } catch (e) { toast('Undo failed: ' + explain(e)); } } });
 function unallocatedKits() { return savedKeycaps.flatMap(s => kitsOf(s).filter(k => !k.notOwned && (!k.installedOn || !savedKeyboards.some(b => b.id === k.installedOn))).map(k => ({ s, k }))); }   // kits you don't own can't go on a board
 function guessKeyboard(text) {
   if (!text) return null; const t = text.toLowerCase().trim();
@@ -5069,7 +5140,8 @@ function guessKeyboard(text) {
 }
 async function setKitInstall(setId, kitId, kbId) {
   const s = savedKeycaps.find(x => x.id === setId); if (!s) throw new Error('Set not found');
-  const kits = kitsOf(s).map(k => { if (k.id !== kitId) return k; const c = Object.assign({}, k); if (kbId) c.installedOn = kbId; else delete c.installedOn; return c; });
+  const kits = kitsOf(s).map(k => { if (k.id !== kitId) return k; const c = Object.assign({}, k); if (c.installedOn !== kbId) delete c.use; if (kbId) c.installedOn = kbId; else delete c.installedOn;
+    if (Array.isArray(c.alsoOn)) { c.alsoOn = c.alsoOn.filter(x => x.kb !== kbId); if (!c.alsoOn.length) delete c.alsoOn; } return c; });   // v0.131.0: a new main board starts as the whole kit
   await withTimeout(kcCol().doc(setId).update({ kits, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }));
 }
 /* card on a keycap set's page */
@@ -5081,7 +5153,9 @@ function kitInstallCardHtml(s) {
       return `<div class="kirow"><span class="kn">${esc(k.name)}</span>
         <select class="select" data-kinst="${esc(k.id)}" aria-label="Keyboard for ${esc(k.name)}"><option value="">Not installed</option>${kbOptions(k.installedOn || '')}</select>
         ${k.installedOnText && !k.installedOn ? `<div class="sub kih">Excel says: ${esc(k.installedOnText)}${g ? ` <button class="btn" data-kguess="${esc(k.id)}" data-kb="${esc(g.id)}">Use it</button>` : ' (no matching keyboard)'}</div>` : ''}
-        ${k.installedOn && !savedKeyboards.some(b => b.id === k.installedOn) ? '<div class="sub kih">That keyboard was deleted.</div>' : ''}</div>`; }).join('')}</div>`}
+        ${k.installedOn && !savedKeyboards.some(b => b.id === k.installedOn) ? '<div class="sub kih">That keyboard was deleted.</div>' : ''}
+        ${k.installedOn && savedKeyboards.some(b => b.id === k.installedOn) ? `<div class="sub kih">${esc(kitUseText(kitUseOn(k, k.installedOn)))} <button type="button" class="lnk" data-kuse="${esc(s.id)}|${esc(k.id)}|${esc(k.installedOn)}">✎ Keys used</button></div>` : ''}
+        ${(k.alsoOn || []).filter(x => savedKeyboards.some(b => b.id === x.kb)).map(x => `<div class="sub kih">Also on <a class="lnk" href="#/keyboards/${esc(x.kb)}">${esc(savedKeyboards.find(b => b.id === x.kb).name)}</a>: ${esc(kitUseText(kitUseOn(k, x.kb)))} <button type="button" class="lnk" data-kuse="${esc(s.id)}|${esc(k.id)}|${esc(x.kb)}">✎</button> <button type="button" class="lnk" data-kalsorm="${esc(s.id)}|${esc(k.id)}|${esc(x.kb)}" title="Remove from that keyboard">✕</button></div>`).join('')}</div>`; }).join('')}</div>`}
   </div>`;
 }
 function wireKitInstall(s) {
@@ -5092,11 +5166,12 @@ function wireKitInstall(s) {
 }
 /* card on a keyboard's page */
 function keycapsOnKeyboardCardHtml(k) {
-  const on = kitsOn(k.id), free = unallocatedKits().sort((a, b) => kitLabel(a.s, a.k).localeCompare(kitLabel(b.s, b.k), 'en', { sensitivity: 'base' }));
+  const on = kitsOn(k.id), lab = (a, b) => kitLabel(a.s, a.k).localeCompare(kitLabel(b.s, b.k), 'en', { sensitivity: 'base' }), free = unallocatedKits().sort(lab);
+  const elsewhere = savedKeycaps.flatMap(s => kitsOf(s).filter(kt => !kt.notOwned && kt.installedOn && kt.installedOn !== k.id && savedKeyboards.some(b => b.id === kt.installedOn) && !(kt.alsoOn || []).some(x => x.kb === k.id)).map(kt => ({ s, k: kt }))).sort(lab);   // v0.131.0
   return `<div class="card side-card" id="kbKcCard"><h3>Installed keycaps</h3>
-    ${on.length ? `<div class="alist">${on.map(({ s, k: kit }) => `<div class="arow"><a class="lnk" href="#/keycaps/${esc(s.id)}">${esc(kitLabel(s, kit))}</a><span></span><button class="btn" data-kcun="${esc(s.id)}|${esc(kit.id)}" aria-label="Remove">✕</button></div>`).join('')}</div>`
+    ${on.length ? `<div class="alist">${on.map(({ s, k: kit, use, extra }) => `<div class="arow kuserow"><div><a class="lnk" href="#/keycaps/${esc(s.id)}">${esc(kitLabel(s, kit))}</a><div class="sub kuse">${esc(kitUseText(use))}${extra ? ` <span class="chip">also on ${esc((savedKeyboards.find(b => b.id === kit.installedOn) || {}).name || 'another board')}</span>` : ''} <button type="button" class="lnk" data-kuse="${esc(s.id)}|${esc(kit.id)}|${esc(k.id)}" title="Whole kit or some keys, which keys, how many, a note">✎ Keys used</button></div></div><span></span>${extra ? `<button class="btn" data-kalsorm="${esc(s.id)}|${esc(kit.id)}|${esc(k.id)}" aria-label="Remove">✕</button>` : `<button class="btn" data-kcun="${esc(s.id)}|${esc(kit.id)}" aria-label="Remove">✕</button>`}</div>`).join('')}</div>`
       : '<p class="sub" style="margin:0 0 10px">None yet.</p>'}
-    ${free.length ? `<div class="aadd" style="grid-template-columns:1fr auto"><select class="select" id="kbKcPick"><option value="">Choose a kit…</option>${free.map(({ s, k: kit }) => `<option value="${esc(s.id)}|${esc(kit.id)}">${esc(kitLabel(s, kit))}</option>`).join('')}</select><button class="btn primary" id="kbKcAdd">Add</button></div>
+    ${free.length || elsewhere.length ? `<div class="aadd" style="grid-template-columns:1fr auto"><select class="select" id="kbKcPick"><option value="">Choose a kit…</option>${free.length ? `<optgroup label="Not on a keyboard">${free.map(({ s, k: kit }) => `<option value="${esc(s.id)}|${esc(kit.id)}">${esc(kitLabel(s, kit))}</option>`).join('')}</optgroup>` : ''}${elsewhere.length ? `<optgroup label="On another keyboard: use some of its keys here">${elsewhere.map(({ s, k: kit }) => `<option value="x|${esc(s.id)}|${esc(kit.id)}">${esc(kitLabel(s, kit))} (on ${esc((savedKeyboards.find(b => b.id === kit.installedOn) || {}).name || '')})</option>`).join('')}</optgroup>` : ''}</select><button class="btn primary" id="kbKcAdd">Add</button></div>
       <div class="msg" id="kbKcMsg" style="color:var(--bad-text);font-size:12px;margin-top:6px"></div>` : savedKeycaps.length ? '<p class="sub" style="margin:0">Every kit is installed somewhere.</p>' : ''}
   </div>`;
 }
@@ -5107,6 +5182,7 @@ function wireKeycapsOnKeyboard(k) {
     if (rm) { const [sid, kid] = rm.dataset.kcun.split('|'); try { await setKitInstall(sid, kid, ''); toast('Removed'); } catch (err) { toast('Could not update: ' + explain(err)); } return; }
     if (e.target.id === 'kbKcAdd') {
       const v = document.getElementById('kbKcPick').value; if (!v) { document.getElementById('kbKcMsg').textContent = 'Pick a kit'; return; }
+      if (v.startsWith('x|')) { const [, sid2, kid2] = v.split('|'); try { await addKitToBoard(sid2, kid2, k.id); toast('Added: now say which keys'); } catch (err) { toast('Could not update: ' + explain(err)); } return; }   // v0.131.0
       const [sid, kid] = v.split('|'); try { await setKitInstall(sid, kid, k.id); toast('Installed'); } catch (err) { toast('Could not update: ' + explain(err)); }
     }
   };
@@ -5114,8 +5190,123 @@ function wireKeycapsOnKeyboard(k) {
 async function removeKeyboardFromKits(kbId) {
   const sets = [...new Set(kitsOn(kbId).map(x => x.s.id))];
   for (const sid of sets) { const s = savedKeycaps.find(x => x.id === sid);
-    await withTimeout(kcCol().doc(sid).update({ kits: kitsOf(s).map(k => { if (k.installedOn !== kbId) return k; const c = Object.assign({}, k); delete c.installedOn; return c; }) })); }
+    await withTimeout(kcCol().doc(sid).update({ kits: kitsOf(s).map(k => { const c = Object.assign({}, k); if (c.installedOn === kbId) { delete c.installedOn; delete c.use; }
+      if (Array.isArray(c.alsoOn)) { c.alsoOn = c.alsoOn.filter(x => x.kb !== kbId); if (!c.alsoOn.length) delete c.alsoOn; } return c; }) })); }
 }
+/* ===================== v0.131.0 (Faraz Dec 3): a kit on more than one keyboard, with the keys used on each =====================
+   kit.installedOn = its main board (as before; its price is counted there). kit.use = { whole, keys, count, note } for that board.
+   kit.alsoOn = [{ kb, keys, count, note }] = other boards that use some keys of the same kit ("I used the spacebar from the accents"). */
+function kitUseOn(k, kbId) {
+  if (!k || !kbId) return null;
+  if (k.installedOn === kbId) return Object.assign({ whole: true, keys: '', count: null, note: '' }, k.use || {}, { main: true });
+  const e = (Array.isArray(k.alsoOn) ? k.alsoOn : []).find(x => x.kb === kbId); return e ? Object.assign({ keys: '', count: null, note: '' }, e, { whole: false, main: false }) : null;
+}
+function kitUseText(u) {
+  if (!u) return ''; const n = Number(u.count) || 0;
+  if (u.whole !== false) return 'Whole kit' + (u.note ? ' · ' + u.note : '');
+  return 'Some keys' + ([u.keys, n ? `${n} key${n === 1 ? '' : 's'}` : ''].filter(Boolean).length ? ': ' + [u.keys, n ? `${n} key${n === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ') : '') + (u.note ? ' · ' + u.note : '');
+}
+function kitBoardsOf(k) { return (k.installedOn ? [k.installedOn] : []).concat((Array.isArray(k.alsoOn) ? k.alsoOn : []).map(x => x.kb)).filter((v, i, a) => v && a.indexOf(v) === i); }
+async function kitWrite(setId, kitId, fn, undoMsg) {   // change one kit from the saved record; Undo in the message
+  const s = savedKeycaps.find(x => x.id === setId); if (!s) throw new Error('Set not found');
+  const before = JSON.parse(JSON.stringify(s.kits || [])), kits = kitsOf(s).map(k => k.id === kitId ? fn(JSON.parse(JSON.stringify(k))) : k);
+  await withTimeout(kcCol().doc(setId).update({ kits, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }));
+  if (undoMsg) toastUndo(undoMsg, async () => { await withTimeout(kcCol().doc(setId).update({ kits: before, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })); toast('Undone'); });
+}
+function kitUseDialog(setId, kitId, kbId) {
+  const s = savedKeycaps.find(x => x.id === setId), k = s && kitsOf(s).find(x => x.id === kitId), b = savedKeyboards.find(x => x.id === kbId), u = k && kitUseOn(k, kbId); if (!u) return;
+  const d = document.createElement('div'); d.className = 'gdlg'; d.id = 'kuseDlg';
+  d.innerHTML = `<div class="card kv-card" style="max-width:480px"><div class="sec-title"><h3>Keys used on ${esc(b ? b.name : 'this keyboard')}</h3><button class="btn" data-x>✕</button></div>
+    <p class="sub" style="margin:0 0 8px"><b>${esc(kitLabel(s, k))}</b>${u.main ? '' : ` · its main board is ${esc((savedKeyboards.find(x => x.id === k.installedOn) || {}).name || 'another keyboard')}, where its price is counted`}</p>
+    <div class="fld"><label>This keyboard uses</label>
+      ${u.main ? `<label class="check"><input type="radio" name="kuWhole" value="1"${u.whole !== false ? ' checked' : ''}> The whole kit</label>` : ''}
+      <label class="check"><input type="radio" name="kuWhole" value="0"${u.whole === false ? ' checked' : ''}> Some keys from it</label></div>
+    <div id="kuSome"${u.whole === false ? '' : ' hidden'}>
+      <div class="fld"><label for="kuKeys">Which keys</label><input class="input" id="kuKeys" placeholder="e.g. Spacebar 7u, Esc, Enter" value="${esc(u.keys || '')}"></div>
+      <div class="fld"><label for="kuCount">How many keys</label><input class="input" id="kuCount" type="number" min="1" step="1" placeholder="e.g. 2" value="${u.count == null ? '' : esc(String(u.count))}"></div></div>
+    <div class="fld"><label for="kuNote">Note (optional)</label><textarea class="input" id="kuNote" rows="2" placeholder="e.g. the rest of the novelties are in the box">${esc(u.note || '')}</textarea></div>
+    <div class="btnrow" style="margin-top:10px"><button class="btn primary" id="kuSave">Save</button><button class="btn" data-x>Cancel</button></div></div>`;
+  document.body.appendChild(d); const $ = q => d.querySelector(q);
+  d.addEventListener('change', e => { if (e.target.name === 'kuWhole') $('#kuSome').hidden = e.target.value === '1'; });
+  d.onclick = async e => { if (e.target === d || e.target.closest('[data-x]')) { d.remove(); return; }
+    if (e.target.id !== 'kuSave') return;
+    const whole = u.main && (d.querySelector('[name=kuWhole]:checked') || {}).value === '1', cnt = $('#kuCount').value === '' ? null : Math.max(1, Math.round(Number($('#kuCount').value) || 0));
+    const nu = { whole, keys: whole ? '' : $('#kuKeys').value.trim(), count: whole ? null : cnt, note: $('#kuNote').value.trim() };
+    try { await kitWrite(setId, kitId, kk => { if (u.main) { if (nu.whole && !nu.note) delete kk.use; else kk.use = nu; } else kk.alsoOn = (kk.alsoOn || []).map(x => x.kb === kbId ? { kb: kbId, keys: nu.keys, count: nu.count, note: nu.note } : x); return kk; }, 'Saved: ' + kitUseText(nu)); d.remove(); }
+    catch (err) { toast('Could not save: ' + explain(err)); } };
+}
+async function addKitToBoard(setId, kitId, kbId) {   // a kit already on another board: add this board as "some keys", then ask which
+  await kitWrite(setId, kitId, kk => { kk.alsoOn = (kk.alsoOn || []).filter(x => x.kb !== kbId).concat([{ kb: kbId, keys: '', count: null, note: '' }]); return kk; });
+  setTimeout(() => kitUseDialog(setId, kitId, kbId), 250);
+}
+async function removeKitFromBoard(setId, kitId, kbId) {
+  const s = savedKeycaps.find(x => x.id === setId), k = s && kitsOf(s).find(x => x.id === kitId); if (!k) return;
+  if (k.installedOn === kbId) { await kitWrite(setId, kitId, kk => { delete kk.installedOn; delete kk.use; return kk; }, 'Removed from the keyboard'); return; }
+  await kitWrite(setId, kitId, kk => { kk.alsoOn = (kk.alsoOn || []).filter(x => x.kb !== kbId); if (!kk.alsoOn.length) delete kk.alsoOn; return kk; }, 'Removed from the keyboard');
+}
+document.addEventListener('click', e => {
+  const ed = e.target.closest && e.target.closest('[data-kuse]'); if (ed) { const [sid, kid, kb] = ed.dataset.kuse.split('|'); kitUseDialog(sid, kid, kb); return; }
+  const rm = e.target.closest && e.target.closest('[data-kalsorm]'); if (rm) { const [sid, kid, kb] = rm.dataset.kalsorm.split('|'); removeKitFromBoard(sid, kid, kb).catch(err => toast('Could not update: ' + explain(err))); }
+});
+
+/* ===================== v0.131.0 (Faraz Dec 3): spread a Full Set over the set's other kits =====================
+   K-2SO and C-3PO came as one "Full Set" row (workbook) plus Base / Accents / Novelties kits read from a shop. The Full Set's price,
+   shipping and discounts are shared out (equally, by retail price, or typed), its purchase details copied to the kits, and the Full Set line
+   is removed. The set remembers the split (splitKits), so a workbook import does not bring the Full Set row back. Undo for 10 seconds. */
+const isFullSetKit = k => /^full\s*set$/i.test(String(k.kitType || '')) || /\bfull\s*set\b/i.test(String(k.name || ''));
+function kitSpreadDialog(setId, kitId) {
+  const s = savedKeycaps.find(x => x.id === setId), full = s && kitsOf(s).find(k => k.id === kitId); if (!full) return;
+  if (formDirty) { toast('Save or discard your changes first'); return; }
+  if (morePurchasesOf(full).length) { toast('This full set has more than one purchase; split those purchases first'); return; }
+  const others = kitsOf(s).filter(k => k.id !== full.id && !k.notOwned); if (!others.length) { toast('The set has no other kits you own to spread it over'); return; }
+  const P = Number(full.price) || 0, SH = Number(full.shipping) || 0, DI = Number(full.discounts) || 0, has = v => v !== undefined && v !== null && v !== '';
+  const rt = k => { const r = kitRetailOf(s, k); return r && r.v != null ? Number(r.v) : null; };
+  const d = document.createElement('div'); d.className = 'gdlg'; d.id = 'kspDlg';
+  d.innerHTML = `<div class="card kv-card" style="max-width:620px"><div class="sec-title"><h3>Spread “${esc(full.name)}” over the kits</h3><button class="btn" data-x>✕</button></div>
+    <p class="sub" style="margin:0 0 8px">${esc(s.name)} · ${esc(full.name)}: price ${money(P)}${SH ? ` · shipping ${money(SH)}` : ''}${DI ? ` · discounts ${money(DI)}` : ''}${full.purchasedFrom ? ' · ' + esc(full.purchasedFrom) : ''}${full.datePurchased ? ' · ' + esc(fmtDate(full.datePurchased)) : ''}.
+      The kits you tick get its purchase details (date, seller, receipt, order, tax, came with…) and a share of the price; shipping and discounts are shared the same way. Then the “${esc(full.name)}” line is removed.</p>
+    <div class="fld"><label>Share the price</label>
+      <label class="check"><input type="radio" name="kspHow" value="eq" checked> Equally</label>
+      <label class="check"><input type="radio" name="kspHow" value="rt"> By each kit's retail price</label>
+      <label class="check"><input type="radio" name="kspHow" value="hand"> I'll type each share</label></div>
+    <table class="list ksp-t"><thead><tr><th></th><th>Kit</th><th class="num">Retail</th><th class="num">Share of the price</th></tr></thead><tbody>
+      ${others.map(k => `<tr data-ksk="${esc(k.id)}"><td><input type="checkbox" class="ksp-on"${has(k.price) && Number(k.price) > 0 ? '' : ' checked'}></td><td>${esc(k.name)}${k.kitType ? `<span class="sub"> · ${esc(k.kitType)}</span>` : ''}${has(k.price) && Number(k.price) > 0 ? `<div class="sub" style="color:var(--warn)">Has its own price ${money(k.price)}: ticking it replaces that</div>` : ''}</td><td class="num">${rt(k) != null ? money(rt(k)) : '—'}</td><td class="num"><div class="money-in"><span>$</span><input class="input ksp-amt" type="number" min="0" step="0.01"></div></td></tr>`).join('')}
+    </tbody></table>
+    <p class="sub" id="kspSum" style="margin:8px 0 0"></p>
+    <div class="btnrow" style="margin-top:10px"><button class="btn primary" id="kspGo">Spread it and remove “${esc(full.name)}”</button><button class="btn" data-x>Cancel</button></div></div>`;
+  document.body.appendChild(d); const $ = q => d.querySelector(q), rows = () => [...d.querySelectorAll('tr[data-ksk]')], how = () => (d.querySelector('[name=kspHow]:checked') || {}).value;
+  const cents = v => Math.round(v * 100) / 100;
+  const shareOut = (total, weights) => { const W = weights.reduce((a, w) => a + w, 0), out = weights.map(w => W ? Math.floor(total * w / W * 100) / 100 : 0); let left = cents(total - out.reduce((a, x) => a + x, 0)); for (let i = 0; left > 0.004 && out.length; i = (i + 1) % out.length) { out[i] = cents(out[i] + 0.01); left = cents(left - 0.01); } return out; };
+  const fill = () => { const on = rows().filter(r => r.querySelector('.ksp-on').checked), h = how();
+    const rtOk = on.length && on.every(r => rt(others.find(k => k.id === r.dataset.ksk)) != null); d.querySelector('[name=kspHow][value=rt]').disabled = !rtOk; if (h === 'rt' && !rtOk) d.querySelector('[name=kspHow][value=eq]').checked = true;
+    rows().forEach(r => { const inp = r.querySelector('.ksp-amt'), ok = r.querySelector('.ksp-on').checked; inp.disabled = !ok || how() !== 'hand'; if (!ok) inp.value = ''; });
+    if (how() !== 'hand') { const sh = shareOut(P, on.map(r => how() === 'rt' ? rt(others.find(k => k.id === r.dataset.ksk)) : 1)); on.forEach((r, i) => { r.querySelector('.ksp-amt').value = sh[i].toFixed(2); }); }
+    const typed = cents(on.reduce((a, r) => a + (Number(r.querySelector('.ksp-amt').value) || 0), 0)), left = cents(P - typed);
+    $('#kspSum').innerHTML = !on.length ? 'Tick at least one kit.' : `Shared: ${money(typed)} of ${money(P)}${Math.abs(left) < 0.005 ? ' ✓' : left > 0 ? ` · <b style="color:var(--warn)">${money(left)} still to share</b>` : ` · <b style="color:var(--bad-text)">${money(-left)} too much</b>`}`;
+    $('#kspGo').disabled = !on.length || Math.abs(left) >= 0.005; };
+  d.addEventListener('change', fill); d.addEventListener('input', e => { if (e.target.classList.contains('ksp-amt')) fill(); }); fill();
+  d.onclick = async e => { if (e.target === d || e.target.closest('[data-x]')) { d.remove(); return; }
+    if (e.target.id !== 'kspGo') return;
+    const on = rows().filter(r => r.querySelector('.ksp-on').checked), amt = on.map(r => cents(Number(r.querySelector('.ksp-amt').value) || 0));
+    const shS = shareOut(SH, P ? amt : on.map(() => 1)), shD = shareOut(DI, P ? amt : on.map(() => 1)), today = todayIso();
+    const copyKeys = ['datePurchased', 'dateReceived', 'purchasedFrom', 'receipt', 'orderNumber', 'pictureLink', 'taxRate', 'acquisition', 'cameWith'];
+    const before = { kits: JSON.parse(JSON.stringify(s.kits || [])), splitKits: s.splitKits || null, kitLinks: s.kitLinks || null, kitStock: s.kitStock || null, kitPicPick: s.kitPicPick || null, coverKit: s.coverKit || null, splitBaseKits: s.splitBaseKits || null };
+    const fk = kitKey(full.name), names = [];
+    const kits = kitsOf(s).filter(k => k.id !== full.id).map(k => { const i = on.findIndex(r => r.dataset.ksk === k.id); if (i < 0) return k; const c = JSON.parse(JSON.stringify(k)); names.push(c.name);
+      copyKeys.forEach(f => { if (has(full[f]) && (f !== 'acquisition' || (full.acquisition || []).length)) c[f] = JSON.parse(JSON.stringify(full[f])); });
+      c.price = amt[i]; c.shipping = shS[i]; c.discounts = shD[i]; if (full.installedOn && !c.installedOn) c.installedOn = full.installedOn;
+      c.kitNotes = [c.kitNotes, `Part of the ${full.name}${full.datePurchased ? ' bought ' + fmtDate(full.datePurchased) : ''} (spread over the kits ${fmtDate(today)}).`].filter(Boolean).join(' '); return c; });
+    const rec = { name: full.name, importKey: full.importKey || null, excelRow: full.excelRow || null, price: P, shipping: SH, discounts: DI, at: today, into: names };
+    const upd = { kits, splitKits: (Array.isArray(s.splitKits) ? s.splitKits : []).concat([rec]), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, del = firebase.firestore.FieldValue.delete();
+    const dropKey = o => { if (!o || typeof o !== 'object') return o; const c = Object.assign({}, o); delete c[fk]; return Object.keys(c).length ? c : del; };
+    if (s.kitLinks && s.kitLinks[fk] !== undefined) upd.kitLinks = dropKey(s.kitLinks); if (s.kitPicPick && s.kitPicPick[fk] !== undefined) upd.kitPicPick = dropKey(s.kitPicPick);
+    if (Array.isArray(s.kitStock) && s.kitStock.some(x => x.key === fk)) upd.kitStock = s.kitStock.filter(x => x.key !== fk); if (s.coverKit === fk) upd.coverKit = del; if (Array.isArray(s.splitBaseKits) && s.splitBaseKits.includes(fk)) upd.splitBaseKits = s.splitBaseKits.filter(x => x !== fk);
+    try { await withTimeout(kcCol().doc(s.id).update(upd)); d.remove();
+      toastUndo(`${full.name} spread over ${names.length} kit${names.length === 1 ? '' : 's'}`, async () => { const r = { kits: before.kits, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }; ['splitKits', 'kitLinks', 'kitStock', 'kitPicPick', 'coverKit', 'splitBaseKits'].forEach(f => { r[f] = before[f] == null ? del : before[f]; }); await withTimeout(kcCol().doc(s.id).update(r)); toast('Undone'); }); }
+    catch (err) { toast('Could not save: ' + explain(err)); } };
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kspread]'); if (!b) return; const m = location.hash.match(/^#\/keycaps\/([^/?]+)/); if (m) kitSpreadDialog(m[1], b.dataset.kspread); });
+
 
 /* ===================== Phase 6: PCBs, Artisans and Accessories (one shared page and form) =====================
    keyboard_collection/main/<pcbs|artisans|accessories>/<id>. Each item: overview and detail fields, the shared Purchase tab, notes,
@@ -6960,11 +7151,11 @@ function drawSummary(view, x, type) {
   const links = [];
   if (type === 'keyboards') {
     switchesOn(live.id).forEach(({ w, a }) => links.push(['Switches', `${[w.manufacturer, w.name].filter(Boolean).join(' ')} × ${a.count}`, '#/switches/' + w.id]));
-    kitsOn(live.id).forEach(({ s, k }) => links.push(['Keycaps', `${s.name} — ${k.name}`, '#/keycaps/' + s.id]));
+    kitsOn(live.id).forEach(({ s, k, use }) => links.push(['Keycaps', `${s.name} — ${k.name}${kitUseShort(use) ? ' (' + kitUseShort(use) + ')' : ''}`, '#/keycaps/' + s.id]));
     savedKeycaps.forEach(s => kitsOf(s).filter(k => k.cameWith === live.id).forEach(k => links.push(['Came with it', `${s.name} — ${k.name}`, '#/keycaps/' + s.id])));   // v0.106.0
     partsOn(live.id).forEach(({ t, x: p }) => links.push([partRole(t, p), p.name, `#/${t}/${p.id}`]));
   } else if (type === 'switches') allocsOf(live).forEach(a => { const kb = savedKeyboards.find(b => b.id === a.keyboardId); if (kb) links.push(['Installed on', `${kb.name} × ${a.count}`, '#/keyboards/' + kb.id]); });
-  else if (type === 'keycaps') { kitsOf(live).forEach(k => { const kb = k.installedOn && savedKeyboards.find(b => b.id === k.installedOn); if (kb) links.push(['Installed on', `${k.name} → ${kb.name}`, '#/keyboards/' + kb.id]); });
+  else if (type === 'keycaps') { kitsOf(live).forEach(k => kitBoardsOf(k).forEach(id => { const kb = savedKeyboards.find(b => b.id === id), u = kitUseShort(kitUseOn(k, id)); if (kb) links.push(['Installed on', `${k.name} → ${kb.name}${u ? ' (' + u + ')' : ''}`, '#/keyboards/' + kb.id]); }));
     kitsOf(live).forEach(k => { const kb = k.cameWith && savedKeyboards.find(b => b.id === k.cameWith); if (kb) links.push(['Came with', `${k.name} ← ${kb.name}`, '#/keyboards/' + kb.id]); });   // v0.106.0
     const ref = live.gmkRef && gmkSets && gmkSets.find(r => r.id === live.gmkRef), c = completionOf(live); if (ref) links.push(['GMK catalog', `GMK ${ref.title}${c ? ` · ${c.have}/${c.total} kits` : ''}`, '']); }
   else if (live.installedOn) { const kb = savedKeyboards.find(b => b.id === live.installedOn); if (kb) links.push(['Installed on', kb.name, '#/keyboards/' + kb.id]); }
@@ -6977,6 +7168,7 @@ function drawSummary(view, x, type) {
   if ((live.alsoAvailable && ((live.alsoAvailable.groups || []).length || (live.alsoAvailable.layouts || []).length)) || avSiblings(type, live).length) secs.push(`<div class="sumsec" id="sumAvail"><div class="sec-title"><h4>Also available in</h4></div>${availHtml(live, type)}</div>`);
   if (type !== 'keyboards' && live.included) secs.push(`<div class="sumsec" id="sumIncluded"><h4>Included with the kit</h4><ul class="incl">${String(live.included).split('\n').filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`);
   if (!live.shopText && live.refUrl && /^https?:/.test(live.refUrl)) secs.push(`<div class="sumsec" id="sumShop"><h4>From the shop</h4><p class="sub" style="margin:0">Webpage: <a class="lnk" href="${esc(live.refUrl)}" target="_blank" rel="noopener">${esc(live.refUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\?.*$/, ''))} ↗</a></p></div>`);   // v0.95.0
+  if (Array.isArray(live.detailSources) && live.detailSources.length) secs.push(`<div class="sumsec" id="sumDetailSrc"><h4>Details from other pages</h4>${live.detailSources.map(d => `<p class="sub" style="margin:0 0 4px">${/^https?:/.test(d.url || '') ? `<a class="lnk" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.source || 'a shop')}</a>` : esc(d.source || 'a shop')}${d.at ? ' · ' + esc(fmtDate(d.at)) : ''}: ${esc((d.fields || []).join(', '))}</p>`).join('')}</div>`);   // v0.130.0
   if (live.shopText) secs.push(`<div class="sumsec" id="sumShop"><h4>From the shop</h4>${live.refUrl && /^https?:/.test(live.refUrl) ? `<p class="sub" style="margin:0 0 6px">Webpage: <a class="lnk" href="${esc(live.refUrl)}" target="_blank" rel="noopener">${esc(live.refUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\?.*$/, ''))} ↗</a></p>` : ''}<details class="shoptext"><summary>Shop's description</summary><div class="rd-shoptext">${esc(live.shopText).replace(/\n/g, '<br>')}</div></details><p class="sub" style="margin:6px 0 0;font-size:11.5px">Text and pictures from ${live.shopTextUrl ? `<a class="lnk" href="${esc(live.shopTextUrl)}" target="_blank" rel="noopener">${esc(live.shopTextSource || 'the shop')}</a>` : esc(live.shopTextSource || 'the shop')}${live.shopTextAt ? ', read ' + esc(fmtDate(live.shopTextAt)) : ''}. Prices are under ${type === 'keyboards' ? 'Build cost' : 'Paid and retail'}.</p></div>`);   // prices moved to Paid and retail (v0.86.0)
   const ext = live.summaryExtra || [];
   secs.push(`<div class="sumsec" id="sumExtra"><h4>Your details</h4>
@@ -7138,7 +7330,7 @@ async function buildCardCanvas(k, withSpend) {
   const hero = await loadImg(full || k.coverThumb || k.stockThumb) || await loadImgCors(k.refImage);
   const tiles = [];
   switchesOn(k.id).forEach(({ w, a }) => tiles.push({ tag: 'Switches', name: [w.manufacturer, w.name].filter(Boolean).join(' '), sub: `× ${a.count}${w.switchType ? ' · ' + w.switchType : ''}`, src: picOfItem(w) }));
-  kitsOn(k.id).forEach(({ s, k: kit }) => { let u = ''; try { u = kitPicNow(s, kit.name); } catch (e) {} tiles.push({ tag: 'Keycaps', name: s.name, sub: kit.name, src: u || picOfItem(s) || (s.kitStockCover && s.kitStockCover.thumb) || '' }); });
+  kitsOn(k.id).forEach(({ s, k: kit, use }) => { let u = ''; try { u = kitPicNow(s, kit.name); } catch (e) {} tiles.push({ tag: 'Keycaps', name: s.name, sub: kit.name + (use && use.whole === false ? ' · ' + (use.keys || (use.count ? use.count + ' keys' : 'some keys')) : ''), src: u || picOfItem(s) || (s.kitStockCover && s.kitStockCover.thumb) || '' }); });
   partsOn(k.id).forEach(({ t, x }) => tiles.push({ tag: partRole(t, x), name: x.name, sub: [x.manufacturer || x.maker, x.material || x.plateMaterial].filter(Boolean).join(' · '), src: picOfItem(x) }));
   for (const t of tiles) t.img = t.src ? (/^data:/.test(t.src) ? await loadImg(t.src) : await loadImgCors(t.src)) : null;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
@@ -7420,6 +7612,8 @@ function planKeycapImport(file) {
     if (!cur) return { x, status: 'new', changes: [], newKits: x.kits.length, updKits: 0 };
     const changes = KC_SET_FIELDS.filter(f => !sameAny(cur[f], x[f]));
     const curKits = new Map(kitsOf(cur).filter(k => k.importKey).map(k => [k.importKey, k])); kitsOf(cur).forEach(k => morePurchasesOf(k).forEach(p => { if (p.importKey && !curKits.has(p.importKey)) curKits.set(p.importKey, Object.assign({}, k, p)); }));   // v0.125.0
+    const splitK = new Set((cur.splitKits || []).map(z => z.importKey).filter(Boolean));   // v0.131.0: a Full Set spread over the kits in the app
+    x = Object.assign({}, x, { kits: x.kits.filter(k => !splitK.has(k.importKey)) });
     let newKits = 0, updKits = 0;
     x.kits.forEach(k => { const ck = curKits.get(k.importKey); if (!ck) newKits++; else if (KC_KIT_FIELDS.some(f => !sameAny(ck[f], k[f]))) updKits++; });
     if (newKits) changes.push(newKits + ' new kit' + (newKits === 1 ? '' : 's'));
@@ -7444,7 +7638,7 @@ function keycapRecord(r) {
     if (old.importKey && fromFile.has(old.importKey)) { used.add(old.importKey); return kitFromExcel(fromFile.get(old.importKey), old); }
     return old;                                    // app-added kit, or a kit no longer in Excel: left as it is
   });
-  const asBuy = new Set(kitsOf(cur || {}).flatMap(k => morePurchasesOf(k).map(p => p.importKey).filter(Boolean)));   // v0.125.0
+  const asBuy = new Set(kitsOf(cur || {}).flatMap(k => morePurchasesOf(k).map(p => p.importKey).filter(Boolean)).concat(((cur || {}).splitKits || []).map(z => z.importKey).filter(Boolean)));   // v0.125.0; v0.131.0 split full sets
   x.kits.forEach(k => { if (!used.has(k.importKey) && !asBuy.has(k.importKey)) kits.push(kitFromExcel(k)); });
   rec.kits = kits;
   return rec;
@@ -8065,7 +8259,7 @@ function buildWorkbook(version) {
   /* Keyboards */
   dataTab('Keyboards', '⌨️', ['Brand', 'Model', 'Color', 'Form Factor', 'Purchased From', 'Date', 'Modifications on Hand', 'Receipt', 'Pictures', 'Current Build'], [18, 22, 18, 22, 16, 12, 18, 24, 12, 30],
     ['Size', 'Layout', 'Status', 'Location', 'Date Received', 'Market Value', 'Notes'],
-    savedKeyboards.slice().sort(byExcel).map(k => { const sw = switchesOn(k.id).map(o => `${[o.w.manufacturer, o.w.name].filter(Boolean).join(' ')} × ${o.a.count}`), kc = kitsOn(k.id).map(o => `${o.s.name} — ${o.k.name}`), build = kc.concat(sw).join(' + ');
+    savedKeyboards.slice().sort(byExcel).map(k => { const sw = switchesOn(k.id).map(o => `${[o.w.manufacturer, o.w.name].filter(Boolean).join(' ')} × ${o.a.count}`), kc = kitsOn(k.id).map(o => `${o.s.name} — ${o.k.name}${kitUseShort(o.use) ? ' (' + kitUseShort(o.use) + ')' : ''}`), build = kc.concat(sw).join(' + ');
       return { ids: [k.id], money: k, lead: [k.brand, k.name, k.color, k.formFactorExcel || [k.size, k.connectivity].filter(Boolean).join(' · '), k.purchasedFrom, k.datePurchased, k.mods, k.receipt, k.pictureLink, build || k.currentBuildText],
         extra: [k.size, kbLayoutText(k), k.status, k.location, { date: 1, v: k.dateReceived }, { money: 1, v: valOf(k) }, k.notes] }; }), { date: 5, link: 8, green: 9 });
   /* Accessories, Cables, PCBs, Artisans share one shape */
@@ -8689,7 +8883,11 @@ function rdFields(p, v, type) {   // fields for a new entry of this type, from t
     // a plate spec like "Alu/Carbon fiber/PC/PEI/FR4" lists choices, so it is left blank
     const plt = pick('plate material', 'plate'); if (plt && !/[\/,]|\bor\b/i.test(plt) && typeof plateMaterialFrom === 'function') { const pm2 = plateMaterialFrom(plt); if (pm2) f.plateMaterial = pm2; }
     const mat = pick('material', 'materials'), matCase = /(?:top|bottom|case|housing)[^,;]*?[-:]\s*([^,;]+)/i.exec(mat), matWt = /weights?\s*[-:]\s*([^,;]+)/i.exec(mat);
-    const cm = pick('case material', 'top case material', 'top case', 'case') || (matCase ? matCase[1] : '') || (mat && !matWt ? mat : ''); if (cm) { const m = CASE_MATS.find(x => cm.toLowerCase().includes(x.toLowerCase().replace(/\s*\(.*\)/, ''))); f.caseMaterial = m || cm; }
+    const cm = pick('case material', 'top case material', 'top case', 'case materials', 'case') || (matCase ? matCase[1] : '') || (mat && !matWt ? mat : '');
+    const colV = (() => { const i = p.options.findIndex(o => /colou?r|finish|edition|colorway/i.test(o.name)); return v && i >= 0 ? String(v.opts[i] || '') : ''; })();   // the color option only (not the plate or PCB option)
+    const cmOf = t => { const l = String(t || '').toLowerCase(); return /anodi[sz]ed|e-?coat|^e-\s?\w|stone ?wash|alumin/.test(l) ? 'Aluminum' : /polycarbonate|\bpc\b/.test(l) ? 'Polycarbonate (PC)' : CASE_MATS.find(x => x !== 'Other' && l.includes(x.toLowerCase().replace(/\s*\(.*\)/, ''))) || ''; };
+    if (cm && /\bor\b|\/|,/i.test(cm)) { const m = cmOf(colV); if (m) f.caseMaterial = m; }   // v0.130.0: "Aluminum or Polycarbonate" lists choices: the color option decides (Anodized → Aluminum), else blank
+    else if (cm) { const m = CASE_MATS.find(x => cm.toLowerCase().includes(x.toLowerCase().replace(/\s*\(.*\)/, ''))); f.caseMaterial = m || cm; }
     const wtm = (s2) => WEIGHT_MATS.find(x => s2.toLowerCase().includes(x[1].toLowerCase().split(' ·')[0].replace(/\s*\(.*\)/, '').toLowerCase()));
     const wt = pick('weight material', 'weight'); if (wt) { if (/\d\s*(kg|g|lbs?)\b/i.test(wt)) f.weight = wt.replace(/\s*\(.*\)\s*$/, m2 => ' ' + m2.trim()).trim(); else { const m = wtm(wt); if (m) f.weightMaterial = m[1]; } }
     if (!f.weightMaterial && matWt) { const m = wtm(matWt[1]); if (m) f.weightMaterial = m[1]; }
@@ -8700,7 +8898,10 @@ function rdFields(p, v, type) {   // fields for a new entry of this type, from t
     const tx = p.text || '';   // specs written as sentences ("8-degree typing angle and 18.66mm front height")
     if (!f.typingAngle) { const m = /(\d+(?:\.\d+)?)\s*(?:°|-?\s*degrees?)\s+typing angle/i.exec(tx) || /typing angle(?:\s+of|\s+is|:)?\s*(\d+(?:\.\d+)?)\s*(?:°|degrees?)/i.exec(tx); if (m) f.typingAngle = m[1] + '°'; }
     if (!f.frontHeight) { const m = /(\d+(?:\.\d+)?)\s*mm\s+front height/i.exec(tx) || /front height(?:\s+of|\s+is|:)?\s*(\d+(?:\.\d+)?)\s*mm/i.exec(tx); if (m) f.frontHeight = m[1] + ' mm'; }
-    if (!f.mounting) { const ms = [...new Set([...tx.matchAll(/\b(pcb gasket|isolated top|leaf[- ]spring|o-?ring|gasket|top|tray|bottom|burger|sandwich|plateless|flex[- ]cut)\s+mount(?:ed|ing)?\b/gi)].map(m => m[1].replace(/^./, c => c.toUpperCase()) + ' mount'))]; if (ms.length) f.mounting = ms.slice(0, 3).join(', '); }
+    if (!f.mounting) { const ms = [...new Set([...tx.matchAll(/\b(silicone[- ]block|silicone|pcb gasket|isolated top|leaf[- ]spring|o-?ring|gasket|top|tray|bottom|burger|sandwich|plateless|flex[- ]cut|ball[- ]catch|tadpole)\s+mount(?:ed|ing)?\b/gi)].map(m => m[1].replace(/^./, c => c.toUpperCase()) + ' mount'))]; if (ms.length) f.mounting = ms.slice(0, 3).join(', '); }   // v0.130.0: KBDfans "Silicone block mount system"
+    if (!f.size || !f.bottomRow) { const hh = /\bhhkb(?:[- ]style)?\s+layout|\bhhkb\b\s*(?:-|–)?\s*(?:60%|layout)/i.exec(tx + ' ' + bare.join(' ')); if (hh) { if (!f.size) { const s60 = KB_SIZES.find(x => x.startsWith('60%')); if (s60) f.size = s60; } if (!f.bottomRow) f.bottomRow = 'HHKB'; } }   // "the Agar … HHKB-style layout"
+    if (!f.weightMaterial) { const wm = /\b(?:rear |internal |bottom )?(copper|brass|stainless steel|steel|tungsten|zinc alloy|aluminum)\s+(?:weight|counterweight)/i.exec(tx); if (wm) { const m = wtm(wm[1]); if (m) f.weightMaterial = m[1]; } }   // "The rear copper weight"
+    if (!f.caseMaterial && colV) { const m = cmOf(colV); if (m && /anodi[sz]ed|e-?coat|^e-\s?\w|stone ?wash|polycarbonate|\bpc\b|alumin/i.test(colV)) f.caseMaterial = m; }   // color option "Anodized coffee" → Aluminum
     if (!f.size) { const m = /(?<![\d.])(40|60|65|75|80|96|98|100)(?![\d.]|\s*(?:mm|g|kg|°))/.exec(p.title); if (m) { const s = KB_SIZES.find(x => x.startsWith(m[1] + '%') || (m[1] === '80' && /^TKL/.test(x)) || (m[1] === '100' && /^Full/.test(x))); if (s) f.size = s; } }   // "Neo 60 Cu", "Neo65
     if (designer) f.designer = designer;
     let colorOpt = optAt(/colou?r|finish|edition|colorway/i); if (colorOpt < 0) colorOpt = p.options.findIndex(o => /top case|^case$|^top$/i.test(o.name) && !o.values.every(x => /\b(wkl?|hhkb|tsangan|ansi|iso|pcb)\b/i.test(x))); const botOpt = p.options.findIndex(o => /bottom/i.test(o.name));
@@ -8793,7 +8994,7 @@ function rdNewRow(p, v, type) {
   const name = type === 'keycaps' ? f.name : (f.name || p.title), setName = f.name;
   const foreign = p.currency && p.currency !== 'USD', row0 = { vid: v ? v.id : '', vtitle: rdVariantLabel(v), type, name, setName, kitName: rdVariantLabel(v) || 'Base', shopPrice: v && v.price != null ? v.price : null, price: foreign ? null : v && v.price != null ? v.price : null, qty: packs, pack, img, copy: false, mode: 'new', itemId: '', replace: false };
   const row = row0; if (type === 'keycaps' && setName) { const words = String(setName).split(/\s+/).filter(w => w.length > 2); for (const w of words) { const re = new RegExp('^' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'); if (re.test(row.kitName) && row.kitName.replace(re, '').trim()) { row.kitName = row.kitName.replace(re, '').trim(); break; } } }   // "Illusion Base-Random" in set "Domikey Illusion" → "Base-Random"
-  const tg = readTarget('page'); if (tg && itemsOfType(tg.type).some(y => y.id === tg.id)) { row.type = tg.type; row.mode = 'existing'; row.itemId = tg.id; return row; }   // v0.96.0: reading into one entry
+  const tg = readTarget('page'); if (tg && itemsOfType(tg.type).some(y => y.id === tg.id)) { row.type = tg.type; row.mode = tg.fill ? 'fill' : 'existing'; row.itemId = tg.id; return row; }   // v0.96.0: reading into one entry
   const ex = rdSuggest(type, type === 'keycaps' ? setName : rdMatchLabel(type, Object.assign({}, f, { name })), type === 'keycaps' ? '' : rdPageUrl(p, v ? v.id : ''), type !== 'keycaps' && p.variants.length > 1, type === 'keyboards' ? f.color : ''); if (ex) { row.mode = 'existing'; row.itemId = ex; }
   return row;
 }
@@ -8801,22 +9002,22 @@ function rdMoney(p, n) { if (n == null || n === '') return ''; if (!p.currency |
 function rdVariantFromPickers() { const p = rdState.p, sel = [...document.querySelectorAll('[data-rdopt]')].map(s => s.value); return p.variants.find(v => sel.every((x, i) => v.opts[i] === x)) || null; }
 function rdRowHtml(r, i) {
   const p = rdState.p, types = LIST_TYPES.map(t => `<option value="${t}"${t === r.type ? ' selected' : ''}>${esc(SEC[t].title)}</option>`).join('');
-  const items = r.mode === 'existing' ? itemsOfType(r.type).map(x => [rdMatchLabel(r.type, x) || '(no name)', x.id]).sort((a, b) => a[0].localeCompare(b[0])) : [];
+  const items = r.mode === 'existing' || r.mode === 'fill' ? itemsOfType(r.type).map(x => [rdMatchLabel(r.type, x) || '(no name)', x.id]).sort((a, b) => a[0].localeCompare(b[0])) : [];
   const priceLbl = r.type === 'switches' && r.pack ? `Retail price for ${r.qty} pack${r.qty == 1 ? '' : 's'} of ${r.pack}` : 'Retail price';
   return `<div class="rd-row" data-i="${i}">
     <button type="button" class="rd-img" data-rdimg title="${p.images.length > 1 ? 'Click for the next picture' : ''}">${r.img ? `<img src="${esc(r.img)}" alt="" referrerpolicy="no-referrer">` : '<span class="sub">No picture</span>'}</button>
     <div class="rd-main">
       <div class="rd-head"><b>${esc(r.vtitle || p.title)}</b>${r.shopPrice != null ? `<span class="chip">${rdMoney(p, r.shopPrice * (r.type === 'switches' ? (r.qty || 1) : 1))} at ${esc(p.source)}</span>` : ''}<button class="btn rd-del" data-rddel title="Remove this line" aria-label="Remove this line">✕</button></div>
       <div class="rd-grid">
-        <label class="rc-f"><span>Save as</span><select class="select" data-rdmode><option value="new"${r.mode === 'new' ? ' selected' : ''}>New entry</option><option value="existing"${r.mode === 'existing' ? ' selected' : ''}>Add to an entry I have</option><option value="wish"${r.mode === 'wish' ? ' selected' : ''}>Wishlist (not bought)</option></select></label>
+        <label class="rc-f"><span>Save as</span><select class="select" data-rdmode><option value="new"${r.mode === 'new' ? ' selected' : ''}>New entry</option><option value="existing"${r.mode === 'existing' ? ' selected' : ''}>Add to an entry I have</option><option value="fill"${r.mode === 'fill' ? ' selected' : ''}>Fill missing details of an entry I have</option><option value="wish"${r.mode === 'wish' ? ' selected' : ''}>Wishlist (not bought)</option></select></label>
         <label class="rc-f"><span>Category</span><select class="select" data-rdtype>${types}</select></label>
-        ${r.mode === 'existing' ? `<label class="rc-f rd-wide"><span>Entry</span><select class="select" data-rditem><option value="">Choose…</option>${items.map(([n, id]) => `<option value="${esc(id)}"${id === r.itemId ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`
+        ${r.mode === 'existing' || r.mode === 'fill' ? `<label class="rc-f rd-wide"><span>Entry</span><select class="select" data-rditem><option value="">Choose…</option>${items.map(([n, id]) => `<option value="${esc(id)}"${id === r.itemId ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`
           : `<label class="rc-f rd-wide"><span>${r.type === 'keycaps' ? 'Set name' : 'Name'}</span><input class="input" data-rdname value="${esc(r.type === 'keycaps' ? r.setName : r.name)}"></label>`}
         ${r.type === 'keycaps' ? `<label class="rc-f"><span>Kit</span><input class="input" data-rdkit value="${esc(r.kitName)}"></label>` : ''}
         ${r.type === 'switches' ? `<label class="rc-f"><span>Packs</span><input class="input" type="number" min="1" step="1" data-rdqty value="${esc(r.qty)}"></label><label class="rc-f"><span>Switches per pack</span><input class="input" type="number" min="1" step="1" data-rdpack value="${r.pack == null ? '' : esc(r.pack)}" placeholder="?"></label>` : ''}
         <label class="rc-f"><span>${esc(priceLbl)}</span><div class="money-in"><span>$</span><input class="input" type="number" min="0" step="0.01" data-rdprice value="${r.price == null ? '' : esc(rcRound((r.price || 0) * (r.type === 'switches' ? (r.qty || 1) : 1)))}"${p.currency && p.currency !== 'USD' ? ' placeholder="US dollars"' : ''}></div>${p.currency && p.currency !== 'USD' && r.shopPrice != null ? `<span class="sub rd-cur">The shop sells in ${esc(p.currency)} (${esc(rdMoney(p, r.shopPrice))}). The app keeps US dollars, so type the US price or leave it empty.</span>` : ''}</label>
       </div>
-      <div class="rd-opts">${r.type === 'keycaps' && r.mode !== 'wish' ? `<label class="kownt" title="Click to switch: kits you don't own are added to the set as not owned (greyed in the Kit gallery)"><input type="checkbox" data-rdown${r.notOwned ? '' : ' checked'}><span class="kown-on">✓ I own this kit</span><span class="kown-off">Not owned: click if you own it</span></label>` : ''}${r.img && r.mode !== 'wish' ? `<label class="check"><input type="checkbox" data-rdcopy${r.copy ? ' checked' : ''}> Keep a copy of this picture (uses Firebase storage; otherwise it is saved as a link)</label>` : ''}
+      <div class="rd-opts"${r.mode === 'fill' ? ' hidden' : ''}>${r.type === 'keycaps' && r.mode !== 'wish' ? `<label class="kownt" title="Click to switch: kits you don't own are added to the set as not owned (greyed in the Kit gallery)"><input type="checkbox" data-rdown${r.notOwned ? '' : ' checked'}><span class="kown-on">✓ I own this kit</span><span class="kown-off">Not owned: click if you own it</span></label>` : ''}${r.img && r.mode !== 'wish' ? `<label class="check"><input type="checkbox" data-rdcopy${r.copy ? ' checked' : ''}> Keep a copy of this picture (uses Firebase storage; otherwise it is saved as a link)</label>` : ''}
         ${r.mode === 'existing' ? `<label class="check"><input type="checkbox" data-rdrep${r.replace ? ' checked' : ''}> Replace its product page, pictures, shop text and retail price (unticked: only empty fields are filled)</label>` : ''}</div>
       <div class="rd-note sub"></div></div></div>`;
 }
@@ -8827,7 +9028,8 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   rdState.rows.forEach(r => { if (r.type === 'keycaps' && r.mode !== 'wish') r.notOwned = !on; }); const rows = document.getElementById('rdRows'); if (rows) { rows.innerHTML = rdOwnBar() + rdState.rows.map(rdRowHtml).join(''); rdNotes(); } });
 function rdNotes() {
   document.querySelectorAll('#rdRows .rd-row').forEach(el => { const r = rdState.rows[+el.dataset.i], box = el.querySelector('.rd-note'); if (!r || !box) return; let h = '';
-    if (r.mode === 'existing' && r.itemId) { const x = itemsOfType(r.type).find(y => y.id === r.itemId); if (x) h = `Fills empty fields of <b>${esc(rdMatchLabel(r.type, x))}</b>${x.retailPrice != null && !r.replace ? ` · keeps its retail price ${money(x.retailPrice)}` : ''}${r.type === 'keycaps' ? (kitsOf(x).some(k => kitKey(k.name) === kitKey(r.kitName)) ? ` · kit “${esc(r.kitName)}” is already there; only its empty retail price is filled` : ` · adds kit “${esc(r.kitName)}”`) : ''}.`; }
+    if (r.mode === 'fill' && r.itemId) { const x = itemsOfType(r.type).find(y => y.id === r.itemId); if (x) h = `Fills only the empty details of <b>${esc(rdMatchLabel(r.type, x))}</b> that you tick after pressing Save (sizes, materials, mount, angle, what's included…). Its picture, link, color, price and shop text are kept.`; }
+    else if (r.mode === 'existing' && r.itemId) { const x = itemsOfType(r.type).find(y => y.id === r.itemId); if (x) h = `Fills empty fields of <b>${esc(rdMatchLabel(r.type, x))}</b>${x.retailPrice != null && !r.replace ? ` · keeps its retail price ${money(x.retailPrice)}` : ''}${r.type === 'keycaps' ? (kitsOf(x).some(k => kitKey(k.name) === kitKey(r.kitName)) ? ` · kit “${esc(r.kitName)}” is already there; only its empty retail price is filled` : ` · adds kit “${esc(r.kitName)}”`) : ''}.`; }
     else if (r.mode === 'new') { const same = rdState.rows.filter(y => y.mode === 'new' && y.type === 'keycaps' && r.type === 'keycaps' && String(y.setName).trim().toLowerCase() === String(r.setName).trim().toLowerCase()).length; h = r.type === 'keycaps' ? (same > 1 ? `One new set with ${same} kits.` : 'New keycap set with this kit.') : 'Saved as its own entry.'; if (r.type === 'switches' && r.pack) h += ` ${(r.qty || 1) * r.pack} switches · ${money(rcRound((r.price || 0) / r.pack))} each.`; }
     else if (r.mode === 'wish') h = 'Goes on your Wishlist with the retail price as the estimated price. Nothing is added to your collection.';
     box.innerHTML = h; });
@@ -8843,7 +9045,9 @@ function renderLinkReader() {
   const go = async () => { const u = document.getElementById('rdUrl').value.trim(), msg = document.getElementById('rdMsg'), btn = document.getElementById('rdGo'); if (!u) { msg.textContent = 'Paste a link first.'; return; }
     btn.disabled = true; msg.textContent = 'Reading the page…'; rdState = null; document.getElementById('rdBody').innerHTML = '';
     try { const p = await rdRead(u); const v0 = p.variants.find(v => v.id === p.variantId) || (p.variants.length === 1 ? p.variants[0] : null);
-      rdState = { p, rows: v0 || p.variants.length <= 1 ? [rdNewRow(p, v0 || p.variants[0] || null)] : [] }; msg.textContent = ''; rdDrawBody();
+      let vf = null; const tgf = readTarget('page'); if (!v0 && tgf && tgf.fill && p.variants.length) { const x = itemsOfType(tgf.type).find(y => y.id === tgf.id) || {}, want = String([x.color, x.layout, x.bottomRow].filter(Boolean).join(' ')).toLowerCase().split(/[\s/,-]+/).filter(w => w.length > 1), sc = v => want.filter(w => String(v.title || '').toLowerCase().includes(w)).length;
+        vf = p.variants.slice().sort((a2, b2) => sc(b2) - sc(a2))[0]; }   // v0.130.0: filling details: start with the option closest to the entry (its color)
+      rdState = { p, rows: v0 || vf || p.variants.length <= 1 ? [rdNewRow(p, v0 || vf || p.variants[0] || null)] : [] }; msg.textContent = ''; rdDrawBody();
     } catch (e) { msg.innerHTML = `<span style="color:var(--bad-text)">${esc(e.message || String(e))}</span>`; }
     btn.disabled = false; };
   document.getElementById('rdGo').onclick = go; document.getElementById('rdUrl').onkeydown = e => { if (e.key === 'Enter') go(); };
@@ -8879,7 +9083,7 @@ function rdDrawBody() {
     else if ('rdpack' in d) r.pack = parseInt(e.target.value, 10) || null;
     rdNotes(); });
   rows.addEventListener('change', e => { const el = e.target.closest('.rd-row'); if (!el) return; const i = +el.dataset.i, r = rdState.rows[i], d = e.target.dataset;
-    if ('rdmode' in d) { r.mode = e.target.value; if (r.mode === 'existing' && !r.itemId) { const v = p.variants.find(x => x.id === r.vid) || null; r.itemId = rdSuggest(r.type, r.type === 'keycaps' ? r.setName : rdMatchLabel(r.type, Object.assign({}, rdFields(p, v, r.type), { name: r.name })), r.type === 'keycaps' ? '' : rdPageUrl(p, r.vid), r.type !== 'keycaps' && p.variants.length > 1); } if (r.type === 'keycaps') rdState.rows.forEach(x => { if (x.type === 'keycaps') { x.mode = r.mode; x.itemId = r.itemId; } }); redraw(); }
+    if ('rdmode' in d) { r.mode = e.target.value; if ((r.mode === 'existing' || r.mode === 'fill') && !r.itemId) { const v = p.variants.find(x => x.id === r.vid) || null; r.itemId = rdSuggest(r.type, r.type === 'keycaps' ? r.setName : rdMatchLabel(r.type, Object.assign({}, rdFields(p, v, r.type), { name: r.name })), r.type === 'keycaps' ? '' : rdPageUrl(p, r.vid), r.type !== 'keycaps' && p.variants.length > 1); } if (r.type === 'keycaps') rdState.rows.forEach(x => { if (x.type === 'keycaps') { x.mode = r.mode; x.itemId = r.itemId; } }); redraw(); }
     else if ('rdtype' in d) { const v = p.variants.find(x => x.id === r.vid) || null, n = rdNewRow(p, v, e.target.value); n.price = r.price; n.qty = r.qty; n.copy = r.copy; if (r.mode === 'wish') n.mode = 'wish'; rdState.rows[i] = n; redraw(); }
     else if ('rditem' in d) { r.itemId = e.target.value; if (r.type === 'keycaps') { rdState.rows.forEach(x => { if (x.type === 'keycaps') x.itemId = r.itemId; }); redraw(); } else rdNotes(); } else if ('rdcopy' in d) r.copy = e.target.checked; else if ('rdown' in d) { r.notOwned = !e.target.checked; const ob = document.querySelector('.rd-ownbar'); if (ob) ob.outerHTML = rdOwnBar(); } else if ('rdrep' in d) { r.replace = e.target.checked; rdNotes(); } });
   rows.addEventListener('click', e => { const el = e.target.closest('.rd-row'); if (!el) return; const i = +el.dataset.i, r = rdState.rows[i];
@@ -8902,12 +9106,38 @@ async function rdKeepCopy(type, itemId, src, label) {   // the picture, fitted w
     const cur = itemsOfType(type).find(x => x.id === itemId); if (!cur || !cur.coverPhotoId) await withTimeout(colOfType(type).doc(itemId).update({ coverPhotoId: ref.id, coverThumb: thumb }));
   } finally { URL.revokeObjectURL(url); }
 }
+/* v0.130.0 (Faraz Dec 3): "Fill missing details of an entry I have": a second shop's page only fills details the entry is missing,
+   each ticked by hand; the entry's own picture, link, color, price and shop text are never touched. The shop's options are offered too (unticked). */
+const RD_FILL_SKIP = /^(name|ref\w*|shopText\w*|pictureLink|retail\w*|gmkRef|palette|kits|totalCount|notes|alsoAvailable|included|addedFrom|source)$/;
+function rdFillCands(r) {
+  const p = rdState.p, v = p.variants.find(y => y.id === r.vid) || null, x = itemsOfType(r.type).find(y => y.id === r.itemId); if (!x) return [];
+  const base = rdFields(p, v, r.type), out = [], show = (k, val) => Array.isArray(val) ? val.join(', ') : typeof val === 'boolean' ? (val ? 'Yes' : 'No') : k === 'keyboardType' ? ({ custom: 'Custom', prebuilt: 'Pre-built', vintage: 'Vintage' }[val] || val) : String(val);
+  Object.entries(base).forEach(([k, val]) => { if (RD_FILL_SKIP.test(k) || blank(val) || (Array.isArray(val) && !val.length) || !blank(x[k])) return; out.push({ k, val, label: mgLabel(k).replace(/ ([A-Z])(?=[a-z])/g, (m, c) => ' ' + c.toLowerCase()), show: show(k, val) }); });
+  if ((p.includes || []).length && blank(x.included)) out.push({ k: 'included', val: p.includes.join('\n'), label: 'Included with the kit', show: p.includes.join(' · ') });
+  const av = typeof avNorm === 'function' ? avNorm(rdAvailable(p, v)) : null; if (av && (av.groups.length || av.layouts.length)) out.push({ k: 'alsoAvailable', val: av, label: 'Options the shop sells', show: av.groups.map(g => `${g.name} (${g.values.length})`).join(', ') + (x.alsoAvailable ? ' · added to the options already there' : ''), off: true });
+  return out;
+}
+function rdFillDialog(rows) {
+  return new Promise(res => { const p = rdState.p, d = document.createElement('div'); d.className = 'gdlg'; d.id = 'rdFillDlg';
+    const groups = rows.map((r, gi) => ({ r, x: itemsOfType(r.type).find(y => y.id === r.itemId), c: rdFillCands(r), gi }));
+    d.innerHTML = `<div class="card kv-card" style="max-width:620px"><div class="sec-title"><h3>Fill missing details from ${esc(p.source)}</h3><button class="btn" data-x>✕</button></div>
+      <p class="sub" style="margin:0 0 8px">Only details the entry doesn't have yet are listed. Tick the ones to save; the entry's picture, link, color, price and shop text stay as they are.</p>
+      ${groups.map(g => `<div class="rdfill-g"><b>${esc(rcLabel(g.r.type, g.x) || g.x.name)}</b>${g.c.length ? `<div class="btnrow" style="margin:4px 0"><button class="lnk" type="button" data-fall="${g.gi}">Tick all</button><button class="lnk" type="button" data-fnone="${g.gi}">Untick all</button></div>${g.c.map((c, ci) => `<label class="check rdfill-row"><input type="checkbox" data-fg="${g.gi}" data-fc="${ci}"${c.off ? '' : ' checked'}> <span><b>${esc(c.label)}</b>: ${esc(c.show).replace(/\n/g, ' · ')}</span></label>`).join('')}` : `<p class="sub" style="margin:4px 0 0">Nothing to fill: it already has every detail this page gives.</p>`}</div>`).join('')}
+      <div class="btnrow" style="margin-top:12px"><button class="btn primary" id="rdFillGo">Fill the ticked details</button><button class="btn" data-x>Keep reviewing</button></div></div>`;
+    document.body.appendChild(d);
+    const close = v => { d.remove(); res(v); };
+    d.onclick = e => { if (e.target === d || e.target.closest('[data-x]')) { close(false); return; }
+      const a = e.target.closest('[data-fall],[data-fnone]'); if (a) { const g = a.dataset.fall ?? a.dataset.fnone; d.querySelectorAll(`[data-fg="${g}"]`).forEach(c => c.checked = a.dataset.fall != null); return; }
+      if (e.target.id === 'rdFillGo') { groups.forEach(g => { g.r.fillPick = g.c.filter((c, ci) => d.querySelector(`[data-fg="${g.gi}"][data-fc="${ci}"]`)?.checked); }); close(true); } };
+  });
+}
 async function rdSave() {
   const p = rdState.p, err = document.getElementById('rdErr'), btn = document.getElementById('rdSave'), bad = []; err.textContent = '';
-  rdState.rows.forEach((r, i) => { const n = `Line ${i + 1}`; if (r.mode === 'existing' && !r.itemId) bad.push(n + ': choose the entry, or pick “New entry”.'); if (r.mode !== 'existing' && !String(r.type === 'keycaps' ? r.setName : r.name).trim()) bad.push(n + ': enter a name.'); if (r.type === 'keycaps' && !String(r.kitName).trim()) bad.push(n + ': enter a kit name.'); if (r.price != null && (!isFinite(r.price) || r.price < 0)) bad.push(n + ': the retail price is not valid.'); });
+  rdState.rows.forEach((r, i) => { const n = `Line ${i + 1}`; if (r.mode === 'fill' && !r.itemId) bad.push(n + ': choose the entry to fill.'); if (r.mode === 'existing' && !r.itemId) bad.push(n + ': choose the entry, or pick “New entry”.'); if (r.mode !== 'existing' && r.mode !== 'fill' && !String(r.type === 'keycaps' ? r.setName : r.name).trim()) bad.push(n + ': enter a name.'); if (r.type === 'keycaps' && r.mode !== 'fill' && !String(r.kitName).trim()) bad.push(n + ': enter a kit name.'); if (r.price != null && (!isFinite(r.price) || r.price < 0)) bad.push(n + ': the retail price is not valid.'); });
   if (!rdState.rows.length) bad.push('Add at least one option.'); if (bad.length) { err.innerHTML = bad.map(esc).join('<br>'); return; }
-  const nNew = rdState.rows.filter(r => r.mode === 'new').length, nUpd = rdState.rows.filter(r => r.mode === 'existing').length, nWish = rdState.rows.filter(r => r.mode === 'wish').length;
-  if (!(await askConfirm(`Save from ${p.source}? ${[nNew ? nNew + ' new' : '', nUpd ? nUpd + ' to existing entries' : '', nWish ? nWish + ' to the wishlist' : ''].filter(Boolean).join(', ')}.`, { ok: 'Save', cancel: 'Keep reviewing' }))) return;
+  const nNew = rdState.rows.filter(r => r.mode === 'new').length, nUpd = rdState.rows.filter(r => r.mode === 'existing').length, nWish = rdState.rows.filter(r => r.mode === 'wish').length, nFill = rdState.rows.filter(r => r.mode === 'fill').length;
+  if (nFill) { if (!(await rdFillDialog(rdState.rows.filter(r => r.mode === 'fill')))) return; }   // v0.130.0: tick the details to fill
+  else if (!(await askConfirm(`Save from ${p.source}? ${[nNew ? nNew + ' new' : '', nUpd ? nUpd + ' to existing entries' : '', nWish ? nWish + ' to the wishlist' : ''].filter(Boolean).join(', ')}.`, { ok: 'Save', cancel: 'Keep reviewing' }))) return;
   btn.disabled = true; btn.textContent = 'Saving…';
   const now = firebase.firestore.FieldValue.serverTimestamp(), today = todayIso(), done = [], copyFails = [];
   const pageUrl = v => rdPageUrl(p, v);
@@ -8920,6 +9150,11 @@ async function rdSave() {
     const kcNew = new Map(), kcKits = new Map();   // new keycap sets: one record per set name; kits already written to an existing set in this save
     for (const r of rdState.rows) {
       const v = p.variants.find(x => x.id === r.vid) || null, base = rdFields(p, v, r.type);
+      if (r.mode === 'fill') { const x = itemsOfType(r.type).find(y => y.id === r.itemId), pick = (r.fillPick || []), upd = {};   // v0.130.0: only the ticked empty details
+        pick.forEach(c => { if (c.k === 'alsoAvailable') upd.alsoAvailable = x.alsoAvailable && typeof avMerge === 'function' ? avMerge(x.alsoAvailable, c.val) : c.val; else if (blank(x[c.k])) upd[c.k] = c.val; });
+        if (Object.keys(upd).length) { snapSpelling(upd); upd.detailSources = (Array.isArray(x.detailSources) ? x.detailSources : []).concat([{ source: p.source, url: pageUrl(r.vid), at: today, fields: pick.map(c => c.label) }]);
+          await withTimeout(colOfType(r.type).doc(x.id).update(Object.assign(upd, { updatedAt: now, appVersion: APP_VERSION }))); }
+        done.push({ label: rcLabel(r.type, x) || x.name, what: pick.length ? `${pick.length} detail${pick.length === 1 ? '' : 's'} filled` : 'nothing filled', href: `#/${r.type}/${x.id}` }); continue; }
       if (r.mode === 'wish') { const cat = { keyboards: 'Keyboards', switches: 'Switches', keycaps: 'Keycaps', pcbs: 'PCBs', artisans: 'Artisans', accessories: 'Accessories' }[r.type];
         const d = clean({ category: cat, name: r.type === 'keycaps' ? r.setName : r.name, version: r.type === 'keycaps' ? r.kitName : r.vtitle, platform: p.vendor, estPrice: r.price == null ? null : rcRound(r.price * (r.type === 'switches' ? r.qty || 1 : 1)), link: pageUrl(r.vid), status: 'wanted', notes: 'From ' + p.source, createdAt: now, updatedAt: now, source: 'app', addedFrom: 'product page' });
         await withTimeout(wishCol().add(d)); done.push({ label: d.name + (d.version ? ' — ' + d.version : ''), what: 'wishlist', href: '#/wishlist' }); continue; }
@@ -9950,6 +10185,7 @@ function drawThemeCard() {
       <div class="fld"><label for="thBs">Border style</label><select class="input" id="thBs">${['solid', 'dashed', 'dotted', 'double'].map(o => `<option value="${o}"${v['--bs'] === o ? ' selected' : ''}>${o[0].toUpperCase() + o.slice(1)}</option>`).join('')}</select></div>
       <div class="fld"><label for="thFont">Font</label><select class="input" id="thFont">${Object.keys(FONTS).map(f => `<option value="${f}"${(c.font || T.font || 'system') === f ? ' selected' : ''}>${FONTS[f][0]}</option>`).join('')}</select></div>
       <div class="fld"><label for="thSize">Size and spacing</label><select class="input" id="thSize">${[['compact', 'Compact'], ['normal', 'Normal'], ['roomy', 'Roomy']].map(o => `<option value="${o[0]}"${(c.size || 'normal') === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></div>
+      <div class="fld"><label for="thLayout">Layout on this device</label><select class="input" id="thLayout">${[['auto', 'Automatic'], ['phone', 'Phone layout'], ['full', 'Sidebar layout']].map(o => `<option value="${o[0]}"${(lsRaw('kbc_layout') || 'auto') === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select><span class="sub" style="margin:2px 0 0" id="thLayoutHint">${layoutHint()}</span></div>
     </div>`;
   const set = (patch, redraw) => { applyTheme(Object.assign({}, themeCfg, patch)); if (redraw) drawThemeCard(); };
   box.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => set({ preset: b.dataset.theme, accent: '', accents: null, label: '', bg: '', radius: null, bw: 1, bstyle: '', font: '' }, true));
@@ -9961,7 +10197,11 @@ function drawThemeCard() {
   $('thRadius').oninput = e => { set({ radius: +e.target.value }); $('thRadiusV').textContent = e.target.value + ' px'; };
   $('thBw').oninput = e => { set({ bw: +e.target.value }); $('thBwV').textContent = e.target.value + ' px'; };
   $('thBs').onchange = e => set({ bstyle: e.target.value }); $('thFont').onchange = e => set({ font: e.target.value }); $('thSize').onchange = e => set({ size: e.target.value });
+  $('thLayout').onchange = e => { try { localStorage.setItem('kbc_layout', e.target.value); } catch (er) {} if (window.kbLay) kbLay(); $('thLayoutHint').textContent = layoutHint(); };
 }
+function lsRaw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function layoutHint() { const m = lsRaw('kbc_layout') || 'auto', on = document.documentElement.classList.contains('phonelay') || window.innerWidth <= 700;   // v0.130.0
+  return (m === 'auto' ? 'Touch screens up to 1100 px wide (an unfolded phone, a small tablet) use the phone layout; computers keep the sidebar.' : m === 'phone' ? 'The phone layout (top bar, bottom menu, full menu) at every width on this device.' : 'The sidebar at every width that fits it; phones narrower than 700 px still use the phone layout.') + ` Only this device. Now: ${on ? 'phone layout' : 'sidebar'} (${window.innerWidth} px wide).`; }
 /* ===================== Offline (v0.59.0) =====================
    1. Device cache: Firestore keeps a copy of everything you have opened on this device and queues changes made
       without signal (enablePersistence). 2. While offline, a save does not wait for Firebase's answer: it is kept
