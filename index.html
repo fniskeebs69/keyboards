@@ -176,6 +176,18 @@
     .pagehead .tools:has([data-addmenu]) > #btnSelect, .pagehead .tools:has([data-addmenu]) > .hmenu { flex: 1 1 0; } .pagehead .tools:has([data-addmenu]) > .hmenu > .hmb { width: 100%; justify-content: center; } .pagehead .tools:has([data-addmenu]) > #btnSelect { justify-content: center; }
   }
   #rbCard [hidden] { display: none !important; }
+  .mp-card { margin-top: 18px; padding-top: 14px; border-top: var(--bw) var(--bs) var(--line); }
+  .mp-list { display: grid; gap: 0; border: var(--bw) var(--bs) var(--line-2); border-radius: var(--radius-s); overflow: hidden; font-size: 13px; }
+  .mp-row { display: grid; grid-template-columns: 26px 110px minmax(0, 1fr) 100px 90px 120px; gap: 8px; align-items: center; padding: 7px 10px; border-top: var(--bw) var(--bs) var(--line); }
+  .mp-row:first-child { border-top: 0; } .mp-row.mp-first { background: var(--bg-2); } .mp-row.mp-tot { background: var(--bg-2); }
+  .mp-n { color: var(--text-3); font-variant-numeric: tabular-nums; } .mp-p, .mp-c { text-align: right; font-variant-numeric: tabular-nums; } .mp-a { text-align: right; } .mp-a .sub { font-size: 11.5px; margin: 0; }
+  .mp-s { overflow-wrap: anywhere; } .mp-x { color: var(--bad-text); }
+  @media (max-width: 700px) { .mp-row { grid-template-columns: 22px minmax(0, 1fr) auto; } .mp-d { grid-column: 2; } .mp-s { grid-column: 2 / -1; } .mp-c { grid-column: 2; text-align: left; } .mp-p { grid-column: 3; grid-row: 1; } .mp-a { grid-column: 2 / -1; text-align: left; } }
+  .mp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; } .mp-grid > label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-2); } .mp-grid > .wide { grid-column: 1 / -1; }
+  @media (max-width: 600px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
+  .mp-totline { margin: 12px 0 0; }
+  .kmp { margin-top: 6px; } .kit-grid .kacq { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; } .kit-grid .kacq label.check { display: inline-flex; gap: 6px; align-items: center; } .kmp-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+  .rc-howrow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 6px; } .rc-howrow .select { max-width: 100%; } .rc-howrow .sub { margin: 0; font-size: 12.5px; }
   .rc-share { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; padding: 10px 12px; border: var(--bw) var(--bs) var(--line-2); border-radius: var(--radius-s); font-size: 13px; }
   .rc-share[hidden] { display: none; }
   .rb-pics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -587,6 +599,9 @@
   .snddot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; display: inline-block; margin-right: 6px; flex-shrink: 0; } .sndrec.on .snddot { animation: sndpulse 1s infinite; }
   @keyframes sndpulse { 50% { opacity: .25; } }
   .askdlg { z-index: 200; } .gdlg > .askcard { width: min(440px, 100%); } .askmsg { margin: 0; font-size: 15px; line-height: 1.5; } .askcard .btn.danger { background: #b4232f; border-color: #d43c48; color: #fff; }
+  .sndarch { display: block; padding: 6px 0; }
+  .parch { position: absolute; bottom: 6px; left: 6px; top: auto; }
+  .arc-steps { margin: 10px 0 0; padding-left: 20px; } .arc-steps li { margin: 0 0 10px; } .arc-steps .btnrow { margin-top: 6px; }
   .pstock { position: absolute; top: 6px; right: 6px; max-width: 80%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cwmatrow { grid-column: 1 / -1; margin-top: 4px; } .cwmatrow .cwmat { width: 100%; }
   .sumdesc { margin: 6px 0 0; color: var(--text-2); line-height: 1.5; }
@@ -759,7 +774,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ===================== App constants ===================== */
-const APP_VERSION = 'v0.124.0';
+const APP_VERSION = 'v0.129.0';
 (function takeSharedLink() {   // a page shared to the app from the phone's share sheet arrives as ?url= / ?text=
   try { const q = new URLSearchParams(location.search), raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' '), m = /https?:\/\/[^\s"'<>]+/i.exec(raw);
     if (m) { sessionStorage.setItem('kbc_link', m[0]); history.replaceState(null, '', location.pathname + '#/import/link'); } } catch (e) {}
@@ -896,10 +911,21 @@ function renderNav(active) {
 const SAMPLE_KEYBOARDS = [{"id": "sample-row3", "isSample": true, "excelRow": 3, "brand": "Keychron", "name": "Q6 Max", "color": "Space Grey", "size": "Full Size", "connectivity": "Wireless (3-Mode)", "purchasedFrom": "Amazon", "datePurchased": "2024-07-26", "mods": "", "receiptText": "C:\\Users\\17327\\OneDrive\\Documents\\Keyboards\\All Receipts\\Keyboards\\Keychron Q6 Max Order Details.pdf", "receiptUrl": null, "pictureLabel": "View Keychron Q6 Max", "pictureUrl": "https://www.keychron.com/products/keychron-q6-max-qmk-via-wireless-custom-mechanical-keyboard", "currentBuildText": "MT3 Jasmine — Base Kit + Gateron Oil King V2", "price": 239.99, "taxRate": 0.06625, "shipping": 0, "discounts": 0, "excelTotal": 255.88933749999998}, {"id": "sample-row6", "isSample": true, "excelRow": 6, "brand": "Drop", "name": "CSTM80 Barebones", "color": "Black", "size": "TKL 80%", "connectivity": "Wired", "purchasedFrom": "Ebay", "datePurchased": "2025-08-10", "mods": "Overgrowth Decorative Case, Rocky Bird Decorative Case, Neighbors Decorative Case, Aluminum Decorative Case (Black), Switch Plates (Aluminum), Switch Plates (Carbon Fiber), Base Weight (Brass), ZX Decorative Case, Base Weight (Stainless Steel Chroma Mirror PVD), Aluminum Decorative Case (Silver), Decorative Case (Laser Bright White), Decorative Case (Shinai Green), Switch Plate (Brass)", "receiptText": "C:\\Users\\17327\\OneDrive\\Documents\\Keyboards\\All Receipts\\Keyboards\\Drop CSTM80 Barebones Order details _ eBay.pdf", "receiptUrl": null, "pictureLabel": "View Drop CSTM80 Barebones", "pictureUrl": "https://drop.com/buy/drop-cstm80-mechanical-keyboard", "currentBuildText": "", "price": 79.99, "taxRate": 0.077, "shipping": 13, "discounts": 5, "excelTotal": 94.14922999999999}, {"id": "sample-row7", "isSample": true, "excelRow": 7, "brand": "Drop × Keydous", "name": "NJ-80", "color": "White", "size": "75%", "connectivity": "Wireless (3-Mode)", "purchasedFrom": "Ebay", "datePurchased": "2025-08-21", "mods": "", "receiptText": "https://d.docs.live.net/af523fed51b777c6/Documents/Keyboards/All%20Receipts/Keyboards/Keydous%20NJ80%20Order%20details%20_%20eBay.pdf", "receiptUrl": "https://d.docs.live.net/af523fed51b777c6/Documents/Keyboards/All%20Receipts/Keyboards/Keydous%20NJ80%20Order%20details%20_%20eBay.pdf", "pictureLabel": "View Drop X Keydous NJ-80", "pictureUrl": "https://drop.com/buy/drop-x-keydous-nj-80-wireless-keyboard", "currentBuildText": "", "price": 38, "taxRate": 0.0663, "shipping": 0, "discounts": 40.52, "excelTotal": -0.0005999999999986017}, {"id": "sample-row30", "isSample": true, "excelRow": 30, "brand": "Qwertykeys", "name": "Neo65 Cu", "color": "Red Anodized", "size": "65%", "connectivity": "Wired", "purchasedFrom": "PayPal", "datePurchased": "2026-01-11", "mods": "Brass + Dusk Mirror PVD Weight (Included), Aluminum Plate (Included), Solder PCB (Included)", "receiptText": "🔗 View Receipt", "receiptUrl": "https://www.paypal.com/myaccount/activities/print-details/9EJ097615K518790U", "pictureLabel": "🔗 View Receipt", "pictureUrl": "https://www.paypal.com/myaccount/activities/print-details/9EJ097615K518790U", "currentBuildText": "", "price": 170, "taxRate": 0, "shipping": 0, "discounts": 0, "excelTotal": 170}, {"id": "sample-row46", "isSample": true, "excelRow": 46, "brand": "Omnitype", "name": "Float65", "color": "Caution Orange", "size": "65%", "connectivity": "Wired", "purchasedFrom": "Omnitype", "datePurchased": "2026-02-26", "mods": "", "receiptText": "Receipt OT128828", "receiptUrl": null, "pictureLabel": "", "pictureUrl": null, "currentBuildText": "", "price": 119.99, "taxRate": 0.0663, "shipping": 14.86, "discounts": 0, "excelTotal": 142.805337}];
 const favs = new Set(); // favorite stars on samples: in memory only until saving arrives
 
-function paidPreTax(k) { return (Number(k.price) || 0) - (Number(k.discounts) || 0); }   // v0.105.0 (Faraz Nov 24): the item price you paid, without tax and without shipping (the shop's price has neither), after discounts
-function kbTotal(k) { // Excel formula: Price x (1 + Tax Rate) + Shipping - Discounts
+/* v0.125.0 (Faraz Nov 29): one entry can hold several purchases of the same thing (bought at other times, from other sellers).
+   The entry's own purchase fields stay purchase 1; the others are morePurchases [{ id, datePurchased, dateReceived, purchasedFrom,
+   orderNumber, receipt, pictureLink, price, taxRate, shipping, discounts, count (switches) / quantity, note }]. Every total adds them up;
+   a switch entry's Total count is all of its switches, so the loose count is worked out from everything bought. */
+const MP_TYPES = ['switches', 'accessories', 'keycaps'];
+function morePurchasesOf(x) { return x && Array.isArray(x.morePurchases) ? x.morePurchases : []; }
+function purchasesOf(x) { return [x].concat(morePurchasesOf(x)); }
+function kbTotal1(k) { // one purchase. Excel formula: Price x (1 + Tax Rate) + Shipping - Discounts
   return (Number(k.price) || 0) * (1 + (Number(k.taxRate) || 0)) + (Number(k.shipping) || 0) - (Number(k.discounts) || 0);
 }
+function kbTotal(k) { return kbTotal1(k) + morePurchasesOf(k).reduce((a, p) => a + kbTotal1(p), 0); }   // every purchase of the entry
+function paidPreTax1(k) { return (Number(k.price) || 0) - (Number(k.discounts) || 0); }
+function paidPreTax(k) { return paidPreTax1(k) + morePurchasesOf(k).reduce((a, p) => a + paidPreTax1(p), 0); }   // v0.105.0 (Faraz Nov 24): the item price you paid, without tax and without shipping (the shop's price has neither)
+function mpMoreCount(w) { return morePurchasesOf(w).reduce((a, p) => a + (Number(p.count) || 0), 0); }
+function mpFirstCount(w) { return w.totalCount == null || w.totalCount === '' ? null : Math.max(0, Number(w.totalCount) - mpMoreCount(w)); }   // switches in purchase 1
 /* Saved keyboards come live from Firestore: keyboard_collection/main/keyboards/<id> */
 let savedKeyboards = [];      // filled by the live listener
 let kbLoaded = false;         // true after the first server answer
@@ -1012,7 +1038,7 @@ function undoToast(msg, list) {
    (installed switches, kits, parts, build timeline) move to the keeper. The sacrifice is then deleted.
    Undo for 10 seconds puts both records and every moved link back. */
 const MG_ONE = { keyboards: 'keyboard', switches: 'switch entry', keycaps: 'keycap set', pcbs: 'PCB', artisans: 'artisan', accessories: 'accessory' };
-const MG_SKIP = new Set(['id', 'createdAt', 'updatedAt', 'appVersion', 'source', 'addedFrom', 'isSample', 'doneAt', 'inQueue', 'values', 'isFavorite', 'colorway', 'palette', 'summaryExtra', 'summaryHidden', 'refImages', 'kits', 'allocations',
+const MG_SKIP = new Set(['morePurchases', 'id', 'createdAt', 'updatedAt', 'appVersion', 'source', 'addedFrom', 'isSample', 'doneAt', 'inQueue', 'values', 'isFavorite', 'colorway', 'palette', 'summaryExtra', 'summaryHidden', 'refImages', 'kits', 'allocations',
   'importKey', 'importAliases', 'excelRow', 'excelRows', 'excelTotal', 'excelTab', 'importNotes', 'importedTotal', 'formFactorExcel', 'kitsPurchasedExcel', 'coverPhotoId', 'coverThumb', 'coverFit', 'stockPhotoId', 'stockThumb',
   'kitStock', 'kitStockCover', 'kitPhotos', 'kitLinks', 'kitPicPick', 'kitPicFrom', 'coverKit', 'descriptionOwn', 'shopTextSource', 'shopTextUrl', 'shopTextAt', 'retailPriceAt', 'retailSource', 'retailCount', 'refImage', 'refSource', 'countApprox']);
 const MG_FOLLOW = { description: ['descriptionOwn'], shopText: ['shopTextSource', 'shopTextUrl', 'shopTextAt'], retailPrice: ['retailPriceAt', 'retailSource', 'retailCount'], refUrl: ['refImage', 'refSource'], totalCount: ['countApprox'] };
@@ -1046,9 +1072,15 @@ function mgShow(f, v, type) {
   if (typeof v === 'object') return Object.keys(v).length + ' values';
   return String(v);
 }
-function mgPlan(type, keep, sac) {
+function mgSepOffer(type, keep, sac) {   // v0.125.0: keep both purchases (switches, accessories), or fold same-name kits (keycaps)
+  if (type === 'keycaps') return mgKitPairs(keep, sac).length > 0;
+  return ['switches', 'accessories'].includes(type) && mpHasPurchase(keep) && mpHasPurchase(sac);
+}
+function mgKitPairs(keep, sac) { const nk = n => String(n || '').toLowerCase().replace(/\bkits?\b/g, '').replace(/[^a-z0-9]+/g, ''), K = kitsOf(keep).filter(k => !k.notOwned), used = new Set();
+  return kitsOf(sac).filter(k => !k.notOwned).map(s => { const k = K.find(y => !used.has(y.id) && nk(y.name) && nk(y.name) === nk(s.name)); if (k) { used.add(k.id); return [k, s]; } return null; }).filter(Boolean); }
+function mgPlan(type, keep, sac, sep) {
   const asks = [], fills = [];
-  [...new Set([...Object.keys(keep), ...Object.keys(sac)])].filter(f => !MG_SKIP.has(f) && f !== 'createdIso' && !f.startsWith('_')).sort().forEach(f => {
+  [...new Set([...Object.keys(keep), ...Object.keys(sac)])].filter(f => !MG_SKIP.has(f) && f !== 'createdIso' && !f.startsWith('_') && !(sep && type !== 'keycaps' && (MP_FIELDS.includes(f) || f === 'totalCount' || f === 'countApprox'))).sort().forEach(f => {
     const k = keep[f], s = sac[f]; if (mgEmpty(s)) return;
     if (mgEmpty(k)) fills.push(f);
     else if (!mgSame(k, s)) asks.push({ f, k, s, canBoth: MG_TEXT.has(f) && typeof k === 'string' && typeof s === 'string', canAdd: !!(MG_ADD[type] && MG_ADD[type].has(f)) });
@@ -1058,7 +1090,7 @@ function mgPlan(type, keep, sac) {
 }
 function mgUnion(a, b, key) { const out = (a || []).slice(), seen = new Set(out.map(key)); (b || []).forEach(x => { const k = key(x); if (!seen.has(k)) { seen.add(k); out.push(x); } }); return out; }
 function mgBuild(type, keep, sac, choice) {   // the keeper's new fields; FieldValue.delete() where a follower must go
-  const DEL = firebase.firestore.FieldValue.delete(), upd = {}, { asks, fills } = mgPlan(type, keep, sac), r2 = n => Math.round(n * 100) / 100;
+  const sep = !!(choice && choice.__sep) && mgSepOffer(type, keep, sac), DEL = firebase.firestore.FieldValue.delete(), upd = {}, { asks, fills } = mgPlan(type, keep, sac, sep), r2 = n => Math.round(n * 100) / 100;
   const follow = f => (MG_FOLLOW[f] || []).forEach(x => { upd[x] = blank(sac[x]) ? DEL : sac[x]; });
   fills.forEach(f => { upd[f] = sac[f]; follow(f); });
   asks.forEach(({ f, k, s }) => { const c = choice[f] || 'k';
@@ -1075,7 +1107,11 @@ function mgBuild(type, keep, sac, choice) {   // the keeper's new fields; FieldV
   if ((sac.summaryHidden || []).length) upd.summaryHidden = [...new Set([...(keep.summaryHidden || []), ...sac.summaryHidden])];
   if ((sac.refImages || []).length) upd.refImages = [...new Set([...(keep.refImages || []), ...sac.refImages])];
   // where the entry came from in the workbook
-  if (!keep.importKey && sac.importKey) MG_ID.forEach(f => { if (!blank(sac[f])) upd[f] = sac[f]; });
+  if (sep && type !== 'keycaps') {   // v0.125.0: the sacrifice's purchase (with its workbook row) becomes another purchase of the keeper
+    upd.morePurchases = morePurchasesOf(keep).concat([mpRowFrom(sac, type, { from: 'merge', mergedFrom: rcLabel(type, sac) || sac.name || '' })], morePurchasesOf(sac));
+    if (type === 'switches' && (keep.totalCount != null || sac.totalCount != null)) upd.totalCount = (Number(keep.totalCount) || 0) + (Number(sac.totalCount) || 0);
+  } else if (morePurchasesOf(sac).length) upd.morePurchases = morePurchasesOf(keep).concat(morePurchasesOf(sac));
+  if (!keep.importKey && sac.importKey && !(sep && type !== 'keycaps')) MG_ID.forEach(f => { if (!blank(sac[f])) upd[f] = sac[f]; });
   const al = new Set([...(keep.importAliases || []), ...(sac.importAliases || [])]); if (keep.importKey && sac.importKey && sac.importKey !== keep.importKey) al.add(sac.importKey);
   const keyNow = upd.importKey || keep.importKey; al.delete(keyNow); if (al.size) upd.importAliases = [...al];
   if (Array.isArray(sac.excelRows)) upd.excelRows = [...new Set([...(keep.excelRows || []), ...sac.excelRows])].sort((a, b) => a - b);
@@ -1091,7 +1127,9 @@ function mgBuild(type, keep, sac, choice) {   // the keeper's new fields; FieldV
   if (sac.kitPicPick && Object.keys(sac.kitPicPick).length) upd.kitPicPick = Object.assign({}, sac.kitPicPick, keep.kitPicPick || {});   // v0.101.0
   // keycap kits: all of them, ids kept unique
   const kitIdMap = {};
-  if (type === 'keycaps' && kitsOf(sac).length) { const ids = new Set(kitsOf(keep).map(x => x.id)); upd.kits = kitsOf(keep).concat(kitsOf(sac).map(x => { if (!ids.has(x.id)) return x; const n = newKitId(); kitIdMap[x.id] = n; return Object.assign({}, x, { id: n }); })); }
+  if (type === 'keycaps' && kitsOf(sac).length) { const ids = new Set(kitsOf(keep).map(x => x.id)), pairs = sep ? mgKitPairs(keep, sac) : [], folded = new Map(pairs.map(([k, s]) => [s.id, k.id]));
+    const kk = kitsOf(keep).map(x => Object.assign({}, x)); pairs.forEach(([k, s]) => { const t = kk.find(y => y.id === k.id); t.morePurchases = morePurchasesOf(t).concat([mpRowFrom(s, 'keycaps', { from: 'merge', mergedFrom: (sac.name || '') + ' — ' + (s.name || '') })], morePurchasesOf(s)); if (!t.installedOn && s.installedOn) t.installedOn = s.installedOn; kitIdMap[s.id] = k.id; });   // v0.125.0: same kit bought twice → one kit, two purchases
+    upd.kits = kk.concat(kitsOf(sac).filter(x => !folded.has(x.id)).map(x => { if (!ids.has(x.id)) return x; const n = newKitId(); kitIdMap[x.id] = n; return Object.assign({}, x, { id: n }); })); }
   // switch counts installed on keyboards: added together per keyboard
   if (type === 'switches' && allocsOf(sac).length) { const m = new Map(); allocsOf(keep).concat(allocsOf(sac)).forEach(a => { const p = m.get(a.keyboardId); m.set(a.keyboardId, p ? Object.assign({}, p, { count: (Number(p.count) || 0) + (Number(a.count) || 0) }) : Object.assign({}, a)); }); upd.allocations = [...m.values()]; }
   return { upd, kitIdMap };
@@ -1194,13 +1232,16 @@ function mergeDialog(type, firstId, secondId) {   // firstId = sacrifice, second
       <div class="btnrow" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="mgNo" type="button">Cancel</button><button class="btn primary" id="mgNext" type="button"${sacId && keepId ? '' : ' disabled'}>Next: compare</button></div>`;
     const s = body.querySelector('#mgSearch'); s.oninput = () => { q = s.value; const pos = s.selectionStart; draw1(); const s2 = body.querySelector('#mgSearch'); s2.focus(); s2.setSelectionRange(pos, pos); };
   };
-  let plan = null, auto = [];
+  let plan = null, auto = [], sepOn = true;   // v0.125.0
   const draw2 = async () => {
-    const keep = get(keepId), sac = get(sacId); plan = mgPlan(type, keep, sac);
+    const keep = get(keepId), sac = get(sacId), offer = mgSepOffer(type, keep, sac); plan = mgPlan(type, keep, sac, offer && sepOn);
     body.innerHTML = `<p class="askmsg"><b>Merge into the keeper</b></p>${pairHtml()}<p class="sub" style="margin:10px 0 0">Checking what moves…</p>`;
     auto = mgAutoList(type, keep, sac, await mgCounts(type, sac)); if (!document.getElementById('mgDlg') || step !== 2) return;
     const opt = (f, v, lab, val, on) => `<label class="mgopt${on ? ' on' : ''}"><input type="radio" name="mg_${esc(f)}" value="${val}"${on ? ' checked' : ''}><span class="mgtag">${lab}</span><span class="mgval">${esc(v)}</span></label>`;
-    body.innerHTML = `<p class="askmsg"><b>Merge into the keeper</b></p>${pairHtml()}
+    const pairs = type === 'keycaps' && offer ? mgKitPairs(keep, sac) : [], sw = type === 'switches', sepHtml = !offer ? '' : type === 'keycaps'
+      ? `<div class="mgsec mgsep"><h4>Kits in both sets: ${esc(pairs.map(([k]) => k.name).join(', '))}</h4><div class="mgopts"><label class="mgopt${sepOn ? ' on' : ''}"><input type="radio" name="mgsep" value="1"${sepOn ? ' checked' : ''}><span class="mgtag">One kit</span><span class="mgval">Each pair becomes one kit with two purchases (each keeps its date, seller and price; the set total adds both)</span></label><label class="mgopt${sepOn ? '' : ' on'}"><input type="radio" name="mgsep" value="0"${sepOn ? '' : ' checked'}><span class="mgtag">Two kits</span><span class="mgval">Keep them as separate kits</span></label></div></div>`
+      : `<div class="mgsec mgsep"><h4>Both are purchases: ${esc([keep.datePurchased ? fmtDate(keep.datePurchased) : '', keep.purchasedFrom].filter(Boolean).join(' · ') || 'keeper')} and ${esc([sac.datePurchased ? fmtDate(sac.datePurchased) : '', sac.purchasedFrom].filter(Boolean).join(' · ') || 'sacrifice')}</h4><div class="mgopts"><label class="mgopt${sepOn ? ' on' : ''}"><input type="radio" name="mgsep" value="1"${sepOn ? ' checked' : ''}><span class="mgtag">Keep both</span><span class="mgval">Recommended: the sacrifice's date, seller, receipt and price become purchase ${morePurchasesOf(keep).length + 2} of the keeper${sw ? `; Total count becomes ${(Number(keep.totalCount) || 0) + (Number(sac.totalCount) || 0)} (${Number(keep.totalCount) || 0} + ${Number(sac.totalCount) || 0})` : ''}; total paid ${money(kbTotal(keep) + kbTotal(sac))}</span></label><label class="mgopt${sepOn ? '' : ' on'}"><input type="radio" name="mgsep" value="0"${sepOn ? '' : ' checked'}><span class="mgtag">One purchase</span><span class="mgval">Choose the price, date and seller field by field below (as before)</span></label></div></div>`;
+    body.innerHTML = `<p class="askmsg"><b>Merge into the keeper</b></p>${pairHtml()}${sepHtml}
       <div class="mgsec"><div class="sec-title"><h4>Both have a value: choose which to keep (${plan.asks.length})</h4>${plan.asks.length > 1 ? `<span><button class="lnk" type="button" data-mgall="k">All from keeper</button> · <button class="lnk" type="button" data-mgall="s">All from sacrifice</button></span>` : ''}</div>
         ${plan.asks.length ? plan.asks.map(a => `<div class="mgq"><div class="mgf">${esc(mgLabel(a.f))}</div><div class="mgopts" data-mgf="${esc(a.f)}">${opt(a.f, mgShow(a.f, a.k, type), 'Keeper', 'k', true)}${opt(a.f, mgShow(a.f, a.s, type), 'Sacrifice', 's', false)}${a.canBoth ? opt(a.f, 'Keep both texts, keeper first', 'Both', 'both', false) : ''}${a.canAdd ? opt(a.f, (MG_MONEY.has(a.f) ? money((Number(a.k) || 0) + (Number(a.s) || 0)) : (Number(a.k) || 0) + (Number(a.s) || 0)) + ' (added together)', 'Add', 'add', false) : ''}</div></div>`).join('') : '<p class="sub" style="margin:4px 0 0">None: the two never disagree.</p>'}</div>
       <div class="mgsec"><h4>Filled in from the sacrifice, because the keeper is empty there (${plan.fills.length})</h4>
@@ -1210,7 +1251,7 @@ function mergeDialog(type, firstId, secondId) {   // firstId = sacrifice, second
       <div class="btnrow" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="mgBack" type="button">Back</button><button class="btn primary" id="mgGo" type="button">Merge</button></div><p class="sub" id="mgMsg" style="margin:6px 0 0"></p>`;
   };
   const draw = () => step === 1 ? draw1() : draw2();
-  d.addEventListener('change', e => { const r = e.target.closest('.mgopts input'); if (r) r.closest('.mgopts').querySelectorAll('.mgopt').forEach(l => l.classList.toggle('on', l.querySelector('input').checked)); });
+  d.addEventListener('change', e => { if (e.target.name === 'mgsep') { sepOn = e.target.value === '1'; draw2(); return; } const r = e.target.closest('.mgopts input'); if (r) r.closest('.mgopts').querySelectorAll('.mgopt').forEach(l => l.classList.toggle('on', l.querySelector('input').checked)); });
   d.onclick = async e => {
     const t = e.target; if (t === d || t.closest('#mgNo')) { close(); return; }
     const row = t.closest('[data-mgid]'); if (row) { if (sacId === fixedId) keepId = row.dataset.mgid; else sacId = row.dataset.mgid; draw1(); return; }
@@ -1219,7 +1260,7 @@ function mergeDialog(type, firstId, secondId) {   // firstId = sacrifice, second
     if (t.closest('#mgBack')) { step = 1; if (!fixedId || (fixedId !== sacId && fixedId !== keepId)) fixedId = sacId; draw1(); return; }
     const all = t.closest('[data-mgall]'); if (all) { body.querySelectorAll(`.mgopts input[value="${all.dataset.mgall}"]`).forEach(i => { i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); }); return; }
     if (t.closest('#mgGo')) {
-      const choice = {}; body.querySelectorAll('.mgopts').forEach(g => { const c = g.querySelector('input:checked'); choice[g.dataset.mgf] = c ? c.value : 'k'; });
+      const choice = {}; body.querySelectorAll('.mgopts[data-mgf]').forEach(g => { const c = g.querySelector('input:checked'); choice[g.dataset.mgf] = c ? c.value : 'k'; }); choice.__sep = sepOn;
       const go = body.querySelector('#mgGo'); go.disabled = true; body.querySelector('#mgMsg').textContent = 'Merging…';
       try { const sacName = rcLabel(type, get(sacId)) || get(sacId).name, keepName = rcLabel(type, get(keepId)) || get(keepId).name, r = await mgRun(type, keepId, sacId, choice); close();
         location.hash = `#/${type}/${keepId}`;
@@ -1506,7 +1547,7 @@ function pickerContext() { const m = /^#\/(keyboards|switches|keycaps|pcbs|artis
 /* ---------- Duplicate ---------- */
 const DUP_DROP = ['id', 'coverPhotoId', 'coverThumb', 'stockPhotoId', 'stockThumb', 'kitStock', 'kitStockCover', 'values', 'allocations', 'importKey', 'importAliases', 'importNotes', 'excelRow', 'excelRows', 'excelTotal', 'excelTab', 'importedTotal', 'formFactorExcel', 'installedOn', 'installedOnText', 'belongsToText', 'isFavorite', 'isSample', 'createdAt', 'updatedAt'];
 const DUP_GROUPS = [   // [key, label, fields, on by default]
-  ['purchase', 'Purchase details (price, tax, shipping, dates, seller, receipt)', ['price', 'taxRate', 'shipping', 'discounts', 'datePurchased', 'dateReceived', 'purchasedFrom', 'receipt', 'pictureLink', 'acquisition', 'orderNumber'], true],
+  ['purchase', 'Purchase details (price, tax, shipping, dates, seller, receipt; every purchase)', ['price', 'taxRate', 'shipping', 'discounts', 'datePurchased', 'dateReceived', 'purchasedFrom', 'receipt', 'pictureLink', 'acquisition', 'orderNumber', 'morePurchases'], true],
   ['notes', 'Notes and review', ['notes', 'reviewText', 'ratings', 'review', 'mods', 'currentBuildText'], true],
   ['colors', 'Colors (palette or colorway)', ['palette', 'colorway', 'colorsText', 'keycapColor', 'legendColor'], true],
   ['product', 'Product page, shop text, retail price, description and descriptors', ['refUrl', 'refImage', 'refImages', 'refSource', 'description', 'descriptionOwn', 'descriptors', 'shopText', 'shopTextSource', 'shopTextUrl', 'shopTextAt', 'retailPrice', 'retailPriceAt', 'retailSource', 'retailCount', 'alsoAvailable', 'included'], true],
@@ -2062,7 +2103,7 @@ async function rcKeepCopy(r, done) {
 }
 async function rcptBytes(r) { const out = []; for (let i = 0; i < (r.parts || 1); i++) { const d = await withTimeout(rcptPartCol().doc(r.id + '_' + i).get(), 60000); if (!d.exists) throw new Error('Part of this receipt is missing.'); out.push(d.data().data); } return bytesFromB64(out.join('')); }
 async function rcptOpen(id, download) {
-  const r = savedReceipts.find(x => x.id === id); if (!r) return; let u8; try { u8 = await rcptBytes(r); } catch (e) { toast('Could not open the receipt: ' + explain(e)); return; }
+  const r = savedReceipts.find(x => x.id === id); if (!r) return; if (r.archived) { toast(`This receipt is archived in ${r.archived.file} on your PC (Settings → Restore from a backup puts it back).`); return; } let u8; try { u8 = await rcptBytes(r); } catch (e) { toast('Could not open the receipt: ' + explain(e)); return; }
   const blob = new Blob([u8], { type: r.mime || 'application/octet-stream' }), url = URL.createObjectURL(blob);
   if (download || !/pdf|^text|^image/.test(r.mime || '')) { const a = document.createElement('a'); a.href = url; a.download = rcptFileName(r); document.body.appendChild(a); a.click(); a.remove(); }
   else if (/^text/.test(r.mime)) { const d = document.createElement('div'); d.className = 'gdlg'; d.innerHTML = `<div class="card kv-card" style="max-width:760px;width:100%"><div class="sec-title"><h3>${esc(r.label || rcptLabel(r))}</h3><button class="btn" type="button" data-x>✕</button></div><pre class="rcpttext">${esc(new TextDecoder().decode(u8))}</pre><div class="btnrow"><button class="btn" type="button" data-dl>⬇ Download</button></div></div>`;
@@ -2078,15 +2119,15 @@ function receiptsKeptHtml() { return `<div class="card" id="rcptCard"><h3>Receip
 function drawReceiptsKept() {
   const box = document.getElementById('rcptList'); if (!box) return; const n = document.getElementById('rcptN'); if (n) n.textContent = savedReceipts.length ? '(' + savedReceipts.length + ')' : '';
   const list = savedReceipts.slice().sort((p, q) => String(q.date || '').localeCompare(String(p.date || '')));
-  box.innerHTML = list.length ? list.map(r => `<div class="rcpt-row"><span class="rcpt-ic">${r.mime === 'application/pdf' ? '📄' : '📝'}</span><span class="rcpt-main"><b>${esc(r.label || rcptLabel(r))}</b>${r.total != null ? ` · ${money(r.total)}` : ''} <span class="sub">· ${Math.max(1, Math.round((r.bytes || 0) / 1024))} KB</span><br><span class="sub">${rcptLinks(r) || 'No entries linked'}</span></span>
-      <span class="rcpt-btns"><button class="btn" type="button" data-rcview="${esc(r.id)}">View</button><button class="btn" type="button" data-rcdl="${esc(r.id)}" title="Download">⬇</button><button class="btn" type="button" data-rcdel="${esc(r.id)}" title="Delete this copy">✕</button></span></div>`).join('')
+  box.innerHTML = list.length ? list.map(r => `<div class="rcpt-row"><span class="rcpt-ic">${r.mime === 'application/pdf' ? '📄' : '📝'}</span><span class="rcpt-main"><b>${esc(r.label || rcptLabel(r))}</b>${r.total != null ? ` · ${money(r.total)}` : ''} <span class="sub">· ${r.archived ? 'archived' : Math.max(1, Math.round((r.bytes || 0) / 1024)) + ' KB'}</span><br><span class="sub">${rcptLinks(r) || 'No entries linked'}</span></span>
+      <span class="rcpt-btns">${r.archived ? `<span class="sub" title="Settings → Restore from a backup → this file puts it back">🗄 In ${esc(r.archived.file)}</span>` : `<button class="btn" type="button" data-rcview="${esc(r.id)}">View</button><button class="btn" type="button" data-rcdl="${esc(r.id)}" title="Download">⬇</button>`}<button class="btn" type="button" data-rcdel="${esc(r.id)}" title="Delete this copy">✕</button></span></div>`).join('')
     : 'No receipts kept yet. Every receipt you read and save from now on is kept here, labelled with its date, seller and order number.';
 }
 function drawRcCopies() {   // Purchase tab (Kits tab for keycap sets): the kept receipts of this entry
   const host = document.getElementById('readIntoRcMsg'); if (!host) return; const m = location.hash.match(/^#\/(\w+)\/([^/?]+)/); if (!m) return;
   let box = document.getElementById('rcCopies'); if (!box) { box = document.createElement('div'); box.id = 'rcCopies'; box.className = 'sub'; host.after(box); }
   const mine = savedReceipts.filter(r => (r.refKeys || []).includes(m[1] + ':' + m[2]));
-  const html = mine.map(r => `<div class="rcpt-mini">📄 Receipt copy: <b>${esc(r.label || rcptLabel(r))}</b> · <button type="button" class="lnkbtn" data-rcview="${esc(r.id)}">View</button> · <button type="button" class="lnkbtn" data-rcdl="${esc(r.id)}">Download</button></div>`).join('');
+  const html = mine.map(r => `<div class="rcpt-mini">📄 Receipt copy: <b>${esc(r.label || rcptLabel(r))}</b> · ${r.archived ? `🗄 archived in ${esc(r.archived.file)}` : `<button type="button" class="lnkbtn" data-rcview="${esc(r.id)}">View</button> · <button type="button" class="lnkbtn" data-rcdl="${esc(r.id)}">Download</button>`}</div>`).join('');
   if (box.innerHTML !== html) box.innerHTML = html;
 }
 document.addEventListener('click', e => { const v = e.target.closest && e.target.closest('[data-rcview],[data-rcdl],[data-rcdel]'); if (!v) return; e.preventDefault();
@@ -2405,7 +2446,7 @@ function openLightbox(slides, start, onMove, ctx) {
 function wireUnitPrice() {
   if (!/^#\/switches\//.test(location.hash)) return; const pr = document.getElementById('f_price'), cnt = document.getElementById('f_totalCount'); if (!pr || !cnt || document.getElementById('f_priceEach')) return;
   const wrap = pr.closest('.fld') || pr.parentElement; wrap.insertAdjacentHTML('afterend', `<div class="fld"><label for="f_priceEach">Price per switch</label><div class="money-in"><span>$</span><input class="input" type="number" min="0" step="0.001" inputmode="decimal" id="f_priceEach" placeholder="0.00" title="Type the price of one switch and the total is worked out from Total count, or type the total and this shows the price of one."></div></div>`);
-  const each = document.getElementById('f_priceEach'), n = () => Number(cnt.value) || 0, fromTotal = () => { each.value = pr.value === '' || !n() ? '' : Math.round(Number(pr.value) / n() * 1000) / 1000; };
+  const each = document.getElementById('f_priceEach'), n = () => Math.max(0, (Number(cnt.value) || 0) - (editing ? mpMoreCount(editing) : 0)), fromTotal = () => { each.value = pr.value === '' || !n() ? '' : Math.round(Number(pr.value) / n() * 1000) / 1000; };
   fromTotal(); pr.addEventListener('input', fromTotal); cnt.addEventListener('input', fromTotal);
   each.addEventListener('input', e => { e.stopPropagation(); if (!n()) { toast('Fill in Total count first'); return; } pr.value = each.value === '' ? '' : Math.round(Number(each.value) * n() * 100) / 100; pr.dispatchEvent(new Event('input', { bubbles: true })); pr.dispatchEvent(new Event('change', { bubbles: true })); });
 }
@@ -2447,7 +2488,7 @@ function barListHtml(rows, fmt) {   // rows: [{ label, value, value2? }]
 }
 /* ---------- Stats page ---------- */
 function allPurchases() {   // one row per thing bought: { t, name, date, seller, total }
-  const out = [], add = (t, name, x) => out.push({ t, name, date: x.datePurchased || '', seller: (x.purchasedFrom || '').trim(), total: kbTotal(x) });
+  const out = [], add = (t, name, x) => purchasesOf(x).forEach(p => out.push({ t, name, date: p.datePurchased || '', seller: (p.purchasedFrom || '').trim(), total: kbTotal1(p) }));   // v0.125.0: each purchase on its own date
   savedKeyboards.forEach(k => add('keyboards', k.name, k)); savedSwitches.forEach(w => add('switches', w.name, w));
   savedKeycaps.forEach(st => kitsOf(st).forEach(k => add('keycaps', st.name + ' — ' + k.name, k))); PART_IDS.forEach(t => savedParts[t].forEach(x => add(t, x.name, x)));
   return out;
@@ -2530,6 +2571,18 @@ function ckFixes() {   // the Nov 21 fixes still to do, worked out from the data
           if (del) { await swCol().doc(bundle.id).delete(); out.push('bundle entry removed'); }
           else { await swCol().doc(bundle.id).update({ price: left, notes: [bundle.notes, `Split into separate entries on ${new Date().toISOString().slice(0, 10)} (${out.length} lines); $${moved.toFixed(2)} moved to them.`].filter(Boolean).join('\n'), updatedAt: now }); out.push(`bundle kept with $${left.toFixed(2)}`); } }
         return out.join('; '); } }); }
+  // v0.126.0: payments read by v0.124-v0.125 were saved as "PayPal P2P (person)"; they are Mechmarket buys (Faraz Nov 29). The workbook's plain "PayPal P2P" is left as it is.
+  { const P2P = /^PayPal P2P \((.+)\)$/, mmS = v => { const m = P2P.exec(String(v || '').trim()); return m ? 'Mechmarket (' + m[1] + ')' : null; };
+    const mmRows = a => { let ch = false; const o = (a || []).map(p => { const n = mmS(p.purchasedFrom); if (n) { ch = true; return Object.assign({}, p, { purchasedFrom: n }); } return p; }); return ch ? o : null; };
+    const mmHits = []; ['keyboards', 'switches', 'keycaps'].concat(Object.keys(PART_TYPES)).forEach(t => itemsOfType(t).forEach(x => { const u = {};
+      const n = mmS(x.purchasedFrom); if (n) u.purchasedFrom = n; const mp = mmRows(x.morePurchases); if (mp) u.morePurchases = mp;
+      if (t === 'keycaps' && Array.isArray(x.kits)) { let ch = false; const ks = x.kits.map(k => { const k2 = Object.assign({}, k), kn = mmS(k.purchasedFrom), km = mmRows(k.morePurchases); if (kn) k2.purchasedFrom = kn; if (km) k2.morePurchases = km; if (kn || km) ch = true; return k2; }); if (ch) u.kits = ks; }
+      if (Object.keys(u).length) mmHits.push([t, x, u]); }));
+    if (mmHits.length) F.push({ id: 'mechmarket', group: 'Sellers', title: `${mmHits.length} entr${mmHits.length === 1 ? 'y' : 'ies'}: seller “PayPal P2P (…)” → “Mechmarket (…)”`, detail: mmHits.map(([t, x]) => x.name || [x.brand, x.model].filter(Boolean).join(' ')).join(', '),
+      why: 'Payments read from PayPal are Mechmarket buys. Only sellers written as PayPal P2P with a name in brackets (made by the PayPal reader) change; plain “PayPal P2P” from your workbook stays. The receipt copies get the new seller in their label too.', recs: mmHits.map(([t, x]) => [t, x.id]),
+      run: async () => { const now = firebase.firestore.FieldValue.serverTimestamp(); for (const [t, x, u] of mmHits) await (t === 'keyboards' ? kbCol() : t === 'switches' ? swCol() : t === 'keycaps' ? kcCol() : partCol(t)).doc(x.id).update(Object.assign({}, u, { updatedAt: now }));
+        let nr = 0; try { const snap = await rcptCol().get(); for (const d of snap.docs) { const r = d.data(), n = mmS(r.seller); if (n) { await rcptCol().doc(d.id).update({ seller: n, label: String(r.label || '').replace(/PayPal P2P \(/, 'Mechmarket (') }); nr++; } } } catch (e) {}
+        return `${mmHits.length} entr${mmHits.length === 1 ? 'y' : 'ies'} changed${nr ? `, ${nr} receipt cop${nr === 1 ? 'y' : 'ies'} relabelled` : ''}`; } }); }
   // v0.86.0: OEM is now Pre-built; one old Layout value goes to Standard or Bottom row
   const now0 = () => firebase.firestore.FieldValue.serverTimestamp(), oem = savedKeyboards.filter(k => k.keyboardType === 'oem');
   const wantShops = ['keebfront.com', 'omnitype.com', 'qwertykeys.com', 'kineticlabs.com'], haveShops = rdCfg && rdCfg.sites, missShops = rdCfg ? wantShops.filter(w => !(haveShops || ['divinikey.com']).includes(w)) : [];   // v0.99.0, Faraz Nov 23; v0.123.0: Kinetic Labs (Faraz Nov 27)
@@ -2704,14 +2757,14 @@ function renderSounds() {
     <div class="card" id="sndAllBox"><span class="sub">Loading recordings…</span></div>`;
   if (!db || isFile) { document.getElementById('sndAllBox').innerHTML = '<span class="sub">Recordings need Firebase.</span>'; return; }
   const draw = () => { const box = document.getElementById('sndAllBox'); if (!box) return;
-    soundsPick = soundsPick.filter(id => soundsAll.some(r => r.id === id));
+    soundsPick = soundsPick.filter(id => soundsAll.some(r => r.id === id && !r.archived));
     document.getElementById('sndPlaySel').disabled = soundsPick.length < 1; document.getElementById('sndPlaySel').textContent = soundsPick.length > 1 ? `▶ Play ${soundsPick.length} in turn` : '▶ Play selected in turn';
     if (!soundsAll.length) { box.innerHTML = '<p class="sub" style="margin:0">No recordings yet. Open a switch entry and use “Record sound” on its Sound tests card.</p>'; return; }
     box.innerHTML = `<div style="overflow-x:auto"><table class="list" style="width:100%"><thead><tr><th style="width:44px">Order</th><th>Switches</th><th>Keyboard</th><th>Keycaps</th><th>Note</th><th>Recorded</th><th style="width:70px"></th></tr></thead><tbody>${soundsAll.map(r => {
       const w = savedSwitches.find(x => x.id === r.itemId), kb = savedKeyboards.find(k => k.id === r.keyboardId), n = soundsPick.indexOf(r.id), when = r.createdAt && r.createdAt.toDate ? fmtDate(r.createdAt.toDate().toISOString().slice(0, 10)) : '';
-      return `<tr class="sndrow${r.id === soundsPlayingId ? ' playing' : ''}" data-sid="${esc(r.id)}"><td><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-sndpick="${esc(r.id)}"${n >= 0 ? ' checked' : ''}>${n >= 0 ? `<b>${n + 1}</b>` : ''}</label></td>
+      return `<tr class="sndrow${r.id === soundsPlayingId ? ' playing' : ''}" data-sid="${esc(r.id)}"><td><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-sndpick="${esc(r.id)}"${n >= 0 ? ' checked' : ''}${r.archived ? ' disabled' : ''}>${n >= 0 ? `<b>${n + 1}</b>` : ''}</label></td>
         <td>${w ? `<a class="lnk" href="#/switches/${esc(w.id)}">${esc([w.manufacturer, w.name].filter(Boolean).join(' '))}</a>` : '<span class="sub" style="margin:0">removed</span>'}</td><td>${kb ? `<a class="lnk" href="#/keyboards/${esc(kb.id)}">${esc(kb.name)}</a>` : esc(r.keyboardName || '—')}</td><td>${esc(r.keycapLabel || '—')}</td><td>${esc(r.note || '')}</td><td>${esc([when, r.seconds ? fmtSec(r.seconds) : ''].filter(Boolean).join(' · '))}</td>
-        <td><button class="btn" data-sndone="${esc(r.id)}" style="padding:4px 10px">${r.id === soundsPlayingId ? '■' : '▶'}</button></td></tr>`; }).join('')}</tbody></table></div>`; };
+        <td>${r.archived ? `<span class="sub" title="Archived in ${esc(r.archived.file)}">🗄</span>` : `<button class="btn" data-sndone="${esc(r.id)}" style="padding:4px 10px">${r.id === soundsPlayingId ? '■' : '▶'}</button>`}</td></tr>`; }).join('')}</tbody></table></div>`; };
   const play = (ids, i) => { if (soundsPlayer) soundsPlayer.pause(); const r = soundsAll.find(x => x.id === ids[i]); if (!r) { soundsPlayingId = ''; soundsPlayer = null; draw(); return; }
     soundsPlayingId = r.id; soundsPlayer = new Audio(r.audio); draw();
     soundsPlayer.onended = () => { const loop = document.getElementById('sndLoop'), next = i + 1 < ids.length ? i + 1 : (loop && loop.checked ? 0 : -1); if (next < 0) { soundsPlayingId = ''; soundsPlayer = null; draw(); } else setTimeout(() => play(ids, next), 350); };
@@ -2887,8 +2940,10 @@ const HELP = [
     s: ['Open the entry → Tools ▾ → "Read a receipt or webpage into it…" and paste the link in the Read box (or use the "From the shop" card: "🔗 Read a webpage into this entry" / "Read the page again").', 'The banner "Reading into …" means the option you pick fills this entry only. Tick Replace to refresh price and pictures.', 'Save takes you back to the entry. "Stop reading into it" turns it into a normal read.'], go: '' },
   { id: 'receiptpic', t: 'Read a receipt from a screenshot or photo', g: 'Adding and reading', ctx: ['import'], k: 'screenshot photo picture camera image ocr text recognition paste ctrl+v snip receipt order page ebay misread check numbers tesseract',
     s: ['Take a screenshot of the order page (Windows: Win+Shift+S; Mac: Cmd+Shift+4; phone: the usual screenshot buttons) or a photo of a paper receipt.', 'Import → Read box: press Ctrl+V to paste it, drop the file, or click the box to choose it (on a phone you can take the photo there). If the order runs over several screenshots, add them all; they are read in order. ✕ removes one.', 'Press "Read the picture". The text is read on this device (the first time the reader downloads about 7 MB, then it opens from the device). It takes a few seconds per picture.', 'The review shows the picture above the lines, and "Text read from the picture". Pictures can be misread, so check every name and number: when a total doesn\'t add up, the review says which one was used and why.', 'Save approved lines as usual; the picture is kept as the receipt copy. Sharp, straight, full-size screenshots read best; a cropped or blurry photo may miss lines.', 'Text reading uses Tesseract (tesseract.js 5.1.1, Apache-2.0) from jsDelivr; its files are checked against fixed fingerprints before they run.'], go: '#/import' },
+  { id: 'purchases', t: 'Bought the same thing more than once', g: 'Prices and value', ctx: ['switches', 'keycaps', 'accessories'], k: 'purchases several purchases bought again twice another seller combine merge separate purchase total count spent quantity history lots batch',
+    s: ['Switches and accessories: open the entry → Purchase tab → Purchases → "+ Add another purchase". Enter its date, seller, order, receipt, how many and the price; Save purchase. It is saved straight away (Undo in the message).', 'Purchase 1 is the Purchase tab\'s own fields. The list shows every purchase and "All N purchases" with the count and total paid; Edit or ✕ changes or removes one.', 'Switches: the switches you enter are added to Total count, so the loose count is everything you bought minus what is installed (3 × 25 bought, 60 on a keyboard → 15 loose). Price per switch next to Price is for purchase 1.', 'Keycap kits: Kits tab → the kit\'s Purchase details → "+ Add another purchase of this kit".', 'Two entries that are the same thing: Organize ▾ → Merge. When both have a purchase, "Keep both" makes the sacrifice\'s purchase another purchase of the keeper (counts and totals added). For keycap sets, kits with the same name become one kit with two purchases.', 'A receipt for something you already have: "Update an entry I have" → "Add as another purchase". It is chosen for you only when the receipt is clearly a new purchase; when that order, the same price or the same purchase date is already on the entry, or its purchase has no date or order, "Leave its price as it is" is chosen so nothing is counted twice. You can change the choice on each line.', 'Totals, Stats (each purchase on its own date and seller), Paid and retail, and the Excel export (one row per purchase) count every purchase.'], go: '#/switches' },
   { id: 'receiptpaypal', t: 'Read a PayPal payment (Mechmarket)', g: 'Adding and reading', ctx: ['import'], k: 'paypal mechmarket reddit person seller money sent transaction id note friends family goods services p2p activity payment share total price each item',
-    s: ['In PayPal, open the payment (Activity → the payment), then save it: Print → Save as PDF, or take a screenshot of it. Make sure the Note is visible.', 'Import → Read box: drop the PDF or paste the screenshot (Ctrl+V), then Read.', 'Seller becomes "PayPal P2P (the person paid)", the order number the transaction ID, and the date and total are filled.', 'The items come from the note you wrote on the payment: "Tofu65 Barebones Gateron Oil King x70 HMX Cloud x90" gives three lines (x70 / x90 = how many switches). Check them: edit, remove (✕) or add lines.', 'PayPal shows no price per item: type what each one cost, or press "Share the total" (equally, or the rest over the lines you left empty). The box shows what is left.', 'Save as usual; switches get their count (70, 90) and their maker (Gateron, HMX) from the line. A PayPal invoice (not a payment) is read by the invoice reader, with its own prices.'], go: '#/import' },
+    s: ['In PayPal, open the payment (Activity → the payment), then save it: Print → Save as PDF, or take a screenshot of it. Make sure the Note is visible.', 'Import → Read box: drop the PDF or paste the screenshot (Ctrl+V), then Read.', 'Seller becomes "Mechmarket (the person paid)" (your PayPal payments are Mechmarket buys; change it on the review if one is not), the order number the transaction ID, and the date and total are filled.', 'The items come from the note you wrote on the payment: "Tofu65 Barebones Gateron Oil King x70 HMX Cloud x90" gives three lines (x70 / x90 = how many switches). Check them: edit, remove (✕) or add lines.', 'PayPal shows no price per item: type what each one cost, or press "Share the total" (equally, or the rest over the lines you left empty). The box shows what is left.', 'Save as usual; switches get their count (70, 90) and their maker (Gateron, HMX) from the line. A PayPal invoice (not a payment) is read by the invoice reader, with its own prices.'], go: '#/import' },
   { id: 'receipt', t: 'Read a receipt', g: 'Adding and reading', ctx: ['import'], k: 'receipt pdf invoice order paypal ebay drop price tax shipping read import purchase phone android paste text could not read no text',
     s: ['Save the order page as a PDF (Print → Save as PDF), or take a screenshot or photo of it (see "Read a receipt from a screenshot or photo"). On an Android phone: Chrome ⋮ → Share → Print → Save as PDF works too.', 'A price that was only the shop\'s retail price standing in (its note says so) is replaced by the receipt automatically, and the note is removed.', 'Order pages you must be signed in to see (eBay, Amazon, PayPal…): open the page, press Ctrl+A then Ctrl+C (phone: long-press a word → Select all → Copy), paste it in the Read box and press Read ("What do you have?" fills in as Copied page text). A link to such a page can\'t be read, because your helper reads pages without your sign-in.', 'Import → drop the PDF on "Read a receipt or a webpage" (or paste the text of the order page). It is read on this device; when you save, a copy of the receipt is kept with your records (Import → Receipts kept, the entry\'s Purchase tab, and the Receipts folder of your backups).', 'Each line is matched to an entry you have (or a new one, or Skip). Tax is spread as a rate, shipping and discounts split across the lines, to the cent.', 'Save approved lines: price, tax, shipping, discounts, date, seller and order number are filled; existing prices stay unless you tick replace.'], go: '#/import' },
   { id: 'receiptinto', t: 'Read a receipt into one entry', g: 'Adding and reading', ctx: ['item'], k: 'receipt into this entry pdf purchase tab price paid order pull keyboard switch keycap set accessory pcb item existing',
@@ -2898,7 +2953,7 @@ const HELP = [
   { id: 'duplicate', t: 'Duplicate an entry', g: 'Adding and reading', ctx: ['item'], k: 'duplicate copy clone same again another one twice',
     s: ['On the entry: Organize ▾ → Duplicate….', 'Tick what to copy (purchase details, notes, colors, product page, summary rows; photos and market values are off by default).', 'Name the copy and confirm.'], go: '' },
   { id: 'merge', t: 'Merge two entries (duplicates)', g: 'Adding and reading', ctx: ['item'], k: 'merge combine duplicate same twice two entries join keeper sacrifice',
-    s: ['On the entry you want to get rid of: Organize ▾ → Merge… (or Select → tick it first, then the keeper → "Merge 2…"). ⇄ swaps which one is kept.', 'For fields both have, choose which value to keep; empty fields are filled from the other; photos, values, kits, installs move over.', 'The other entry is deleted; Undo works for 10 seconds.', 'Check my data lists entries with the same name.'], go: '' },
+    s: ['On the entry you want to get rid of: Organize ▾ → Merge… (or Select → tick it first, then the keeper → "Merge 2…"). ⇄ swaps which one is kept.', 'For fields both have, choose which value to keep; empty fields are filled from the other; photos, values, kits, installs move over.', 'Switches and accessories bought at different times: "Keep both" (the default when both have a purchase) keeps each purchase with its own date, seller, receipt and price; counts and totals are added. Keycap sets: kits with the same name become one kit with two purchases. "One purchase" goes back to choosing field by field.', 'The other entry is deleted; Undo works for 10 seconds.', 'Check my data lists entries with the same name.'], go: '' },
   { id: 'move', t: 'Move an entry to another list', g: 'Adding and reading', ctx: ['item'], k: 'move list category wrong place accessories pcbs deskmats switch parts relocate',
     s: ['On an Accessories, PCBs & Components, Deskmats or Switch parts entry: Organize ▾ → "Move to…".', 'Pick the list. The entry keeps its photos, prices, values and the board it is installed on.'], go: '' },
   { id: 'split', t: 'Split a keyboard into parts', g: 'Adding and reading', ctx: ['keyboards'], k: 'split parts pcb plate came with included kit stock switches keycaps prebuilt price share',
@@ -2992,9 +3047,11 @@ const HELP = [
 
   // ---------- Data and tools ----------
   { id: 'check', t: 'Check my data (fix mistakes)', g: 'Data and tools', ctx: ['check'], k: 'not owned kit records duplicate catalog check my data fix errors spelling duplicates categories keyboard type cleanup tidy',
-    s: ['Tools → Check my data: fixes waiting (tick, then "Apply ticked fixes"; a copy is saved first) and checks that update every time: spellings, keyboards with no type, accessories with no category, same names, categories to sort.', '"Not-owned kit records the GMK catalog already lists": per set, the not-owned kits that only repeat a catalog kit (they still show greyed from the catalog after removal). Sets whose records hold a shop picture or a price start unticked.', 'At the end, checks worked out every time: "Owned kits with no price paid" (by set, linked) and "GMK sets not linked to the catalog" (Link to the suggested catalog set, or "Not in the catalog" to leave a set out of the list).'], go: '#/check' },
+    s: ['Tools → Check my data: fixes waiting (tick, then "Apply ticked fixes"; a copy is saved first) and checks that update every time: spellings, keyboards with no type, accessories with no category, same names, categories to sort.', '"Not-owned kit records the GMK catalog already lists": per set, the not-owned kits that only repeat a catalog kit (they still show greyed from the catalog after removal). Sets whose records hold a shop picture or a price start unticked.', 'Sellers: entries saved from a PayPal payment as "PayPal P2P (person)" can be changed to "Mechmarket (person)" in one go (receipt copies relabelled too); plain "PayPal P2P" from the workbook stays.', 'At the end, checks worked out every time: "Owned kits with no price paid" (by set, linked) and "GMK sets not linked to the catalog" (Link to the suggested catalog set, or "Not in the catalog" to leave a set out of the list).'], go: '#/check' },
+  { id: 'archive', t: 'Archive a year of pictures, receipts and recordings', g: 'Data and tools', ctx: ['settings'], k: 'archive free space storage full firebase old pictures receipts recordings sounds year zip pc move remove thumbnail',
+    s: ['Settings → Backup and restore → "Archive pictures, receipts and recordings…". Pick a year (pictures count in the year their entry was bought, keycap sets by the latest kit you own, else the year it was added; receipts by their own date; recordings by the day they were recorded) and tick what to archive: Pictures, Receipts, Sound recordings.', 'Step 1 "Make the archive file": Archive_<year>.zip downloads (Archive_<year>_pictures-receipts.zip and so on when not all three are ticked): pictures and recordings by list and entry, receipts named date · seller · order number. Save it on your PC, ideally twice.', 'Step 2 "Choose the saved file…": the app opens the file and compares everything in it with Firebase. Only when all match can you go on.', 'Step 3 "Remove them from Firebase": after a yes, a copy of the file is kept on this device, the full-size pictures are replaced by their small thumbnail, the receipt files are removed and the recordings lose their sound (keyboard, keycaps and note stay). Records, prices, dates, sellers and notes stay.', 'Archived pictures show "🗄 Archived" (Crop is off for them); archived receipts and recordings say which file holds them (Sound compare shows 🗄 and skips them). To bring them back: Settings → Restore from a backup → the archive file.'], go: '#/settings' },
   { id: 'backup', t: 'Back up and restore', g: 'Data and tools', ctx: ['settings'], k: 'backup restore save my data download json zip safe copy pictures photos folder desktop file',
-    s: ['Settings → Backup and restore → "Back up…": choose the kind of file (backup file with pictures .zip, records only .json, or everything in one .json). For the .zip, tick the lists (Keyboards, Keycaps, …, Wishlist, Build timeline, Settings) and what to include: your photos and kept copies, linked pictures (GMK catalog, Keycap Collection app and shop pictures), sound recordings; "Only what I own" leaves out the wishlist and pictures of kits you don\'t own.', 'The .zip downloads to this device. Inside: data (your records), pictures sorted by list and item ("Linked" folders for catalog and shop pictures), recordings, and README.txt listing everything plus any linked picture a website wouldn\'t let the app save. Keep it on your PC, never in the public GitHub repo.', 'Restore: "Choose a backup file…" and pick the .zip: tick per list which records, photos and recordings to put back, then "Restore what is ticked". Each restored record replaces the same record; nothing else is deleted.', 'The older one-file .json backups still work, and "Back up…" can still make them.'], go: '#/settings' },
+    s: ['Settings → Backup and restore → "Back up…": choose the kind of file (backup file with pictures .zip, records only .json, or everything in one .json). For the .zip, tick the lists (Keyboards, Keycaps, …, Wishlist, Build timeline, Settings) and what to include: your photos and kept copies, linked pictures (GMK catalog, Keycap Collection app and shop pictures), sound recordings; "Only what I own" leaves out the wishlist and pictures of kits you don\'t own.', 'The .zip downloads to this device. Inside: data (your records), pictures sorted by list and item ("Linked" folders for catalog and shop pictures), recordings, and README.txt listing everything plus any linked picture a website wouldn\'t let the app save. Keep it on your PC, never in the public GitHub repo.', 'Restore: "Choose a backup file…" and pick the .zip: tick per list which records, photos and recordings to put back, then "Restore what is ticked". Each restored record replaces the same record; nothing else is deleted.', 'The older one-file .json backups still work, and "Back up…" can still make them.', 'What a backup holds: every field of every entry you tick (notes, kit notes, reviews, your own Summary rows, colors, market values, purchases, shop details), the build timeline with your own timeline notes, the wishlist, each photo\'s and recording\'s details (recording notes too), receipt copies and Settings (theme, approved shops, Pantone table, box order). The GMK catalog goes in only when "GMK catalog (private)" is ticked (data/gmk_catalog.json: every set, kit, price, color table and link, including the sets added from shops; for your own records, never share it); restore lists it unticked. Not in it: view choices kept on each device (card size, filters).'], go: '#/settings' },
   { id: 'excel', t: 'Export to Excel', g: 'Data and tools', ctx: ['import'], k: 'excel export workbook spreadsheet xlsx v19 download',
     s: ['Import and export → "Export to Excel": Keyboard_Hobby_List_v<N>.xlsx in the v18 layout with formulas. The number goes up by one each time.', 'The app is the source of truth; the workbook is an export.'], go: '#/import' },
   { id: 'storage', t: 'Storage used', g: 'Data and tools', ctx: ['settings'], k: 'storage space full limit firebase photos size',
@@ -3127,11 +3184,11 @@ function spendFor(period) {
   const now = new Date(); let from = null;
   const months = { '1m': 1, '3m': 3, '6m': 6, '1y': 12 }[period];
   if (months) { from = new Date(now); from.setMonth(from.getMonth() - months); }
-  return allKeyboards().concat(savedSwitches, savedKeycaps.flatMap(kitsOf), ...PART_IDS.map(t => savedParts[t])).filter(k => {
+  return allKeyboards().concat(savedSwitches, savedKeycaps.flatMap(kitsOf), ...PART_IDS.map(t => savedParts[t])).flatMap(purchasesOf).filter(k => {
     if (!from) return true;
     const [y, m, d] = (k.datePurchased || '').split('-').map(Number);
     return y && new Date(y, m - 1, d) >= from;
-  }).reduce((s, k) => s + kbTotal(k), 0);
+  }).reduce((s, k) => s + kbTotal1(k), 0);
 }
 /* Step 7.1: spending by category and period, checked against each Excel tab (All time only) */
 let dashMeta = null;
@@ -3148,9 +3205,9 @@ function spendRows(period) {
     if (id === 'accessories') return m.accessories || m.cables ? (Number(m.accessories?.excelTotal) || 0) + (Number(m.cables?.excelTotal) || 0) : null;
     return m[id] ? Number(m[id].excelTotal) : null; };
   return cats.map(([id, items, n]) => {
-    const inP = items.filter(k => inPeriod(k, period));
+    const inP = items.flatMap(purchasesOf).filter(k => inPeriod(k, period));   // v0.125.0: each purchase by its own date
     const imported = id === 'keycaps' ? items.filter(k => k.source === 'excel') : items.filter(k => k.source === 'excel');
-    return { id, sec: SEC[id], n, pre: inP.reduce((t, k) => t + (Number(k.price) || 0), 0), total: inP.reduce((t, k) => t + kbTotal(k), 0),
+    return { id, sec: SEC[id], n, pre: inP.reduce((t, k) => t + (Number(k.price) || 0), 0), total: inP.reduce((t, k) => t + kbTotal1(k), 0),
       excel: xl(id), importedSum: imported.reduce((t, k) => t + kbTotal(k), 0) };
   });
 }
@@ -3663,10 +3720,10 @@ function updateCalc() {
   const x = itemsOfType(c.type).find(y => y.id === c.x.id) || c.x; let ret = null, how = '';
   if (c.type === 'switches') { const cnt = num('f_totalCount') || Number(x.totalCount) || 0, sr = x.retailPrice != null && x.retailPrice !== '' ? switchRetail(x) : null; if (sr && sr.each != null && cnt) { ret = sr.each * cnt; how = `${cnt} switches at ${money3(sr.each)} each`; } }
   else if (x.retailPrice != null && x.retailPrice !== '') ret = Number(x.retailPrice);
-  const paid = paidPreTax(k); box.hidden = false;   // v0.99.0: tax left out so it compares like for like
+  const paid = paidPreTax(Object.assign({}, k, { morePurchases: morePurchasesOf(x) })); box.hidden = false;   // v0.125.0: every purchase; v0.99.0: tax left out so it compares like for like
   if (ret == null) { box.innerHTML = 'No retail price yet. Read the product page (From the shop → Read the page again) to compare what you paid with retail.'; return; }
   const d = paidVsRetail(paid, ret);
-  box.innerHTML = `Retail <b>${money(ret)}</b>${how ? ` <span class="sub">(${esc(how)})</span>` : ''}${x.retailSource ? ` <span class="sub">· ${esc(x.retailSource)}</span>` : ''} · you paid <b>${money(paid)}</b> before tax and shipping · <span class="${d.cls}">${esc(d.txt)}</span>`;
+  box.innerHTML = `Retail <b>${money(ret)}</b>${how ? ` <span class="sub">(${esc(how)})</span>` : ''}${x.retailSource ? ` <span class="sub">· ${esc(x.retailSource)}</span>` : ''} · you paid <b>${money(paid)}</b>${morePurchasesOf(x).length ? ` over ${morePurchasesOf(x).length + 1} purchases` : ''} before tax and shipping · <span class="${d.cls}">${esc(d.txt)}</span>`;
 }
 let calcCtx = null;
 /* v0.96.0: read a receipt or a webpage straight into one entry. The entry travels in sessionStorage (kbc_target) to the reader, which then fills only that entry. */
@@ -3876,11 +3933,11 @@ function drawPhotoGrid(k) {
   grid.innerHTML = currentPhotos.map(p => `
     <div class="ptile${p.id === cur.coverPhotoId ? ' def' : ''}">
       <img src="${p.thumb}" alt="${esc(p.fileName || 'photo')}">
-      ${p.id === cur.coverPhotoId ? '<span class="chip acc pbadge">Default</span>' : ''}${stockLabelOf(cur, p) ? `<span class="chip pbadge pstock">${esc(stockLabelOf(cur, p))}</span>` : ''}
+      ${p.id === cur.coverPhotoId ? '<span class="chip acc pbadge">Default</span>' : ''}${stockLabelOf(cur, p) ? `<span class="chip pbadge pstock">${esc(stockLabelOf(cur, p))}</span>` : ''}${p.archived ? `<span class="chip pbadge parch" title="The full-size picture is in ${esc(p.archived.file)} on your PC; this is the small copy. Settings → Restore from a backup → that file puts it back.">🗄 Archived</span>` : ''}
       <div class="pacts">
         ${p.id === cur.coverPhotoId ? '' : `<button class="btn" data-pact="default" data-pid="${p.id}">Set as default</button>`}
         ${photoType !== 'keycaps' && cur.stockPhotoId === p.id ? `<button class="btn" data-pact="unstock" data-pid="${p.id}">Remove stock</button>` : `<button class="btn" data-pact="stock" data-pid="${p.id}" title="${photoType === 'keycaps' ? 'Shows this photo on one kit in the Kit gallery' : 'Shows this photo on the Summary and the Product page card, in place of the shop picture. The list card keeps your default photo.'}">${photoType === 'keycaps' ? 'Use as kit picture' : 'Use as stock picture'}</button>`}
-        <button class="btn" data-pact="crop" data-pid="${p.id}">Crop</button>
+        ${p.archived ? '' : `<button class="btn" data-pact="crop" data-pid="${p.id}">Crop</button>`}
         <button class="btn danger" data-pact="delete" data-pid="${p.id}" aria-label="Delete photo">Delete</button>
       </div></div>`).join('') + `<p class="sub" style="margin:4px 0 0;grid-column:1/-1">${currentPhotos.length} photo${currentPhotos.length === 1 ? '' : 's'}</p>`;
   grid.onclick = async e => {
@@ -4461,7 +4518,7 @@ function kitRowHtml(k, i) {
       <button type="button" class="btn danger k-del" aria-label="Remove kit">✕</button>
     </div>
     <div class="k-wishrow"><button type="button" class="btn k-wish" data-kwish="" title="Add this kit to your wishlist (Keycaps, Wanted)">+ Wishlist</button></div>
-    <details class="kit-more"${i === -1 ? ' open' : ''}><summary>Purchase details · <span class="k-total">${money(kbTotal(k))}</span>${k.datePurchased ? ' · ' + esc(fmtDate(k.datePurchased)) : ''}${k.purchasedFrom ? ' · ' + esc(k.purchasedFrom) : ''}</summary>
+    <details class="kit-more"${i === -1 ? ' open' : ''}><summary>Purchase details · <span class="k-total">${money(kbTotal(k))}</span>${k.datePurchased ? ' · ' + esc(fmtDate(k.datePurchased)) : ''}${k.purchasedFrom ? ' · ' + esc(k.purchasedFrom) : ''}${morePurchasesOf(k).length ? ` · ${morePurchasesOf(k).length + 1} purchases` : ''}</summary>
       <div class="kit-grid">
         <label>Date purchased<input class="input k-date" type="date" value="${val(k.datePurchased)}"></label>
         <label>Purchased from<input class="input k-from" list="dlSellers" value="${val(k.purchasedFrom)}"></label>
@@ -4475,6 +4532,7 @@ function kitRowHtml(k, i) {
         <div class="kacq"><span>Acquisition</span>${ACQUISITION.map(([v, t]) => `<label class="check"><input type="checkbox" class="k-acq" value="${v}"${(k.acquisition || []).includes(v) ? ' checked' : ''}> ${t}</label>`).join('')}</div>
         <label class="wide">Receipt<input class="input k-receipt" placeholder="Order number or link" value="${val(k.receipt)}"></label>
         <label class="wide">Kit notes<input class="input k-notes" placeholder="e.g. Sealed, extra keys, sold the spares" value="${val(k.kitNotes)}"></label>
+        <div class="wide kmp">${kitMpHtml(k)}</div>
         ${k.installedOnText ? `<p class="sub wide" style="margin:0">Excel "Installed On": ${esc(k.installedOnText)}</p>` : ''}
         ${k.excelRow ? `<p class="sub wide" style="margin:0">From Excel row ${k.excelRow}${k.kitsPurchasedExcel && k.kitsPurchasedExcel !== k.name ? ` · "${esc(k.kitsPurchasedExcel)}"` : ''}</p>` : ''}
       </div></details>
@@ -4581,7 +4639,7 @@ function renderKeycapForm(s = null) {
   const formEl = view.querySelector('.form-grid');
   const markDirty = () => { if (s) { formDirty = location.hash; setEditState(true); } };
   formEl.addEventListener('input', e => {
-    if (e.target.closest('.kit')) { const k = e.target.closest('.kit'); k.querySelector('.k-total').textContent = money(kbTotal(readKitRow(k))); updateSetTotal(); }
+    if (e.target.closest('.kit')) { const k = e.target.closest('.kit'); k.querySelector('.k-total').textContent = money(kbTotal(kitWithMore(readKitRow(k)))); updateSetTotal(); }
     const pc = e.target.closest('.pcard');
     if (pc && pc.dataset.source !== 'manual') { pc.dataset.source = 'manual'; const ch = pc.querySelector('.pfoot .chip'); if (ch) ch.textContent = 'Manual'; }   // your edit wins over the catalog
     if (pc) {
@@ -4681,7 +4739,8 @@ function readKitRow(row) {
     dateReceived: q('.k-recv'), keyCount: n('.k-keys'), kitNotes: q('.k-notes'), cameWith: row.querySelector('.k-came') ? row.querySelector('.k-came').value : '', acquisition: [...row.querySelectorAll('.k-acq:checked')].map(c => c.value), ...(row.querySelector('.k-owned') && !row.querySelector('.k-owned').checked ? { notOwned: true } : {}) };
 }
 const ownedKits = s => kitsOf(s).filter(k => !k.notOwned);
-function updateSetTotal() { const t = [...document.querySelectorAll('#kitList .kit')].reduce((s, r) => s + kbTotal(readKitRow(r)), 0); const el = document.getElementById('setTotal'); if (el) el.textContent = money(t); }
+function kitWithMore(k) { const sid = editing && editing.id, live = sid && savedKeycaps.find(x => x.id === sid), y = live && kitsOf(live).find(z => z.id === k.id); return y && morePurchasesOf(y).length ? Object.assign({}, k, { morePurchases: y.morePurchases }) : k; }   // v0.125.0
+function updateSetTotal() { const t = [...document.querySelectorAll('#kitList .kit')].reduce((s, r) => s + kbTotal(kitWithMore(readKitRow(r))), 0); const el = document.getElementById('setTotal'); if (el) el.textContent = money(t); }
 async function saveKeycapSet() {
   const btn = document.getElementById('btnSave'), errBox = document.getElementById('formErr');
   errBox.style.display = 'none';
@@ -4786,6 +4845,7 @@ function kbOptions(selected = '') {
    keyboard_collection/main/sounds/<id> = { itemId, itemType: 'switches', audio (data URL), mime, bytes, seconds,
    keyboardId, keyboardName, keycapSetId, kitId, keycapLabel, note, createdAt }. */
 const SOUND_MAX_S = 30;
+function sndAudioHtml(r) { return r.archived ? `<span class="sub sndarch" title="Settings → Restore from a backup → that file puts the sound back">🗄 Archived in ${esc(r.archived.file)}: the details stay, the sound is in that file</span>` : `<audio controls preload="none" src="${r.audio}"></audio>`; }   // v0.128.0
 function soundCol() { return db.collection(FIRESTORE_COLLECTION).doc(ROOT_DOC).collection('sounds'); }
 let soundUnsub = null, currentSounds = [], soundRec = null, soundPending = null, soundEditId = '';
 function stopSoundListener(dropRec) { if (soundUnsub) { soundUnsub(); soundUnsub = null; } currentSounds = []; soundEditId = ''; if (soundRec && dropRec) stopRecording(true); }
@@ -4863,9 +4923,9 @@ function drawSoundList(w) {
   if (!currentSounds.length) { box.innerHTML = '<span class="sub">No recordings yet.</span>'; return; }
   box.innerHTML = currentSounds.map(r => {
     const when = r.createdAt && r.createdAt.toDate ? fmtDate(r.createdAt.toDate().toISOString().slice(0, 10)) : '';
-    if (r.id === soundEditId) return `<div class="snditem" data-sid="${esc(r.id)}"><audio controls preload="none" src="${r.audio}"></audio>${soundFormHtml(r)}<div class="btnrow" style="margin-top:6px"><button class="btn primary" data-sact="save">Save</button><button class="btn" data-sact="cancel">Cancel</button></div></div>`;
+    if (r.id === soundEditId) return `<div class="snditem" data-sid="${esc(r.id)}">${sndAudioHtml(r)}${soundFormHtml(r)}<div class="btnrow" style="margin-top:6px"><button class="btn primary" data-sact="save">Save</button><button class="btn" data-sact="cancel">Cancel</button></div></div>`;
     const kb = r.keyboardId && savedKeyboards.find(k => k.id === r.keyboardId);
-    return `<div class="snditem" data-sid="${esc(r.id)}"><audio controls preload="none" src="${r.audio}"></audio>
+    return `<div class="snditem" data-sid="${esc(r.id)}">${sndAudioHtml(r)}
       <div class="sndmeta"><b>${kb ? `<a class="lnk" href="#/keyboards/${esc(kb.id)}">${esc(kb.name)}</a>` : esc(r.keyboardName || 'No keyboard noted')}</b>${r.keycapLabel ? `<span>Keycaps: ${esc(r.keycapLabel)}</span>` : ''}${r.note ? `<span>${esc(r.note)}</span>` : ''}
       <span class="sub" style="margin:0">${[when, r.seconds ? fmtSec(r.seconds) : ''].filter(Boolean).join(' · ')}</span></div>
       <div class="btnrow"><button class="btn" data-sact="edit">Edit details</button><button class="btn danger" data-sact="delete">Delete</button></div></div>`; }).join('');
@@ -4906,7 +4966,7 @@ function wireKbSounds(k) {
   kbSoundUnsub = soundCol().where('keyboardId', '==', k.id).onSnapshot(snap => {
     const rows = snap.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => ((b.createdAt && b.createdAt.toDate ? b.createdAt.toDate() : 0) - (a.createdAt && a.createdAt.toDate ? a.createdAt.toDate() : 0)));
     list.innerHTML = rows.length ? rows.map(r => { const w = savedSwitches.find(x => x.id === r.itemId), when = r.createdAt && r.createdAt.toDate ? fmtDate(r.createdAt.toDate().toISOString().slice(0, 10)) : '';
-      return `<div class="snditem"><audio controls preload="none" src="${r.audio}"></audio><div class="sndmeta"><b>${w ? `<a class="lnk" href="#/switches/${esc(w.id)}">${esc([w.manufacturer, w.name].filter(Boolean).join(' '))}</a>` : 'Switches no longer in the app'}</b>${r.keycapLabel ? `<span>Keycaps: ${esc(r.keycapLabel)}</span>` : ''}${r.note ? `<span>${esc(r.note)}</span>` : ''}<span class="sub" style="margin:0">${[when, r.seconds ? fmtSec(r.seconds) : ''].filter(Boolean).join(' · ')}</span></div></div>`; }).join('') : '<span class="sub">No recordings with this keyboard yet.</span>';
+      return `<div class="snditem">${sndAudioHtml(r)}<div class="sndmeta"><b>${w ? `<a class="lnk" href="#/switches/${esc(w.id)}">${esc([w.manufacturer, w.name].filter(Boolean).join(' '))}</a>` : 'Switches no longer in the app'}</b>${r.keycapLabel ? `<span>Keycaps: ${esc(r.keycapLabel)}</span>` : ''}${r.note ? `<span>${esc(r.note)}</span>` : ''}<span class="sub" style="margin:0">${[when, r.seconds ? fmtSec(r.seconds) : ''].filter(Boolean).join(' · ')}</span></div></div>`; }).join('') : '<span class="sub">No recordings with this keyboard yet.</span>';
   }, err => { list.innerHTML = `<span class="sub">Could not load recordings: ${esc(explain(err))}</span>`; });
 }
 function installedOnCardHtml(w) {
@@ -6682,10 +6742,160 @@ async function summaryAction(view, x, type, e) {
     const list = (latest().summaryExtra || []).concat([{ id: 'r' + Math.random().toString(36).slice(2, 10), label: l, value: v }]);
     if (await write({ summaryExtra: list })) { redraw({ summaryExtra: list }); toast('Row added'); } }
 }
+/* v0.125.0: the Purchases list on the Purchase tab (switches, accessories) and in each kit's purchase details (keycap sets).
+   Purchase 1 is the form above; the other purchases are added, changed and removed here and saved straight away (Undo in the
+   message), like Market value. A switch entry's Total count follows: adding a purchase of 25 adds 25. */
+function mpWhen(p) { return p.datePurchased ? fmtDate(p.datePurchased) : 'no date'; }
+function mpOrder(p) { const o = String(p.orderNumber || p.receipt || '').trim(); return o && !/^https?:/i.test(o) ? o.slice(0, 40) : ''; }
+function mpRowText(p, n, unit) { return [mpWhen(p), (p.purchasedFrom || '').trim() || 'seller not set', n != null && n !== '' ? `${n} ${unit}` : '', money(kbTotal1(p)) + ' paid', mpOrder(p)].filter(Boolean).join(' · '); }
+function mpCount(x, type, p, i) { return type === 'switches' ? (i ? (p.count == null || p.count === '' ? null : Number(p.count)) : mpFirstCount(x)) : (Number(p.quantity) || 1); }
+function mpCardHtml(x, type) {
+  const all = purchasesOf(x), more = all.length > 1, sw = type === 'switches', unit = sw ? 'switches' : 'items';
+  const rows = all.map((p, i) => { const n = mpCount(x, type, p, i);
+    return `<div class="mp-row${i ? '' : ' mp-first'}"><span class="mp-n">${i + 1}</span><span class="mp-d">${esc(mpWhen(p))}</span><span class="mp-s">${esc((p.purchasedFrom || '').trim() || '—')}${mpOrder(p) ? `<span class="sub"> · ${esc(mpOrder(p))}</span>` : ''}</span>`
+      + `<span class="mp-c">${n == null ? '—' : esc(n + ' ' + (n === 1 && !sw ? 'item' : unit))}</span><span class="mp-p">${money(kbTotal1(p))}</span>`
+      + `<span class="mp-a">${i ? `<button class="lnk" type="button" data-mpedit="${i - 1}">Edit</button> <button class="lnk mp-x" type="button" data-mpdel="${i - 1}" title="Remove this purchase (Undo in the message)">✕</button>` : '<span class="sub">the fields above</span>'}</span>`
+      + (i ? `<span hidden data-mpsum="Purchase ${i + 1}">${esc(mpRowText(p, n, unit))}</span>` : '') + '</div>'; }).join('');
+  const tc = sw ? Number(x.totalCount) || 0 : all.reduce((a, p, i) => a + (mpCount(x, type, p, i) || 0), 0), paid = kbTotal(x);
+  const foot = more ? `<div class="mp-row mp-tot"><span class="mp-n"></span><span class="mp-d"><b>All ${all.length} purchases</b></span><span class="mp-s"></span><span class="mp-c"><b>${esc(tc + ' ' + unit)}</b></span><span class="mp-p"><b>${money(paid)}</b></span><span class="mp-a">${sw && tc ? `<span class="sub">${money3(paidPreTax(x) / tc)} each before tax</span>` : ''}</span>`
+    + `<span hidden data-mpsum="All purchases">${esc(`${all.length} purchases · ${tc} ${unit} · ${money(paid)} paid in all`)}</span></div>` : '';
+  return `<div class="mp-card" id="mpCard"><div class="sec-title"><h3>Purchases${more ? ` (${all.length})` : ''}</h3><button class="btn" type="button" id="mpAdd">+ Add another purchase</button></div>
+    <p class="sub" style="margin:0 0 8px">${more ? `Purchase 1 is the fields above; the others keep their own date, seller, receipt and price. Totals, stats and the Excel export add them all up.${sw ? ' Total count (Overview) is all your switches: purchase 1 has what is left after the others.' : ''} Changes here are saved straight away.`
+      : `Bought this again, at another time or from another seller? Add it as another purchase: it keeps its own date, seller, receipt and price, and ${sw ? 'its switches are added to Total count' : 'the totals add it up'}. Saved straight away.`}</p>
+    ${more ? `<div class="mp-list">${rows}${foot}</div>` : ''}</div>`;
+}
+function mpDialog(o) {   // o: { title, sub, p, countLabel, countVal, onSave(p) → Promise<bool>, onDelete }
+  document.getElementById('mpDlg')?.remove();
+  const p = o.p || {}, v = f => p[f] != null ? esc(String(p[f])) : '', tax = p.taxRate != null ? String(Math.round(p.taxRate * 1e8) / 1e6) : '';
+  const sellers = uniq(PRELOADED_SELLERS.concat(savedKeyboards.map(k => k.purchasedFrom), savedSwitches.map(k => k.purchasedFrom), PART_IDS.flatMap(t => savedParts[t].map(k => k.purchasedFrom))));
+  const d = document.createElement('div'); d.className = 'gdlg'; d.id = 'mpDlg';
+  const money_ = (id, lab, f) => `<label>${lab}<div class="money-in"><span>$</span><input class="input" type="number" min="0" step="0.01" inputmode="decimal" id="${id}" value="${v(f)}" placeholder="0.00"></div></label>`;
+  d.innerHTML = `<div class="card kv-card mp-dlg" role="dialog" aria-label="${esc(o.title)}"><div class="sec-title"><h3>${esc(o.title)}</h3><button class="btn" data-x type="button" aria-label="Close">✕</button></div>${o.sub ? `<p class="sub" style="margin:0 0 10px">${o.sub}</p>` : ''}
+    <div class="mp-grid">
+      <label>Date purchased<input class="input" type="date" id="mp_datePurchased" value="${v('datePurchased')}"></label>
+      <label>Date received<input class="input" type="date" id="mp_dateReceived" value="${v('dateReceived')}"></label>
+      <label class="wide">Purchased from<input class="input" id="mp_purchasedFrom" list="dlMpSellers" value="${v('purchasedFrom')}" placeholder="e.g. Milktooth, Mechmarket (seller)"></label>
+      <label>${esc(o.countLabel)}<input class="input" type="number" min="0" step="1" inputmode="numeric" id="mp_count" value="${o.countVal == null ? '' : esc(o.countVal)}"></label>
+      <label>Order number<input class="input" id="mp_orderNumber" value="${v('orderNumber')}"></label>
+      ${money_('mp_price', 'Price', 'price')}
+      <label>Tax rate<div class="money-in pct-in"><input class="input" type="number" min="0" max="30" step="0.001" inputmode="decimal" id="mp_tax" value="${tax}" placeholder="6.625"><span>%</span></div><div class="quick">${TAX_QUICK.map(([x, t]) => `<button type="button" data-mptax="${x}">${t}</button>`).join('')}</div></label>
+      ${money_('mp_shipping', 'Shipping', 'shipping')}${money_('mp_discounts', 'Discounts', 'discounts')}
+      <label class="wide">Receipt<input class="input" id="mp_receipt" value="${v('receipt')}" placeholder="Order number or link to the receipt"></label>
+      <label class="wide">Link to webpage<input class="input" id="mp_pictureLink" value="${v('pictureLink')}" placeholder="https://…"></label>
+      <label class="wide">Note<input class="input" id="mp_note" value="${v('note')}" placeholder="e.g. second batch, sold by u/…"></label>
+    </div>
+    <p class="mp-totline">Total paid <b id="mpTot">$0.00</b> <span class="sub">(price + tax + shipping − discounts)</span></p><p class="sub" id="mpErr" style="color:var(--bad-text);margin:4px 0 0"></p>
+    <div class="btnrow" style="justify-content:flex-end;margin-top:10px">${o.onDelete ? '<button class="btn danger" type="button" data-mpdeldlg style="margin-right:auto">Remove this purchase</button>' : ''}<button class="btn" data-x type="button">Cancel</button><button class="btn primary" type="button" data-mpok>Save purchase</button></div>
+    <datalist id="dlMpSellers">${sellers.map(s => `<option value="${esc(s)}">`).join('')}</datalist></div>`;
+  document.body.appendChild(d);
+  const $ = id => d.querySelector('#' + id), n = id => { const x = $(id).value.trim(); return x === '' ? null : Number(x); };
+  const calc = () => { $('mpTot').textContent = money(kbTotal1({ price: n('mp_price'), taxRate: (n('mp_tax') || 0) / 100, shipping: n('mp_shipping'), discounts: n('mp_discounts') })); };
+  d.addEventListener('input', calc); calc();
+  const close = () => { d.remove(); document.removeEventListener('keydown', onKey, true); }, onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  document.addEventListener('keydown', onKey, true);
+  d.onclick = async e => {
+    const t = e.target; if (t === d || t.closest('[data-x]')) { close(); return; }
+    const q = t.closest('[data-mptax]'); if (q) { $('mp_tax').value = q.dataset.mptax; calc(); return; }
+    if (t.closest('[data-mpdeldlg]')) { close(); o.onDelete(); return; }
+    if (!t.closest('[data-mpok]')) return;
+    const err = $('mpErr'), out = { id: p.id || 'p' + Math.random().toString(36).slice(2, 10) }, bad = [];
+    ['datePurchased', 'dateReceived', 'purchasedFrom', 'orderNumber', 'receipt', 'pictureLink', 'note'].forEach(f => { const x = $('mp_' + f).value.trim(); if (x) out[f] = x; });
+    [['price', 'mp_price', 100, 'Price'], ['shipping', 'mp_shipping', 100, 'Shipping'], ['discounts', 'mp_discounts', 100, 'Discounts']].forEach(([f, id, r, lab]) => { const x = n(id); if (x == null) return; if (!isFinite(x) || x < 0) bad.push(lab + ': enter an amount of 0 or more'); else out[f] = Math.round(x * r) / r; });
+    const tx = n('mp_tax'); if (tx != null) { if (!isFinite(tx) || tx < 0 || tx > 30) bad.push('Tax rate: enter a percent between 0 and 30'); else out.taxRate = Math.round(tx * 1e6) / 1e8; }
+    const c = n('mp_count'); if (c != null && (!Number.isInteger(c) || c < 0)) bad.push(o.countLabel + ': enter a whole number');
+    if (out.dateReceived && out.datePurchased && out.dateReceived < out.datePurchased) bad.push('Date received is before the date purchased');
+    if (out.price == null && !out.datePurchased && !out.purchasedFrom) bad.push('Enter at least the price, the date or the seller');
+    if (bad.length) { err.innerHTML = bad.map(esc).join('<br>'); return; }
+    out._count = c; ['addedAt'].forEach(f => { if (p[f]) out[f] = p[f]; }); if (!out.addedAt) out.addedAt = todayIso();
+    ['importKey', 'excelRow', 'from', 'mergedFrom'].forEach(f => { if (p[f] != null) out[f] = p[f]; });
+    t.disabled = true; err.textContent = 'Saving…'; const ok = await o.onSave(out); if (ok) close(); else { t.disabled = false; err.textContent = 'Not saved; try again.'; }
+  };
+  setTimeout(() => $('mp_datePurchased').focus(), 30);
+}
+/* switches and accessories: the list on the record */
+async function mpWrite(type, id, mutate, msg) {
+  const live = itemsOfType(type).find(y => y.id === id); if (!live) { toast('Save the entry first'); return false; }
+  const before = { morePurchases: morePurchasesOf(live).map(p => Object.assign({}, p)), totalCount: live.totalCount == null ? null : live.totalCount };
+  const list = mutate(before.morePurchases.map(p => Object.assign({}, p))), DEL = firebase.firestore.FieldValue.delete();
+  const upd = { morePurchases: list.length ? list : DEL, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), appVersion: APP_VERSION };
+  if (type === 'switches') { const oldMore = before.morePurchases.reduce((a, p) => a + (Number(p.count) || 0), 0), newMore = list.reduce((a, p) => a + (Number(p.count) || 0), 0);
+    if (newMore !== oldMore) upd.totalCount = Math.max(0, (Number(before.totalCount) || 0) - oldMore + newMore); }
+  try { await withTimeout(colOfType(type).doc(id).update(upd)); } catch (e) { toast('Not saved: ' + explain(e)); return false; }
+  mpAfter(type, id, list, upd.totalCount);
+  toast(msg, { action: 'Undo', ms: 8000, onAction: async () => { try { const u = { morePurchases: before.morePurchases.length ? before.morePurchases : DEL, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }; if (upd.totalCount !== undefined) u.totalCount = before.totalCount == null ? DEL : before.totalCount;
+    await withTimeout(colOfType(type).doc(id).update(u)); mpAfter(type, id, before.morePurchases, upd.totalCount !== undefined ? before.totalCount : undefined); toast('Undone'); } catch (er) { toast('Undo failed: ' + explain(er)); } } });
+  return true;
+}
+function mpAfter(type, id, list, totalCount) {   // keep the open page in step (it may hold unsaved typing, so it is not redrawn)
+  if (!editing || editing.id !== id) return; const add = { morePurchases: list }; if (totalCount !== undefined) add.totalCount = totalCount;
+  editing = Object.assign({}, editing, add);
+  if (totalCount !== undefined && totalCount !== null) { const f = document.getElementById('f_totalCount'); if (f) f.value = totalCount; }
+  const live = Object.assign({}, itemsOfType(type).find(y => y.id === id) || editing, add), c = document.getElementById('mpCard'); if (c) { c.outerHTML = mpCardHtml(live, type); wireMpCard(type, id); }
+  try { if (typeof updateCalc === 'function' && document.getElementById('cVsRet')) updateCalc(); } catch (e) {}
+}
+function mpAskSave(type, id, idx) {
+  const live = itemsOfType(type).find(y => y.id === id); if (!live) return; const list = morePurchasesOf(live), p = idx == null ? null : list[idx], sw = type === 'switches', nm = rcLabel(type, live) || live.name || 'this entry';
+  mpDialog({ title: p ? `Purchase ${idx + 2} of ${nm}` : `Another purchase of ${nm}`, sub: p ? '' : `Purchase 1 stays as it is (the Purchase tab's fields).${sw ? ' The switches you enter are added to Total count.' : ''}`,
+    p: p || { datePurchased: todayIso() }, countLabel: sw ? 'Switches in this purchase' : 'How many', countVal: p ? (sw ? p.count : p.quantity) : (sw ? '' : 1),
+    onSave: q => { const c = q._count; delete q._count; if (sw) { if (c != null) q.count = c; } else if (c != null && c !== 1) q.quantity = c;
+      return mpWrite(type, id, l => p ? l.map((x, i) => i === idx ? q : x) : l.concat([q]), p ? 'Purchase changed (saved)' : 'Purchase added (saved)'); },
+    onDelete: p ? () => mpWrite(type, id, l => l.filter((_, i) => i !== idx), 'Purchase removed (saved)') : null });
+}
+function wireMpCard(type, id) {
+  const c = document.getElementById('mpCard'); if (!c) return;
+  c.onclick = e => { const t = e.target;
+    if (t.closest('#mpAdd')) { if (typeof formDirty !== 'undefined' && formDirty && type === 'switches' && document.getElementById('f_totalCount') && editing && String(document.getElementById('f_totalCount').value) !== String(editing.totalCount ?? '')) { toast('Save or discard the Total count you changed first'); return; } mpAskSave(type, id, null); return; }
+    const ed = t.closest('[data-mpedit]'); if (ed) { mpAskSave(type, id, +ed.dataset.mpedit); return; }
+    const dl = t.closest('[data-mpdel]'); if (dl) { const i = +dl.dataset.mpdel; mpWrite(type, id, l => l.filter((_, j) => j !== i), 'Purchase removed (saved)'); } };
+}
+function addMorePurchases(view, x, type) {
+  if (!x || !x.id || !['switches', 'accessories'].includes(type) || view.querySelector('#mpCard')) return;
+  const panel = view.querySelector('[data-panel="purchase"]'); if (!panel) return;
+  const live = itemsOfType(type).find(y => y.id === x.id) || x; panel.insertAdjacentHTML('beforeend', mpCardHtml(live, type)); wireMpCard(type, x.id);
+}
+/* keycap kits: the same, inside each kit's Purchase details */
+function kitMpHtml(k) {
+  const more = morePurchasesOf(k);
+  return `<div class="kmp-head"><b>Purchases of this kit${more.length ? ` (${more.length + 1})` : ''}</b><button type="button" class="btn kmp-add" data-kmpadd="${esc(k.id)}">+ Add another purchase of this kit</button></div>`
+    + (more.length ? `<div class="mp-list">${purchasesOf(k).map((p, i) => `<div class="mp-row${i ? '' : ' mp-first'}"><span class="mp-n">${i + 1}</span><span class="mp-d">${esc(mpWhen(p))}</span><span class="mp-s">${esc((p.purchasedFrom || '').trim() || '—')}${mpOrder(p) ? `<span class="sub"> · ${esc(mpOrder(p))}</span>` : ''}</span><span class="mp-c">${esc(String(Number(p.quantity) || 1))}</span><span class="mp-p">${money(kbTotal1(p))}</span><span class="mp-a">${i ? `<button class="lnk" type="button" data-kmpedit="${esc(k.id)}|${i - 1}">Edit</button> <button class="lnk mp-x" type="button" data-kmpdel="${esc(k.id)}|${i - 1}" title="Remove this purchase">✕</button>` : '<span class="sub">the fields above</span>'}</span></div>`).join('')}<div class="mp-row mp-tot"><span class="mp-n"></span><span class="mp-d"><b>All ${more.length + 1} purchases</b></span><span class="mp-s"></span><span class="mp-c"><b>${purchasesOf(k).reduce((a, p) => a + (Number(p.quantity) || 1), 0)}</b></span><span class="mp-p"><b>${money(kbTotal(k))}</b></span><span class="mp-a"></span></div></div>` : '<p class="sub" style="margin:4px 0 0;font-size:12px">Bought this kit more than once? Each purchase keeps its own date, seller and price; the set total adds them up. Saved straight away.</p>');
+}
+function kitMpRedraw(sid, kid) {
+  const live = savedKeycaps.find(x => x.id === sid), k = live && kitsOf(live).find(y => y.id === kid), box = document.querySelector(`#kitList .kit[data-kit="${CSS.escape(kid)}"] .kmp`); if (!k || !box) return;
+  box.innerHTML = kitMpHtml(k); const row = box.closest('.kit'), tot = row && row.querySelector('.k-total'); if (tot) tot.textContent = money(kbTotal(Object.assign({}, readKitRow(row), { morePurchases: morePurchasesOf(k) })));
+  try { updateSetTotal(); } catch (e) {}
+}
+function kitMpAsk(kid, idx) {
+  const sid = editing && editing.id, live = sid && savedKeycaps.find(x => x.id === sid), k = live && kitsOf(live).find(y => y.id === kid);
+  if (!k) { toast('Save the set first: this kit is not saved yet'); return; }
+  const list = morePurchasesOf(k), p = idx == null ? null : list[idx], nm = `${live.name} — ${k.name}`;
+  const write = (mut, msg) => { const setL = ks => ks.map(y => y.id !== kid ? y : Object.assign({}, y, { morePurchases: mut(morePurchasesOf(y).map(q => Object.assign({}, q))) })), old = list.map(q => Object.assign({}, q));
+    return kitOwnWrite(sid, ks => { const out = setL(ks); out.forEach(y => { if (y.id === kid && !y.morePurchases.length) delete y.morePurchases; }); return out; }, msg, ks => ks.map(y => { if (y.id !== kid) return y; const c = Object.assign({}, y); if (old.length) c.morePurchases = old; else delete c.morePurchases; return c; }))
+      .then(ok => { if (ok) setTimeout(() => kitMpRedraw(sid, kid), 30); return ok; }); };
+  mpDialog({ title: p ? `Purchase ${idx + 2} of ${nm}` : `Another purchase of ${nm}`, sub: p ? '' : 'Purchase 1 stays as it is (the kit\'s purchase details).', p: p || { datePurchased: todayIso() }, countLabel: 'How many', countVal: p ? (p.quantity || 1) : 1,
+    onSave: q => { const c = q._count; delete q._count; if (c != null && c !== 1) q.quantity = c; return write(l => p ? l.map((x, i) => i === idx ? q : x) : l.concat([q]), p ? 'Purchase changed (saved)' : 'Purchase added (saved)'); },
+    onDelete: p ? () => write(l => l.filter((_, i) => i !== idx), 'Purchase removed (saved)') : null });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-kmpadd]'); if (a) { kitMpAsk(a.dataset.kmpadd, null); return; }
+  const ed = e.target.closest('[data-kmpedit]'); if (ed) { const [kid, i] = ed.dataset.kmpedit.split('|'); kitMpAsk(kid, +i); return; }
+  const dl = e.target.closest('[data-kmpdel]'); if (dl) { const [kid, i] = dl.dataset.kmpdel.split('|'), sid = editing && editing.id, live = sid && savedKeycaps.find(x => x.id === sid), k = live && kitsOf(live).find(y => y.id === kid); if (!k) return;
+    const old = morePurchasesOf(k).map(q => Object.assign({}, q)), keep = old.filter((_, j) => j !== +i);
+    kitOwnWrite(sid, ks => ks.map(y => { if (y.id !== kid) return y; const c = Object.assign({}, y); if (keep.length) c.morePurchases = keep; else delete c.morePurchases; return c; }), 'Purchase removed (saved)', ks => ks.map(y => y.id !== kid ? y : Object.assign({}, y, { morePurchases: old }))).then(ok => { if (ok) setTimeout(() => kitMpRedraw(sid, kid), 30); }); }
+});
+/* merge and receipts: a purchase row made from an entry's (or kit's) own purchase fields */
+const MP_FIELDS = ['datePurchased', 'dateReceived', 'purchasedFrom', 'orderNumber', 'receipt', 'pictureLink', 'price', 'taxRate', 'shipping', 'discounts', 'acquisition'];
+function mpRowFrom(x, type, extra) {
+  const p = { id: 'p' + Math.random().toString(36).slice(2, 10), addedAt: todayIso() };
+  MP_FIELDS.forEach(f => { if (!blank(x[f]) && !(Array.isArray(x[f]) && !x[f].length)) p[f] = x[f]; });
+  if (type === 'switches') { const c = mpFirstCount(x); if (c != null) p.count = c; } else if (Number(x.quantity) > 1) p.quantity = Number(x.quantity);
+  ['importKey', 'excelRow'].forEach(f => { if (x[f] != null) p[f] = x[f]; });
+  return Object.assign(p, extra || {});
+}
+function mpHasPurchase(x) { return !blank(x.price) || !blank(x.datePurchased) || !blank(x.purchasedFrom); }
 function restoreTab(view, x, type) {
   addSummaryTab(view, x, type);
   calcCtx = { type, x }; if (document.getElementById('cVsRet')) updateCalc();
-  addReadIntoButtons(view, x, type);
+  addReadIntoButtons(view, x, type); addMorePurchases(view, x, type);   // v0.125.0
   const t = lastTab.id === x.id ? lastTab.tab : 'summary';
   if (t !== 'overview') view.querySelector(`.tabs [data-tab="${t}"]`)?.click();
 }
@@ -6712,7 +6922,8 @@ function summaryRows(panel) {
   });
   const checks = [...panel.querySelectorAll('label.check input[type=checkbox]:checked, label.acq input:checked, .acqs input:checked')].filter(i => !i.closest('.kit') && i.id !== 'f_isFavorite').map(i => i.closest('label')?.textContent.trim()).filter(Boolean);
   if (checks.length) rows.push(['Ticked', [...new Set(checks)].join(', ')]);
-  const tot = panel.querySelector('#cTotal'); if (tot && rows.some(r => /price/i.test(r[0]))) rows.push(['Total paid', tot.textContent]);
+  const tot = panel.querySelector('#cTotal'), mps = [...panel.querySelectorAll('[data-mpsum]')]; if (tot && rows.some(r => /price/i.test(r[0]))) rows.push([mps.length ? 'Total paid (purchase 1)' : 'Total paid', tot.textContent]);
+  mps.forEach(el => rows.push([el.dataset.mpsum, el.textContent, '', '']));   // v0.125.0: the other purchases
   return rows;
 }
 function baseBarHtml(live) {   // v0.106.0 / v0.107.0: the tick for "Show each base", which kits are bases, and a switch between the bases
@@ -6739,7 +6950,7 @@ function drawSummary(view, x, type) {
       const bv = type === 'keycaps' && baseViewOf(live), bks = new Set(bv ? splitBasesOf(live).map(baseKey) : []), isOther = k => bv && !k.notOwned && bks.has(kitKey(k.name)) && kitKey(k.name) !== baseKey(bv), isBaseRow = k => bks.has(kitKey(k.name));   // v0.106.0 / v0.107.0
       const cw = k => { const kb = k.cameWith && savedKeyboards.find(b => b.id === k.cameWith); return kb ? 'Came with ' + kb.name : ''; };
       const others = type === 'keycaps' ? catKitsNotListed().filter(c => !(bv && bv.cat && kitKey(c.name) === baseKey(bv))) : [];   // v0.113.0: every kit of the set, yours in green
-      if (kits.length || others.length) extra = `<div class="sumkits">${bv && bv.cat ? `<div><b>${esc(bv.name)}</b><span>This base · Not owned · from the GMK catalog</span></div>` : ''}${kits.map(k => `<div class="${(k.notOwned && !(bv && kitKey(k.name) === baseKey(bv))) || isOther(k) ? 'kno' : k.notOwned ? '' : 'kyes'}"><b>${k.notOwned ? '' : '✓ '}${esc(k.name)}</b><span>${esc([k.notOwned ? 'Not owned yet' : '', isOther(k) ? 'Your other base (on its own card)' : '', bv && kitKey(k.name) === baseKey(bv) ? 'This base' : bv && !isBaseRow(k) && !k.notOwned ? 'Shared by your bases' : '', k.kitType, k.datePurchased ? fmtDate(k.datePurchased) : '', k.purchasedFrom, Number(k.price) ? money(kbTotal(k)) : '', cw(Object.assign({}, kitsOf(live).find(o => o.id === k.id) || {}, k))].filter(Boolean).join(' · '))}</span></div>`).join('')}${others.map(c => `<div class="kno"><b>${esc(c.name)}</b><span>Not owned · GMK catalog${gmkKitPrice(c) ? ' · ' + esc(gmkKitPrice(c)) : ''}</span></div>`).join('')}</div>`; }
+      if (kits.length || others.length) extra = `<div class="sumkits">${bv && bv.cat ? `<div><b>${esc(bv.name)}</b><span>This base · Not owned · from the GMK catalog</span></div>` : ''}${kits.map(k => `<div class="${(k.notOwned && !(bv && kitKey(k.name) === baseKey(bv))) || isOther(k) ? 'kno' : k.notOwned ? '' : 'kyes'}"><b>${k.notOwned ? '' : '✓ '}${esc(k.name)}</b><span>${esc([k.notOwned ? 'Not owned yet' : '', isOther(k) ? 'Your other base (on its own card)' : '', bv && kitKey(k.name) === baseKey(bv) ? 'This base' : bv && !isBaseRow(k) && !k.notOwned ? 'Shared by your bases' : '', k.kitType, k.datePurchased ? fmtDate(k.datePurchased) : '', k.purchasedFrom, Number(k.price) || morePurchasesOf(kitWithMore(k)).length ? money(kbTotal(kitWithMore(k))) : '', morePurchasesOf(kitWithMore(k)).length ? (morePurchasesOf(kitWithMore(k)).length + 1) + ' purchases' : '', cw(Object.assign({}, kitsOf(live).find(o => o.id === k.id) || {}, k))].filter(Boolean).join(' · '))}</span></div>`).join('')}${others.map(c => `<div class="kno"><b>${esc(c.name)}</b><span>Not owned · GMK catalog${gmkKitPrice(c) ? ' · ' + esc(gmkKitPrice(c)) : ''}</span></div>`).join('')}</div>`; }
     if (t === 'colors') { const pal = paletteOf(live); if (pal.length) extra = `<div class="sumsw">${pal.map(c => `<span title="${esc([c.name, c.gmk, c.ral, c.pantone, c.hex].filter(Boolean).join(' · '))}"><i style="background:${swBg(c) || esc(c.hex || '#000')}"></i>${esc(c.name || c.hex || '')}</span>`).join('')}</div>`; rows = []; }
     if (t === 'review') { rows = [...panel.querySelectorAll('.rate')].map(r => [r.querySelector('label')?.textContent.trim(), r.querySelector('.val')?.textContent.trim()]).filter(([, v]) => v && v !== 'Not rated'); const rt = fieldValue(panel.querySelector('textarea')); if (rt) rows.push(['Review', rt]); }
     rows = rows.map(r => { const key = t + '|' + r[0], hid = hidden.includes(key); if (hid) nHidden++; return { k: r[0], v: r[1], kind: r[2] || '', cid: r[3] || '', key, hid }; }).filter(r => !r.hid || sumShowHidden);
@@ -7208,7 +7419,7 @@ function planKeycapImport(file) {
     const cur = byKey.get(x.importKey);
     if (!cur) return { x, status: 'new', changes: [], newKits: x.kits.length, updKits: 0 };
     const changes = KC_SET_FIELDS.filter(f => !sameAny(cur[f], x[f]));
-    const curKits = new Map(kitsOf(cur).filter(k => k.importKey).map(k => [k.importKey, k]));
+    const curKits = new Map(kitsOf(cur).filter(k => k.importKey).map(k => [k.importKey, k])); kitsOf(cur).forEach(k => morePurchasesOf(k).forEach(p => { if (p.importKey && !curKits.has(p.importKey)) curKits.set(p.importKey, Object.assign({}, k, p)); }));   // v0.125.0
     let newKits = 0, updKits = 0;
     x.kits.forEach(k => { const ck = curKits.get(k.importKey); if (!ck) newKits++; else if (KC_KIT_FIELDS.some(f => !sameAny(ck[f], k[f]))) updKits++; });
     if (newKits) changes.push(newKits + ' new kit' + (newKits === 1 ? '' : 's'));
@@ -7233,7 +7444,8 @@ function keycapRecord(r) {
     if (old.importKey && fromFile.has(old.importKey)) { used.add(old.importKey); return kitFromExcel(fromFile.get(old.importKey), old); }
     return old;                                    // app-added kit, or a kit no longer in Excel: left as it is
   });
-  x.kits.forEach(k => { if (!used.has(k.importKey)) kits.push(kitFromExcel(k)); });
+  const asBuy = new Set(kitsOf(cur || {}).flatMap(k => morePurchasesOf(k).map(p => p.importKey).filter(Boolean)));   // v0.125.0
+  x.kits.forEach(k => { if (!used.has(k.importKey) && !asBuy.has(k.importKey)) kits.push(kitFromExcel(k)); });
   rec.kits = kits;
   return rec;
 }
@@ -7254,9 +7466,10 @@ function sameVal(a, b) {
 }
 function planImport(file, T) {
   const saved = T.saved(), items = file[T.key];
-  const byKey = new Map(saved.filter(k => k.importKey).map(k => [k.importKey, k]));
+  const byKey = new Map(saved.filter(k => k.importKey).map(k => [k.importKey, k])), asBuy = new Set(saved.flatMap(k => morePurchasesOf(k).map(p => p.importKey).filter(Boolean)));
   const rows = items.map(x => {
     const cur = byKey.get(x.importKey);
+    if (!cur && asBuy.has(x.importKey)) return { x, status: 'same', changes: [] };   // v0.125.0: that workbook row is now another purchase of an entry (merged)
     if (!cur) return { x, status: 'new', changes: [] };
     const blankX = f => x[f] === undefined || x[f] === '' || x[f] === null;
     const changes = T.fields.filter(f => !sameVal(cur[f], x[f]) && !((T.fillOnly || []).includes(f) && blankX(f)));
@@ -7392,7 +7605,7 @@ function rcPaypalActivity(text) {
     else if (y) payee = y[1]; else if (p) payee = p[1].replace(/\s*[-−–]?\$[\d,.]+.*$/, '');
     else { const h = L.find(l => /^[A-Z][\w'.-]+(?: [A-Z][\w'.-]+){0,3} [-−–]\$[\d,.]+$/.test(l)); if (h) payee = h.replace(/\s*[-−–]\$.*$/, ''); }
     payee = payee.replace(/[.,:]+$/, '').trim().slice(0, 40); }
-  r.seller = 'PayPal P2P' + (payee ? ' (' + payee + ')' : '');
+  r.seller = 'Mechmarket' + (payee ? ' (' + payee + ')' : '');   // v0.126.0: PayPal payments are Mechmarket buys (Faraz Nov 29)
   { const re = /\b([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})\b/g; let m; while ((m = re.exec(T))) if (MON[m[1].toLowerCase()]) { r.date = iso(+m[3], MON[m[1].toLowerCase()], +m[2]); break; } }
   { const i = L.findIndex(l => /\bTransaction ID\b/i.test(l)), here = i >= 0 ? /Transaction ID:?\s*([A-Z0-9]{10,20})\b/i.exec(L[i]) : null, nx = i >= 0 ? /^([A-Z0-9]{10,20})$/.exec((L[i + 1] || '').replace(/\s/g, '')) : null;
     if (here || nx) r.orderNumber = 'Transaction ' + (here ? here[1] : nx[1]).toUpperCase(); }
@@ -7618,13 +7831,34 @@ function rcRowHtml(r, i) {
       ${r.mode === 'skip' ? '' : `<select class="select rc-type" aria-label="Category">${types}</select>${pick}`}</div>
     <div class="rc-calc"></div></div>`;
 }
+function rcLineCount(r) { if (r.type !== 'switches') return null; const m = /(\d+)\s*(?:pack|pcs|pieces|ct|count|switches)\b/i.exec(r.name || ''); return r.count ? r.count * (r.qty || 1) : m ? +m[1] * (r.qty || 1) : null; }   // v0.125.0
+function rcSameBuy(ps, L) {   // v0.125.0: is this receipt line a purchase the entry already has? Add is chosen only when every purchase is clearly a different one
+  const low = v => String(v || '').toLowerCase(), on = low(rcpt.orderNumber), dg = (/\d{5,}/.exec(on.replace(/[\s-]/g, '')) || [''])[0];
+  const refs = p => low([p.receipt, p.orderNumber, p.pictureLink].join(' ')), refsD = p => refs(p).replace(/[\s-]/g, '');
+  const known = !!on && ps.some(p => refs(p).includes(on) || (dg && refsD(p).includes(dg)));
+  const same = ps.some(p => !blank(p.price) && (Math.abs(kbTotal1(p) - L.total) < 0.011 || Math.abs((Number(p.price) || 0) - (Number(L.P.price) || 0)) < 0.011 && (!rcpt.date || p.datePurchased === rcpt.date)));
+  const sameDay = !!rcpt.date && ps.some(p => p.datePurchased === rcpt.date);
+  const unsure = ps.some(p => blank(p.datePurchased) && !refs(p).trim());
+  return { known, same: same || sameDay, unsure, add: !known && !same && !sameDay && !unsure };
+}
+function rcPurchaseRow(xs, T, P, t) {   // v0.125.0: receipt lines added to an entry you have, as another purchase
+  const p = { id: 'p' + Math.random().toString(36).slice(2, 10), addedAt: todayIso(), from: 'receipt', price: P.price, taxRate: P.taxRate, shipping: P.shipping };
+  if (P.discounts) p.discounts = P.discounts; ['datePurchased', 'purchasedFrom', 'receipt'].forEach(f => { if (T[f]) p[f] = T[f]; }); if (rcpt.orderNumber) p.orderNumber = rcpt.orderNumber;
+  if (t === 'switches') { const c = xs.reduce((a, x) => a + (rcLineCount(x.r) || 0), 0); if (c) p.count = c; } else { const q = xs.reduce((a, x) => a + (x.r.qty || 1), 0); if (q > 1) p.quantity = q; }
+  return p;
+}
 function rcDrawCalc() {
   if (!rcpt) return; const c = rcCalc(), pctTxt = (c.rate * 100).toFixed(3).replace(/\.?0+$/, '') + '%';
   document.querySelectorAll('#rcRows .rc-row').forEach(el => { const i = +el.dataset.i, r = rcpt.rows[i], L = c.lines[i], box = el.querySelector('.rc-calc'); if (!r || !box) return;
     if (r.mode === 'skip') { box.innerHTML = 'Skipped. Nothing is saved for this line; it still carries its share of shipping and discount.'; return; }
     let h = `Saves price <b>${money(L.P.price)}</b> · tax ${pctTxt} · shipping ${money(L.P.shipping)}${L.P.discounts ? ' · discount ' + money(L.P.discounts) : ''} → paid <b>${money(L.total)}</b>`;
     const o = rcTarget(r);
-    if (o && !blank(o.price)) { const same = Math.abs(kbTotal(o) - L.total) < 0.011;
+    if (o && !blank(o.price) && MP_TYPES.includes(r.type) && !rcIsPH(o)) {   // v0.125.0: an entry you have that already has a price: add this as another purchase, replace, or leave it
+      const ps = purchasesOf(o), mt = rcSameBuy(ps, L), same = mt.same, known = mt.known;
+      if (!r.how) { r.how = mt.add ? 'add' : 'leave'; r.replace = false; r.addBuy = r.how === 'add'; }
+      h += `<div class="rc-howrow"><select class="select rc-how" aria-label="This entry already has a price"><option value="add"${r.how === 'add' ? ' selected' : ''}>Add as another purchase (its ${ps.length === 1 ? 'purchase stays' : ps.length + ' purchases stay'})</option><option value="replace"${r.how === 'replace' ? ' selected' : ''}>Replace its price, tax, shipping and discount</option><option value="leave"${r.how === 'leave' ? ' selected' : ''}>Leave its price as it is</option></select>`
+        + `<span class="sub">${known ? '✓ This order is already on it. ' : same ? '✓ A purchase with this price is already saved. ' : mt.unsure && r.how === 'leave' ? 'Its purchase has no date or order, so this may be the same purchase. Pick "Add as another purchase" if you bought it again. ' : ''}It has ${money(kbTotal(o))} paid${ps.length > 1 ? ' over ' + ps.length + ' purchases' : ' (' + money(o.price) + ' price)'}.${r.how === 'add' ? ` This line is added as purchase ${ps.length + 1} with its own date, seller, order and price${r.type === 'switches' && rcLineCount(r) ? `; ${rcLineCount(r)} switches added to its count` : ''}.` : r.how === 'leave' ? ' Date, seller and receipt are only filled where empty.' : ''}</span></div>`; }
+    else if (o && !blank(o.price)) { const same = Math.abs(kbTotal(o) - L.total) < 0.011;
       h += same ? ` <span style="color:var(--ok-text)">✓ matches what is saved</span>` : `<label class="rc-rep"><input type="checkbox" class="rc-replace"${r.replace ? ' checked' : ''}> This entry already has a price (${money(o.price)}, paid ${money(kbTotal(o))}). Tick to replace its price, tax, shipping and discount with this receipt's. Unticked, they are left alone. Date, seller and receipt are only filled where empty.</label>`; }
     else if (r.mode === 'existing' && r.type === 'keycaps' && r.itemId && !r.kitId) h += ' · added as a new kit on this set';
     if (r.mode === 'existing' && r.itemId && r.type !== 'keycaps') { const n = rcpt.rows.filter(y => y.mode === 'existing' && y.type === r.type && y.itemId === r.itemId).length; if (n > 1) h += `<div style="color:var(--warn)">⚠ ${n} lines point at this one entry, so their prices are added together on it. Choose a different entry, or "Add as a new entry", to keep them apart.</div>`; }
@@ -7671,9 +7905,9 @@ function renderReceipt() {
   rows.addEventListener('input', e => { const el = e.target.closest('.rc-row'); if (!el) return; const r = rcpt.rows[+el.dataset.i], c = e.target.classList;
     if (c.contains('rc-total')) { r.total = e.target.value === '' ? '' : Number(e.target.value); rcDrawCalc(); } else if (c.contains('rc-name')) { r.newName = e.target.value; rcDrawCalc(); } else if (c.contains('rc-kitname')) r.kitName = e.target.value; });
   rows.addEventListener('change', e => { const el = e.target.closest('.rc-row'); if (!el) return; const i = +el.dataset.i, r = rcpt.rows[i], c = e.target.classList;
-    if (c.contains('rc-mode')) { r.mode = e.target.value; redraw(i); } else if (c.contains('rc-type')) { r.type = e.target.value; r.itemId = ''; r.kitId = ''; r.replace = false; redraw(i); }
-    else if (c.contains('rc-item')) { r.itemId = e.target.value; r.replace = false; r.kitId = r.type === 'keycaps' && r.itemId ? rcKitGuess(savedKeycaps.find(x => x.id === r.itemId) || {}, r) : ''; redraw(i); }
-    else if (c.contains('rc-kit')) { r.kitId = e.target.value; r.replace = false; redraw(i); } else if (c.contains('rc-replace')) r.replace = e.target.checked; });
+    if (c.contains('rc-mode')) { r.mode = e.target.value; redraw(i); } else if (c.contains('rc-type')) { r.type = e.target.value; r.itemId = ''; r.kitId = ''; r.replace = false; r.how = ''; r.addBuy = false; redraw(i); }
+    else if (c.contains('rc-item')) { r.itemId = e.target.value; r.replace = false; r.how = ''; r.addBuy = false; r.kitId = r.type === 'keycaps' && r.itemId ? rcKitGuess(savedKeycaps.find(x => x.id === r.itemId) || {}, r) : ''; redraw(i); }
+    else if (c.contains('rc-kit')) { r.kitId = e.target.value; r.replace = false; r.how = ''; r.addBuy = false; redraw(i); } else if (c.contains('rc-replace')) r.replace = e.target.checked; else if (c.contains('rc-how')) { r.how = e.target.value; r.replace = r.how === 'replace'; r.addBuy = r.how === 'add'; rcDrawCalc(); } });
   rows.addEventListener('click', e => { const b = e.target.closest('.rc-del'); if (!b) return; rcpt.rows.splice(+b.closest('.rc-row').dataset.i, 1); rows.innerHTML = rcpt.rows.map(rcRowHtml).join(''); rcDrawCalc(); });
   document.getElementById('rcAdd').onclick = () => { rcpt.rows.push({ name: '', option: '', qty: 1, total: '', mode: 'new', type: 'accessories', itemId: '', kitId: '', replace: false, newName: '', kitName: 'Base' }); rows.insertAdjacentHTML('beforeend', rcRowHtml(rcpt.rows[rcpt.rows.length - 1], rcpt.rows.length - 1)); rcDrawCalc(); rows.lastElementChild.querySelector('.rc-total').focus(); };
   document.getElementById('rcClose').onclick = async () => { if (!(await askConfirm('Close this receipt without saving anything?', { ok: 'Close', cancel: 'Keep reviewing' }))) return; rcpt = null; location.hash = '#/import'; };
@@ -7713,9 +7947,11 @@ async function rcSave() {
     for (const [key, xs] of groups) { const r0 = xs[0].r, t = r0.type;
       if (key[0] === 'e') { const item = itemsOfType(t).find(y => y.id === r0.itemId); let upd, what;
         if (t === 'keycaps') { const kits = kitsOf(item).map(k => Object.assign({}, k)); let added = 0, changed = 0, same = 0;
-          xs.forEach(x => { const k = x.r.kitId && kits.find(y => y.id === x.r.kitId); if (k) { const u = apply(k, x.L.P, x.r.replace); if (x.r.replace && !x.L.P.discounts) delete k.discounts; Object.assign(k, u); delete k.notOwned; if (Object.keys(u).length) changed++; else same++; } else { kits.push(newKit(x)); added++; } });
+          xs.forEach(x => { const k = x.r.kitId && kits.find(y => y.id === x.r.kitId); if (k && x.r.addBuy) { k.morePurchases = morePurchasesOf(k).concat([rcPurchaseRow([x], T, x.L.P, 'keycaps')]); delete k.notOwned; changed++; return; } if (k) { const u = apply(k, x.L.P, x.r.replace); if (x.r.replace && !x.L.P.discounts) delete k.discounts; Object.assign(k, u); delete k.notOwned; if (Object.keys(u).length) changed++; else same++; } else { kits.push(newKit(x)); added++; } });
           upd = { kits }; what = [changed ? changed + ' kit' + (changed === 1 ? '' : 's') + ' updated' : '', added ? added + ' kit' + (added === 1 ? '' : 's') + ' added' : '', same ? same + ' left as ' + (same === 1 ? 'it was' : 'they were') : ''].filter(Boolean).join(', '); }
-        else { const rep = xs.some(x => x.r.replace); upd = apply(item, sumP(xs), rep); if (rep && !sumP(xs).discounts && !blank(item.discounts)) upd.discounts = del; what = Object.keys(upd).length ? 'updated' : 'left as it was'; }
+        else { const ad = xs.filter(x => x.r.addBuy), rest = xs.filter(x => !x.r.addBuy), rep = rest.some(x => x.r.replace); upd = rest.length ? apply(item, sumP(rest), rep) : {}; if (rest.length && rep && !sumP(rest).discounts && !blank(item.discounts)) upd.discounts = del;
+          if (ad.length) { const row = rcPurchaseRow(ad, T, sumP(ad), t); upd.morePurchases = morePurchasesOf(item).concat([row]); if (t === 'switches' && row.count) upd.totalCount = (Number(item.totalCount) || 0) + row.count; }   // v0.125.0
+          what = ad.length ? `purchase ${morePurchasesOf(item).length + 2} added` : Object.keys(upd).length ? 'updated' : 'left as it was'; }
         if (Object.keys(upd).length) await withTimeout(colOfType(t).doc(item.id).update(Object.assign(upd, { updatedAt: now, appVersion: APP_VERSION })));
         done.push({ type: t, id: item.id, label: rcLabel(t, item), what });
       } else { const name = String(r0.newName).trim(); let data;
@@ -7803,6 +8039,10 @@ function buildWorkbook(version) {
   /* One purchase tab: lead columns, the six money columns with the workbook's formulas, then app-only columns. */
   function dataTab(name, label, heads, widths, extraHeads, rows, opts = {}) {
     const n = heads.length, P = n, moneyHeads = ['Price', 'Tax Rate', 'Price + Tax', 'Shipping', 'Discounts', 'Total'], out = [{ h: 27.75, cells: heads.concat(moneyHeads, extraHeads).map(v => ({ v, s: HEAD })) }];
+    if (opts.date != null) { const oF = opts.date - 1, oR = opts.link - 1, xn = extraHeads.indexOf('Notes'), xc = name === 'Switches' ? 0 : -1, xl = name === 'Switches' ? 1 : -1, xq = name === 'Keycaps' ? extraHeads.indexOf('Qty') : -1;   // v0.125.0: one row per purchase, as in the workbook
+      rows = rows.flatMap(row => { const ms = morePurchasesOf(row.money); if (!ms.length) return [row];
+        return [row].concat(ms.map((p, j) => ({ ids: [], money: p, lead: row.lead.map((v, c) => c === oF ? (p.purchasedFrom || '') : c === opts.date ? (p.datePurchased || '') : c === oR ? (p.receipt || p.orderNumber || '') : c === opts.link ? (p.pictureLink || '') : v),
+          extra: row.extra.map((e, c) => c === xc ? (p.count ?? '') : c === xl ? '' : c === xq ? (p.quantity ?? 1) : c === xn ? ['Purchase ' + (j + 2) + ' of this entry', p.note].filter(Boolean).join(' · ') : e && e.money ? { money: 1, v: null } : e && e.date ? { date: 1, v: c === row.extra.findIndex(z => z && z.date) ? (p.dateReceived || '') : '' } : '') }))); }); }
     let sum = 0; const rowOf = new Map();
     rows.forEach((row, i) => { const r = i + 2, alt = i % 2 === 1, x = row.money || {}, L = c => C(P + c) + r, pt = (Number(x.price) || 0) * (1 + (Number(x.taxRate) || 0)), tot = pt + (Number(x.shipping) || 0) - (Number(x.discounts) || 0); sum += tot;
       (row.ids || []).forEach(id => rowOf.set(id, r));
@@ -7845,7 +8085,7 @@ function buildWorkbook(version) {
     savedSwitches.slice().sort(byExcel).map(w => { const type = [w.switchType, w.totalCount != null ? (w.countApprox ? '~' : '') + w.totalCount + 'x' : '', w.preLubed === true || /^(yes|factory|true)/i.test(String(w.preLubed || '')) ? 'Pre-Lubed' : ''].filter(Boolean).join(' / ');
       const on = allocsOf(w).map(a => `${kbName(a.keyboardId)} (${a.count})`).filter(t => !t.startsWith(' (')).join(', ');
       return { ids: [w.id], money: w, lead: [w.manufacturer, w.name, type, w.purchasedFrom, w.datePurchased, w.specsText, w.receipt, w.pictureLink, on || w.installedOnText],
-        extra: [w.totalCount, w.totalCount != null ? looseCount(w) : '', w.location, { date: 1, v: w.dateReceived }, { money: 1, v: valOf(w) }, w.notes] }; }), { date: 4, link: 7, green: 8 });
+        extra: [morePurchasesOf(w).length ? mpFirstCount(w) : w.totalCount, w.totalCount != null ? looseCount(w) : '', w.location, { date: 1, v: w.dateReceived }, { money: 1, v: valOf(w) }, w.notes] }; }), { date: 4, link: 7, green: 8 });
   dataTab('Cables', '🔌', ['Name', 'Style / Type', 'Purchased from', 'Date', 'Keyboard Reference', 'Receipt', 'Pictures'], [42, 32, 14, 12, 30, 24, 12], PX.concat('Installed On'), acc.filter(isCable).map(x => { const r = partRow(x, y => y.style); r.lead.pop(); r.extra.push(installedText(x)); return r; }), { date: 3, link: 6 });
   const extraTabs = [];
   if (savedParts.pcbs.length) { dataTab('PCBs', '🧩', ['Name', 'Maker', 'Purchased From', 'Date', 'Belongs to Keyboard', 'Receipt', 'Pictures', 'Installed On'], [40, 18, 16, 12, 32, 24, 12, 28], PX, savedParts.pcbs.slice().sort(byExcel).map(x => partRow(x, y => y.manufacturer)), { date: 3, link: 6, green: 7 }); extraTabs.push('PCBs'); }
@@ -7878,10 +8118,10 @@ function buildWorkbook(version) {
         it.paidF ? { f: it.paidF, v: F, s: mny(0).s } : mny(F), mny(G), { v: cur ? XLX.serial(cur.date) : '', s: base(alt, { nf: DATE, h: 'center', wrap: 0 }) },
         { f: `IF(G${r}="","",G${r}-F${r})`, v: G == null ? '' : r2(G - F), s: mny(0, { nf: '\\$#,##0.00;[Red]"-$"#,##0.00' }).s }, { f: `IF(OR(G${r}="",F${r}=0),"",(G${r}-F${r})/F${r})`, v: G == null || !F ? '' : (G - F) / F, s: base(alt, { nf: '0.0%;[Red]\\-0.0%', h: 'right', wrap: 0 }) },
         { f: `IF(OR(G${r}="",L${r}=""),"—",IF(G${r}>L${r},"↑",IF(G${r}<L${r},"↓","→")))`, v: G == null || L == null ? '—' : G > L ? '↑' : G < L ? '↓' : '→', s: base(alt, { h: 'center' }) }, mny(L), mny(M), { v: cur ? cur.source || '' : '', s: base(alt) }] }); }); };
-  const one = (tab, x) => { const r = info[tab].rowOf.get(x.id); return r ? `${tab}!${info[tab].total}${r}` : null; }, letter = { Keyboards: 'K', Keycaps: 'KC', Switches: 'S', Accessories: 'A', Cables: 'C', PCBs: 'P', Artisans: 'AR' }, srcOf = (tab, id) => { const r = info[tab] && info[tab].rowOf.get(id); return r ? letter[tab] + r : ''; };
+  const one = (tab, x) => { const r = info[tab].rowOf.get(x.id); return r && !morePurchasesOf(x).length ? `${tab}!${info[tab].total}${r}` : null; }, letter = { Keyboards: 'K', Keycaps: 'KC', Switches: 'S', Accessories: 'A', Cables: 'C', PCBs: 'P', Artisans: 'AR' }, srcOf = (tab, id) => { const r = info[tab] && info[tab].rowOf.get(id); return r ? letter[tab] + r : ''; };
   vSection('KEYBOARD', 'Keyboard', savedKeyboards.slice().sort(byExcel).map(k => ({ x: k, name: [k.brand, k.name].filter(Boolean).join(' '), detail: k.color, src: srcOf('Keyboards', k.id), date: k.datePurchased, paid: kbTotal(k), paidF: one('Keyboards', k) })));
   vSection('KEYCAPS', 'Keycaps', savedKeycaps.slice().sort((a, b) => String(a.name).localeCompare(String(b.name))).map(s => { const ks = kitsOf(s), refs = ks.map(k => info.Keycaps.rowOf.get(s.id + '|' + k.id)).filter(Boolean), d = ks.map(k => k.datePurchased).filter(Boolean).sort()[0];
-    return { x: s, name: s.name, detail: [`${ks.length} kit${ks.length === 1 ? '' : 's'}`, s.manufacturer, s.designer].filter(Boolean).join(' · '), src: refs.length ? 'KC' + refs[0] : '', date: d, paid: setTotal(s), paidF: refs.length && refs.length <= 40 ? refs.map(r => `Keycaps!${info.Keycaps.total}${r}`).join('+') : null }; }));
+    return { x: s, name: s.name, detail: [`${ks.length} kit${ks.length === 1 ? '' : 's'}`, s.manufacturer, s.designer].filter(Boolean).join(' · '), src: refs.length ? 'KC' + refs[0] : '', date: d, paid: setTotal(s), paidF: refs.length && refs.length <= 40 && !ks.some(k => morePurchasesOf(k).length) ? refs.map(r => `Keycaps!${info.Keycaps.total}${r}`).join('+') : null }; }));
   vSection('SWITCHES', 'Switches', savedSwitches.slice().sort(byExcel).map(w => ({ x: w, name: [w.manufacturer, w.name].filter(Boolean).join(' '), detail: [w.switchType, w.totalCount != null ? w.totalCount + 'x' : ''].filter(Boolean).join(' / '), src: srcOf('Switches', w.id), date: w.datePurchased, paid: kbTotal(w), paidF: one('Switches', w) })));
   vSection('ACCESSORIES', 'Accessories', acc.map(x => { const tab = isCable(x) ? 'Cables' : 'Accessories'; return { x, name: x.name, detail: isCable(x) ? x.style || 'Cable' : x.category, src: srcOf(tab, x.id), date: x.datePurchased, paid: kbTotal(x), paidF: one(tab, x) }; }));
   vSection('PCBS', 'PCBs', savedParts.pcbs.slice().sort(byExcel).map(x => ({ x, name: x.name, detail: x.manufacturer, src: srcOf('PCBs', x.id), date: x.datePurchased, paid: kbTotal(x), paidF: one('PCBs', x) })));
@@ -9202,6 +9442,9 @@ async function makeZipBackup(opt, say) {
     if (c === 'settings') { const s = await withTimeout(settingsRef().get(), 60000); files.push({ name: 'data/settings.json', data: JSON.stringify(bkEncode(s.exists ? s.data() : {})) }); counts.settings = { records: s.exists ? 1 : 0 }; continue; }
     const snap = await withTimeout(rootDoc().collection(c).get(), 180000), o = {}; snap.docs.forEach(d => { if (!d.id.startsWith('_')) o[d.id] = d.data(); });
     files.push({ name: `data/${c}.json`, data: JSON.stringify(bkEncode(o)) }); counts[c] = { records: Object.keys(o).length }; }
+  if (opt.gmk) { say('Reading the GMK catalog…'); const [snap, m] = await Promise.all([withTimeout(gmkCol().get(), 300000), withTimeout(gmkMetaRef().get(), 60000)]), o = {};   // v0.129.0: private, for Faraz's own records
+    snap.docs.forEach(d => { o[d.id] = d.data(); }); files.push({ name: 'data/gmk_catalog.json', data: JSON.stringify(bkEncode(o)) }, { name: 'data/gmk_catalog_meta.json', data: JSON.stringify(bkEncode(m.exists ? m.data() : {})) });
+    counts.gmk_catalog = { records: Object.keys(o).length, shop: Object.keys(o).filter(k => k.startsWith('shop-')).length }; }
   const inList = it => opt.lists.includes(it.itemType) && all[it.itemType] && all[it.itemType][it.itemId];
   if (opt.photos) { say('Reading your photos…'); const snap = await withTimeout(rootDoc().collection('photos').get(), 300000), meta = {}, nth = {};
     snap.docs.forEach(d => { const p = d.data(); if (!inList(p)) return; const b = zbkDataUrlBytes(p.full); if (!b) return; const key = p.itemType + '/' + p.itemId; nth[key] = (nth[key] || 0) + 1;
@@ -9209,12 +9452,13 @@ async function makeZipBackup(opt, say) {
       const m = Object.assign({}, p); delete m.full; m.file = path; meta[d.id] = m; counts[p.itemType].photos++; });
     files.push({ name: 'data/photos.json', data: JSON.stringify(bkEncode(meta)) }); }
   if (opt.sounds) { say('Reading your recordings…'); const snap = await withTimeout(rootDoc().collection('sounds').get(), 300000), meta = {}, nth = {};
-    snap.docs.forEach(d => { const p = d.data(); if (!inList(p)) return; const b = zbkDataUrlBytes(p.audio); if (!b) return; const key = p.itemType + '/' + p.itemId; nth[key] = (nth[key] || 0) + 1;
+    snap.docs.forEach(d => { const p = d.data(); if (!inList(p)) return; if (p.archived) { const m = Object.assign({}, p); delete m.audio; meta[d.id] = m; return; } const b = zbkDataUrlBytes(p.audio); if (!b) return; const key = p.itemType + '/' + p.itemId; nth[key] = (nth[key] || 0) + 1;
       const path = `recordings/${folderOf[key]}/${String(nth[key]).padStart(2, '0')} ${zbkSafe(p.note || p.keyboardName || 'Sound test')}.${zbkExt(p.mime || b.mime)}`; files.push({ name: path, data: b.bytes });
       const m = Object.assign({}, p); delete m.audio; m.file = path; meta[d.id] = m; counts[p.itemType].recordings++; });
     files.push({ name: 'data/sounds.json', data: JSON.stringify(bkEncode(meta)) }); }
   if (opt.receipts) { say('Reading your receipt copies…'); const snap = await withTimeout(rcptCol().get(), 300000), meta = {}, used = new Set(); counts.receipts = { records: 0 };   // v0.122.0
     for (const d of snap.docs) { const r = Object.assign({ id: d.id }, d.data()); let nm = 'receipts/' + rcptFileName(r), k = 2; while (used.has(nm)) nm = 'receipts/' + rcptFileName(r).replace(/(\.\w+)$/, ` (${k++})$1`); used.add(nm);
+      if (r.archived) { meta[d.id] = Object.assign({}, d.data()); counts.receipts.records++; continue; }   // v0.127.0: archived: its file is in the archive
       try { files.push({ name: nm, data: await rcptBytes(r) }); const m = Object.assign({}, d.data()); m.file = nm; meta[d.id] = m; counts.receipts.records++; } catch (e) {} }
     files.push({ name: 'data/receipts.json', data: JSON.stringify(bkEncode(meta)) }); }
   if (opt.linked) {
@@ -9232,7 +9476,9 @@ async function makeZipBackup(opt, say) {
   const lines = [`Keyboard Collection backup · ${when.toLocaleString()} · ${APP_VERSION}`, '', 'Keep this file on your PC. It holds prices and receipt links: never put it in the public GitHub repo.', '',
     'data/          your records (one file per list) for Settings → Restore from a backup',
     'pictures/      your photos and kept copies, by list and item; "Linked" folders hold the catalog, Keycap Collection app and shop pictures',
-    'recordings/    switch sound tests', 'receipts/      receipt copies (date · seller · order number)', '', 'Contents:', ...Object.entries(counts).map(([c, v]) => `  ${(ZBK_LISTS.concat(ZBK_EXTRA).find(x => x[0] === c) || [, c])[1]}: ${v.records} record${v.records === 1 ? '' : 's'}${v.photos ? `, ${v.photos} photo${v.photos === 1 ? '' : 's'}` : ''}${v.linked ? `, ${v.linked} linked picture${v.linked === 1 ? '' : 's'}` : ''}${v.recordings ? `, ${v.recordings} recording${v.recordings === 1 ? '' : 's'}` : ''}`),
+    'recordings/    switch sound tests', 'receipts/      receipt copies (date · seller · order number)',
+    ...(opt.gmk ? ['data/gmk_catalog.json   the private GMK catalog: every set with its kits, prices, color table and links, including the sets added from shops (for your own records; never share it or put it online). GMK catalog data: Matrix (Keycaps Info, matrixzj.github.io), CC BY-NC-ND 4.0; shop sets from the shops named in each set.'] : []),
+    '', 'Contents:', ...Object.entries(counts).map(([c, v]) => `  ${c === 'gmk_catalog' ? 'GMK catalog (private)' : (ZBK_LISTS.concat(ZBK_EXTRA).find(x => x[0] === c) || [, c])[1]}: ${v.records} record${v.records === 1 ? '' : 's'}${v.photos ? `, ${v.photos} photo${v.photos === 1 ? '' : 's'}` : ''}${v.linked ? `, ${v.linked} linked picture${v.linked === 1 ? '' : 's'}` : ''}${v.recordings ? `, ${v.recordings} recording${v.recordings === 1 ? '' : 's'}` : ''}`),
     ...(missing.length ? ['', `${missing.length} linked picture${missing.length === 1 ? '' : 's'} could not be saved (the website doesn't allow it or is offline); they stay as links in the records:`, ...missing.map(m => `  ${m.item} · ${m.label}: ${m.url}`)] : [])];
   files.unshift({ name: 'manifest.json', data: JSON.stringify(manifest, null, 1) }, { name: 'README.txt', data: lines.join('\r\n') });
   say('Packing the file…'); const blob = zbkZip(files), a = document.createElement('a');
@@ -9256,7 +9502,9 @@ function zipBackupDialog() {
       <label class="check"><input type="checkbox" id="zbkLinked"${pre.linked ? ' checked' : ''}> Linked pictures: GMK catalog, Keycap Collection app and shop pictures (slower; bigger file)</label>
       <label class="check"><input type="checkbox" id="zbkSounds"${pre.sounds ? ' checked' : ''}> Switch sound recordings</label>
       <label class="check"><input type="checkbox" id="zbkRcpt"${pre.receipts !== false ? ' checked' : ''}> Receipt copies (a Receipts folder, named date · seller · order number)</label>
-      <label class="check"><input type="checkbox" id="zbkOwned"${pre.onlyOwned ? ' checked' : ''}> Only what I own: leave out the wishlist and pictures of kits I don't own (records keep every kit)</label></div></div>
+      <label class="check"><input type="checkbox" id="zbkOwned"${pre.onlyOwned ? ' checked' : ''}> Only what I own: leave out the wishlist and pictures of kits I don't own (records keep every kit)</label></div>
+    <div class="fld" style="margin-top:8px"><label>Private reference</label>
+      <label class="check"><input type="checkbox" id="zbkGmk"${pre.gmk ? ' checked' : ''}> GMK catalog (private): every set with its kits, prices, color table and links, including the sets added from shops. For your own records only (Matrix's data, CC BY-NC-ND).</label></div></div>
     <p class="sub" id="zbkMsg" style="margin:8px 0 0">It holds prices and receipt links: keep it on your PC, never in the public GitHub repo.</p>
     <div class="btnrow" style="margin-top:12px"><button class="btn primary" id="zbkGo">Make the backup</button><button class="btn" id="zbkStop" hidden>Stop</button></div></div>`;
   document.body.appendChild(d); const $ = s => d.querySelector(s), msg = $('#zbkMsg'), kind = () => (d.querySelector('[name=zbkKind]:checked') || {}).value || 'zip';
@@ -9266,12 +9514,12 @@ function zipBackupDialog() {
     if (e.target.id === 'zbkStop') { zbkCancel = true; msg.textContent = 'Stopping…'; return; }
     if (e.target.id !== 'zbkGo') return;
     if (kind() !== 'zip') { d.remove(); makeBackup(kind() === 'jsonfull'); return; }
-    const opt = { lists: [...d.querySelectorAll('[data-zl]:checked')].map(c => c.dataset.zl), photos: $('#zbkPhotos').checked, linked: $('#zbkLinked').checked, sounds: $('#zbkSounds').checked, receipts: !!$('#zbkRcpt')?.checked, onlyOwned: $('#zbkOwned').checked };
+    const opt = { lists: [...d.querySelectorAll('[data-zl]:checked')].map(c => c.dataset.zl), photos: $('#zbkPhotos').checked, linked: $('#zbkLinked').checked, sounds: $('#zbkSounds').checked, receipts: !!$('#zbkRcpt')?.checked, gmk: !!$('#zbkGmk')?.checked, onlyOwned: $('#zbkOwned').checked };
     if (opt.onlyOwned) opt.lists = opt.lists.filter(c => c !== 'wishlist');
     if (!opt.lists.length) { msg.textContent = 'Tick at least one list.'; return; } lsSet('kbc_zbk_opt', opt);
     $('#zbkGo').disabled = true; $('#zbkStop').hidden = false;
-    try { const r = await makeZipBackup(opt, t => { msg.textContent = t; }); const ph = Object.values(r.counts).reduce((a, v) => a + (v.photos || 0), 0), li = Object.values(r.counts).reduce((a, v) => a + (v.linked || 0), 0), rec = Object.values(r.counts).reduce((a, v) => a + (v.records || 0), 0);
-      msg.innerHTML = `<span style="color:var(--ok-text)">Backup saved: ${(r.blob.size / 1048576).toFixed(1)} MB · ${rec} records · ${ph} photos · ${li} linked pictures.</span>${r.missing.length ? ` ${r.missing.length} linked picture${r.missing.length === 1 ? '' : 's'} could not be fetched (listed in README.txt; they stay as links).` : ''}`; toast('Backup file downloaded');
+    try { const r = await makeZipBackup(opt, t => { msg.textContent = t; }); const ph = Object.values(r.counts).reduce((a, v) => a + (v.photos || 0), 0), li = Object.values(r.counts).reduce((a, v) => a + (v.linked || 0), 0), rec = Object.entries(r.counts).reduce((a, [c, v]) => a + (c === 'gmk_catalog' ? 0 : v.records || 0), 0);
+      msg.innerHTML = `<span style="color:var(--ok-text)">Backup saved: ${(r.blob.size / 1048576).toFixed(1)} MB · ${rec} records · ${ph} photos · ${li} linked pictures${r.counts.gmk_catalog ? ` · GMK catalog ${r.counts.gmk_catalog.records} sets` : ''}.</span>${r.missing.length ? ` ${r.missing.length} linked picture${r.missing.length === 1 ? '' : 's'} could not be fetched (listed in README.txt; they stay as links).` : ''}`; toast('Backup file downloaded');
       const bm = document.getElementById('backupMsg'); if (bm) bm.textContent = `Last backup on this device: ${fmtDate(todayIso())} (backup file with pictures).`; }
     catch (err) { msg.textContent = err.message === 'cancelled' ? 'Stopped: no file was made.' : 'Backup failed: ' + explain(err); }
     $('#zbkGo').disabled = false; $('#zbkStop').hidden = true; };
@@ -9282,16 +9530,17 @@ async function readZipRestore(f) {
   const z = await zbkOpen(f), man = JSON.parse(await z.text('manifest.json') || 'null'); if (!man || man.kind !== 'kbc_backup_zip') throw new Error('This is not a Keyboard Collection backup file.');
   const data = {}; for (const [c] of ZBK_LISTS.concat(ZBK_EXTRA)) { const t = await z.text(`data/${c}.json`); if (t) data[c] = JSON.parse(t); }
   const photos = JSON.parse(await z.text('data/photos.json') || '{}'), sounds = JSON.parse(await z.text('data/sounds.json') || '{}'), receipts = JSON.parse(await z.text('data/receipts.json') || '{}');
-  zrs = { z, man, data, photos, sounds, receipts }; drawZipRestore();
+  const gmk = JSON.parse(await z.text('data/gmk_catalog.json') || 'null'), gmkMetaZ = JSON.parse(await z.text('data/gmk_catalog_meta.json') || 'null');   // v0.129.0
+  zrs = { z, man, data, photos, sounds, receipts, gmk, gmkMetaZ }; drawZipRestore();
 }
 function drawZipRestore(note) {
   const box = document.getElementById('restorePreview'); if (!box || !zrs) return; const { man, data, photos, sounds } = zrs;
   const pc = c => Object.values(photos).filter(p => p.itemType === c).length, sc = c => Object.values(sounds).filter(p => p.itemType === c).length;
-  const rows = ZBK_LISTS.concat(ZBK_EXTRA).filter(([c]) => data[c]).map(([c, t]) => { const n = c === 'settings' ? 1 : Object.keys(data[c]).length, p = pc(c), s = sc(c);
-    return `<tr><td>${esc(t)}</td><td><label class="check"><input type="checkbox" data-zr="${c}"${c === 'settings' ? '' : ' checked'}> ${c === 'settings' ? 'settings' : n + ' record' + (n === 1 ? '' : 's')}</label></td><td>${p ? `<label class="check"><input type="checkbox" data-zp="${c}" checked> ${p} photo${p === 1 ? '' : 's'}</label>` : '<span class="sub">—</span>'}</td><td>${s ? `<label class="check"><input type="checkbox" data-zs="${c}" checked> ${s}</label>` : '<span class="sub">—</span>'}</td></tr>`; }).join('');
-  box.innerHTML = `<p class="sub" style="margin:0 0 6px">Backup file from <b>${esc(fmtDate(String(man.createdAt).slice(0, 10)))}</b> (${esc(man.app || '')}). Tick what to put back:</p>
-    <table class="list" style="font-size:13px"><thead><tr><th>List</th><th>Records</th><th>Photos</th><th>Recordings</th></tr></thead><tbody>${rows}${Object.keys(zrs.receipts || {}).length ? `<tr><td>Receipt copies</td><td><label class="check"><input type="checkbox" id="zrRcpt" checked> ${Object.keys(zrs.receipts).length} receipt${Object.keys(zrs.receipts).length === 1 ? '' : 's'}</label></td><td></td><td></td></tr>` : ''}</tbody></table>
-    <p class="sub" style="margin:6px 0 0">Records you tick replace the same records here; nothing else is changed or deleted. Photos and recordings come back for the items they belong to. Linked pictures in the file are only for you (they are links in the records). Settings is unticked so your current theme stays.</p>
+  const rows = ZBK_LISTS.concat(ZBK_EXTRA).filter(([c]) => data[c] || pc(c) || sc(c)).map(([c, t]) => { const n = c === 'settings' ? 1 : data[c] ? Object.keys(data[c]).length : 0, p = pc(c), s = sc(c);   // v0.127.0: an archive file has pictures without records
+    return `<tr><td>${esc(t)}</td><td>${data[c] ? `<label class="check"><input type="checkbox" data-zr="${c}"${c === 'settings' ? '' : ' checked'}> ${c === 'settings' ? 'settings' : n + ' record' + (n === 1 ? '' : 's')}</label>` : '<span class="sub">—</span>'}</td><td>${p ? `<label class="check"><input type="checkbox" data-zp="${c}" checked> ${p} photo${p === 1 ? '' : 's'}</label>` : '<span class="sub">—</span>'}</td><td>${s ? `<label class="check"><input type="checkbox" data-zs="${c}" checked> ${s}</label>` : '<span class="sub">—</span>'}</td></tr>`; }).join('');
+  box.innerHTML = `<p class="sub" style="margin:0 0 6px">${man.archive ? `Archive of <b>${esc(String(man.archive.year))}</b> made` : 'Backup file from'} <b>${esc(fmtDate(String(man.createdAt).slice(0, 10)))}</b> (${esc(man.app || '')}). Tick what to put back:${man.archive ? ' the full-size pictures replace their small copies, the receipt copies come back and the recordings get their sound back.' : ''}</p>
+    <table class="list" style="font-size:13px"><thead><tr><th>List</th><th>Records</th><th>Photos</th><th>Recordings</th></tr></thead><tbody>${rows}${Object.keys(zrs.receipts || {}).length ? `<tr><td>Receipt copies</td><td><label class="check"><input type="checkbox" id="zrRcpt" checked> ${Object.keys(zrs.receipts).length} receipt${Object.keys(zrs.receipts).length === 1 ? '' : 's'}</label></td><td></td><td></td></tr>` : ''}${zrs.gmk ? `<tr><td>GMK catalog (private)</td><td><label class="check"><input type="checkbox" id="zrGmk"> ${Object.keys(zrs.gmk).length} sets</label></td><td></td><td></td></tr>` : ''}</tbody></table>
+    <p class="sub" style="margin:6px 0 0">Records you tick replace the same records here; nothing else is changed or deleted. Photos and recordings come back for the items they belong to. Linked pictures in the file are only for you (they are links in the records). Settings is unticked so your current theme stays.${zrs.gmk ? ' The GMK catalog is unticked: tick it only to put the catalog back as it was in this file (sets added since stay).' : ''}</p>
     <div class="btnrow" style="margin-top:10px"><button class="btn primary" id="btnZrGo">Restore what is ticked</button><button class="btn" id="btnZrCancel">Cancel</button></div><p class="sub" id="restoreMsg" style="margin:6px 0 0">${esc(note || '')}</p>`;
   document.getElementById('btnZrCancel').onclick = () => { zrs = null; box.innerHTML = ''; };
   document.getElementById('btnZrGo').onclick = runZipRestore;
@@ -9300,25 +9549,165 @@ async function runZipRestore() {
   const box = document.getElementById('restorePreview'), msg = document.getElementById('restoreMsg'), btn = document.getElementById('btnZrGo'), { z, data, photos, sounds, man } = zrs;
   const R = [...box.querySelectorAll('[data-zr]:checked')].map(c => c.dataset.zr), P = [...box.querySelectorAll('[data-zp]:checked')].map(c => c.dataset.zp), S = [...box.querySelectorAll('[data-zs]:checked')].map(c => c.dataset.zs);
   const nRec = R.reduce((a, c) => a + (c === 'settings' ? 1 : Object.keys(data[c]).length), 0), ph = Object.entries(photos).filter(([, p]) => P.includes(p.itemType)), so = Object.entries(sounds).filter(([, p]) => S.includes(p.itemType));
-  const rc = document.getElementById('zrRcpt')?.checked ? Object.entries(zrs.receipts || {}) : [];
-  if (!nRec && !ph.length && !so.length && !rc.length) { msg.textContent = 'Nothing is ticked.'; return; }
-  if (!await askConfirm(`Restore from the backup of ${fmtDate(String(man.createdAt).slice(0, 10))}: ${nRec} records, ${ph.length} photos, ${so.length} recordings?\n\nEach one replaces the same record here (changes made since the backup are lost). Nothing else is deleted.`, { ok: 'Restore' })) return;
+  const rc = document.getElementById('zrRcpt')?.checked ? Object.entries(zrs.receipts || {}) : [], gk = document.getElementById('zrGmk')?.checked && zrs.gmk ? Object.entries(zrs.gmk) : [];
+  if (!nRec && !ph.length && !so.length && !rc.length && !gk.length) { msg.textContent = 'Nothing is ticked.'; return; }
+  if (!await askConfirm(`Restore from the backup of ${fmtDate(String(man.createdAt).slice(0, 10))}: ${nRec} records, ${ph.length} photos, ${so.length} recordings${gk.length ? `, the GMK catalog (${gk.length} sets)` : ''}?\n\nEach one replaces the same record here (changes made since the backup are lost). Nothing else is deleted.`, { ok: 'Restore' })) return;
   btn.disabled = true; let done = 0; const tot = nRec + ph.length + so.length;
   try {
     for (const c of R) { if (c === 'settings') { await withTimeout(settingsRef().set(bkDecode(data.settings), { merge: true })); done++; continue; }
       const ids = Object.keys(data[c]); for (let i = 0; i < ids.length; i += 50) { const b = db.batch(); ids.slice(i, i + 50).forEach(id => b.set(rootDoc().collection(c).doc(id), bkDecode(data[c][id]))); await withTimeout(b.commit(), 60000); done += Math.min(50, ids.length - i); msg.textContent = `Restoring… ${done} of ${tot}`; } }
     for (const [id, p] of ph) { const bytes = await z.get(p.file); if (bytes) { const m = Object.assign({}, p); delete m.file; m.full = zbkBytesDataUrl(bytes, 'image/' + (/\.(\w+)$/.exec(p.file) || [, 'webp'])[1].replace('jpg', 'jpeg')); await withTimeout(rootDoc().collection('photos').doc(id).set(bkDecode(m)), 60000); } done++; msg.textContent = `Restoring… ${done} of ${tot}`; }
-    for (const [id, p] of so) { const bytes = await z.get(p.file); if (bytes) { const m = Object.assign({}, p); delete m.file; m.audio = zbkBytesDataUrl(bytes, p.mime || 'audio/webm'); await withTimeout(rootDoc().collection('sounds').doc(id).set(bkDecode(m)), 60000); } done++; msg.textContent = `Restoring… ${done} of ${tot}`; }
+    for (const [id, p] of so) { const bytes = p.file ? await z.get(p.file) : null; if (bytes) { const m = Object.assign({}, p); delete m.file; m.audio = zbkBytesDataUrl(bytes, p.mime || 'audio/webm'); await withTimeout(rootDoc().collection('sounds').doc(id).set(bkDecode(m)), 60000); } done++; msg.textContent = `Restoring… ${done} of ${tot}`; }
     for (const [id, r] of rc) { const bytes = await z.get(r.file); if (!bytes) continue; const b64 = b64FromBytes(bytes), CH = 700000, parts = Math.max(1, Math.ceil(b64.length / CH));   // v0.122.0
       for (let i = 0; i < parts; i++) await withTimeout(rcptPartCol().doc(id + '_' + i).set({ rid: id, i, data: b64.slice(i * CH, (i + 1) * CH) }), 60000);
       const m = Object.assign({}, r); delete m.file; m.parts = parts; m.bytes = bytes.length; await withTimeout(rcptCol().doc(id).set(bkDecode(m)), 60000); }
+    for (let i = 0; i < gk.length; i += 20) { const b = db.batch(); gk.slice(i, i + 20).forEach(([id, x]) => b.set(gmkCol().doc(id), bkDecode(x))); await withTimeout(b.commit(), 120000); msg.textContent = `Restoring the GMK catalog… ${Math.min(i + 20, gk.length)} of ${gk.length}`; }   // v0.129.0
+    if (gk.length) { if (zrs.gmkMetaZ && Object.keys(zrs.gmkMetaZ).length) await withTimeout(gmkMetaRef().set(bkDecode(zrs.gmkMetaZ), { merge: true }), 60000); gmkSets = null; gmkMeta = null; }
     if (ph.length || so.length) { msg.textContent = 'Counting photos and recordings…'; await recountStorage(); }
-    zrs = null; box.innerHTML = `<p class="sub" style="margin:0;color:var(--ok-text)">Restored ${nRec} record${nRec === 1 ? '' : 's'}, ${ph.length} photo${ph.length === 1 ? '' : 's'} and ${so.length} recording${so.length === 1 ? '' : 's'}.</p>`; toast('Backup restored');
+    zrs = null; box.innerHTML = `<p class="sub" style="margin:0;color:var(--ok-text)">Restored ${nRec} record${nRec === 1 ? '' : 's'}, ${ph.length} photo${ph.length === 1 ? '' : 's'} and ${so.length} recording${so.length === 1 ? '' : 's'}${gk.length ? `, and the GMK catalog (${gk.length} sets)` : ''}.</p>`; toast('Backup restored');
   } catch (e) { msg.textContent = `Stopped after ${done} of ${tot}: ${explain(e)} Running it again is safe.`; btn.disabled = false; }
 }
+/* ===================== v0.127.0: yearly archive of pictures and receipt copies (choice 281, Faraz Nov 26–27); v0.128.0: sound recordings too (Faraz Nov 30) =====================
+   Recordings count in the year they were recorded; an archived recording keeps its details (keyboard, keycaps, note) but no sound.
+   Settings → Backup and restore → "Archive pictures and receipts…": pick a year (the entry's purchase date, else the date it was added;
+   receipts by their own date) and what to archive. Step 1 makes Archive_<year>.zip (same folders and names as a backup file) and downloads it.
+   Step 2: choose the saved file again; the app opens it and checks that every picture and receipt in it is byte for byte the one in Firebase.
+   Step 3 (only after a passing check, and after a yes): a copy of the file is kept on this device, then the full-size pictures are replaced
+   by their small thumbnail and the receipt files are removed. Records, prices, dates, sellers and notes stay. Each archived picture and
+   receipt says which file holds it. Settings → Restore from a backup → the archive file puts them back. */
+const ARC_TITLES = Object.fromEntries(ZBK_LISTS);
+function arcMs(t) { return t && (typeof t.toMillis === 'function' ? t.toMillis() : t.seconds ? t.seconds * 1000 : t.__ts ? Date.parse(t.__ts) : typeof t === 'number' ? t : null); }
+function arcItemYear(type, x) {
+  if (!x) return null;
+  const d = type === 'keycaps' ? kitsOf(x).filter(k => !k.notOwned).map(k => k.datePurchased || '').filter(v => /^\d{4}/.test(v)).sort().pop() || '' : x.datePurchased || '';
+  if (/^\d{4}/.test(d)) return +d.slice(0, 4);
+  const ms = arcMs(x.createdAt); return ms ? new Date(ms).getFullYear() : null;
+}
+function arcPhotoYear(p) { const x = itemsOfType(p.itemType).find(y => y.id === p.itemId); const y = arcItemYear(p.itemType, x); if (y) return y; const ms = arcMs(p.createdAt); return ms ? new Date(ms).getFullYear() : null; }
+function arcSoundYear(r) { const ms = arcMs(r.createdAt); return ms ? new Date(ms).getFullYear() : null; }
+function arcReceiptYear(r) { if (/^\d{4}/.test(r.date || '')) return +r.date.slice(0, 4); const ms = arcMs(r.createdAt); return ms ? new Date(ms).getFullYear() : null; }
+const arcDataBytes = u => { const i = String(u || '').indexOf(','); return i < 0 ? 0 : Math.floor((u.length - i - 1) * 3 / 4); };
+let arcSt = null;   // { photos: [...], receipts: [...], sounds: [...] } read when the window opens
+const ARC_KINDS = [['pictures', 'Pictures'], ['receipts', 'Receipts'], ['recordings', 'Sound recordings']];
+const arcWhatOf = w => w === 'both' ? 'pictures+receipts' : String(w || '');   // v0.127.0 files said 'both'
+const arcHas = (w, k) => arcWhatOf(w).split('+').includes(k);
+const arcWhatText = w => { const ks = ARC_KINDS.filter(([k]) => arcHas(w, k)).map(([, t]) => t.toLowerCase()); return ks.length > 1 ? ks.slice(0, -1).join(', ') + ' and ' + ks[ks.length - 1] : ks[0] || 'nothing'; };
+async function arcLoad(say) {
+  say('Reading your photos, receipt copies and recordings…');
+  const ps = await withTimeout(photoCol().get(), 300000), rs = await withTimeout(rcptCol().get(), 120000), ss = await withTimeout(soundCol().get(), 300000);
+  arcSt = { photos: ps.docs.map(d => Object.assign({}, d.data(), { id: d.id })).filter(p => p.full && !p.archived), receipts: rs.docs.map(d => Object.assign({}, d.data(), { id: d.id })).filter(r => !r.archived && (r.parts || 0) > 0), sounds: ss.docs.map(d => Object.assign({}, d.data(), { id: d.id })).filter(r => r.audio && !r.archived) };
+  arcSt.photos.forEach(p => { p._y = arcPhotoYear(p); }); arcSt.receipts.forEach(r => { r._y = arcReceiptYear(r); }); arcSt.sounds.forEach(r => { r._y = arcSoundYear(r); });
+  return arcSt;
+}
+function arcYears(st) {
+  const Y = {}; const g = y => Y[y] || (Y[y] = { ph: 0, phB: 0, rc: 0, rcB: 0, sd: 0, sdB: 0, items: new Set() });
+  st.photos.forEach(p => { if (!p._y) return; const o = g(p._y); o.ph++; o.phB += arcDataBytes(p.full); o.items.add(p.itemType + '/' + p.itemId); });
+  st.receipts.forEach(r => { if (!r._y) return; const o = g(r._y); o.rc++; o.rcB += r.bytes || 0; });
+  (st.sounds || []).forEach(r => { if (!r._y) return; const o = g(r._y); o.sd++; o.sdB += arcDataBytes(r.audio); });
+  return Object.keys(Y).map(Number).sort((a, b) => a - b).map(y => Object.assign({ year: y }, Y[y], { items: Y[y].items.size }));
+}
+function arcFileName(year, what) { const ks = ARC_KINDS.map(([k]) => k).filter(k => arcHas(what, k)); return `Archive_${year}${ks.length === ARC_KINDS.length ? '' : '_' + ks.join('-')}.zip`; }
+function arcPlan(st, year, what) {   // the same order and names every time, so a saved file can be checked later
+  const photos = !arcHas(what, 'pictures') ? [] : st.photos.filter(p => p._y === year).sort((a, b) => (a.itemType + a.itemId).localeCompare(b.itemType + b.itemId) || (arcMs(a.createdAt) || 0) - (arcMs(b.createdAt) || 0) || a.id.localeCompare(b.id));
+  const sounds = !arcHas(what, 'recordings') ? [] : (st.sounds || []).filter(r => r._y === year).sort((a, b) => (a.itemType + a.itemId).localeCompare(b.itemType + b.itemId) || (arcMs(a.createdAt) || 0) - (arcMs(b.createdAt) || 0) || a.id.localeCompare(b.id));
+  const receipts = !arcHas(what, 'receipts') ? [] : st.receipts.filter(r => r._y === year).sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || a.id.localeCompare(b.id));
+  const folder = {}, used = {};
+  [...new Set(photos.concat(sounds).map(p => p.itemType + '/' + p.itemId))].sort().forEach(k => { const [t, id] = k.split('/'), x = itemsOfType(t).find(y => y.id === id) || {}, mk = x.brand || x.manufacturer || '', nm = String(x.name || '');
+    const base = zbkSafe(mk && !nm.toLowerCase().startsWith(String(mk).toLowerCase()) ? mk + ' ' + nm : nm || mk || 'Deleted entry'); const u = used[t] || (used[t] = new Set()); let g = base, n = 2; while (u.has(g.toLowerCase())) g = `${base} (${n++})`; u.add(g.toLowerCase());
+    folder[k] = `${zbkSafe(ARC_TITLES[t] || PART_TYPES[t]?.title || t)}/${g}`; });
+  const nth = {}; photos.forEach(p => { const k = p.itemType + '/' + p.itemId, b = zbkDataUrlBytes(p.full); nth[k] = (nth[k] || 0) + 1; p._path = `pictures/${folder[k]}/${String(nth[k]).padStart(2, '0')} ${zbkSafe(p.fileName || 'Photo')}.${zbkExt(b && b.mime)}`; p._bytes = b ? b.bytes : new Uint8Array(0); });
+  const snth = {}; sounds.forEach(r => { const k = r.itemType + '/' + r.itemId, b = zbkDataUrlBytes(r.audio); snth[k] = (snth[k] || 0) + 1; r._path = `recordings/${folder[k]}/${String(snth[k]).padStart(2, '0')} ${zbkSafe(r.note || r.keyboardName || 'Sound test')}.${zbkExt(r.mime || (b && b.mime))}`; r._bytes = b ? b.bytes : new Uint8Array(0); });
+  const rused = new Set(); receipts.forEach(r => { let nm = 'receipts/' + rcptFileName(r), k = 2; while (rused.has(nm)) nm = 'receipts/' + rcptFileName(r).replace(/(\.\w+)$/, ` (${k++})$1`); rused.add(nm); r._path = nm; });
+  return { year, what, photos, receipts, sounds, file: arcFileName(year, what) };
+}
+async function arcReceiptBytes(plan, say) { let i = 0; for (const r of plan.receipts) { if (!r._bytes) r._bytes = await rcptBytes(r); i++; say && say(`Reading receipt copies… ${i} of ${plan.receipts.length}`); } }
+async function arcMake(plan, say) {
+  await arcReceiptBytes(plan, say); const when = new Date(), files = [], pm = {}, rm = {}, sm = {};
+  plan.photos.forEach(p => { files.push({ name: p._path, data: p._bytes }); const m = Object.assign({}, p); ['full', 'id', '_y', '_path', '_bytes'].forEach(k => delete m[k]); m.file = p._path; pm[p.id] = m; });
+  plan.receipts.forEach(r => { files.push({ name: r._path, data: r._bytes }); const m = Object.assign({}, r); ['id', '_y', '_path', '_bytes'].forEach(k => delete m[k]); m.file = r._path; rm[r.id] = m; });
+  plan.sounds.forEach(r => { files.push({ name: r._path, data: r._bytes }); const m = Object.assign({}, r); ['audio', 'id', '_y', '_path', '_bytes'].forEach(k => delete m[k]); m.file = r._path; sm[r.id] = m; });
+  const counts = {}; plan.photos.forEach(p => { const c = counts[p.itemType] || (counts[p.itemType] = { records: 0, photos: 0 }); c.photos++; }); plan.sounds.forEach(r => { const c = counts[r.itemType] || (counts[r.itemType] = { records: 0, photos: 0 }); c.recordings = (c.recordings || 0) + 1; }); if (plan.receipts.length) counts.receipts = { records: plan.receipts.length };
+  const manifest = { kind: 'kbc_backup_zip', version: 2, app: APP_VERSION, createdAt: when.toISOString(), archive: { year: plan.year, what: plan.what, file: plan.file, pictures: plan.photos.length, receipts: plan.receipts.length, recordings: plan.sounds.length }, counts, linkedNotSaved: [] };
+  const lines = [`Keyboard Collection archive ${plan.year} · ${when.toLocaleString()} · ${APP_VERSION}`, '', 'Keep this file on your PC (and a second copy somewhere safe). It holds pictures, receipts and recordings that were removed from Firebase to free space; never put it in the public GitHub repo.', '',
+    `pictures/   ${plan.photos.length} full-size picture${plan.photos.length === 1 ? '' : 's'}, by list and entry (the app keeps a small thumbnail of each)`, `receipts/   ${plan.receipts.length} receipt cop${plan.receipts.length === 1 ? 'y' : 'ies'} (date · seller · order number)`, `recordings/ ${plan.sounds.length} switch sound test${plan.sounds.length === 1 ? '' : 's'} (the app keeps their details without the sound)`, 'data/       the details of each picture, receipt and recording',
+    '', 'To put them back: Settings → Restore from a backup → choose this file.'];
+  files.unshift({ name: 'manifest.json', data: JSON.stringify(manifest, null, 1) }, { name: 'README.txt', data: lines.join('\r\n') }, { name: 'data/photos.json', data: JSON.stringify(bkEncode(pm)) }, { name: 'data/receipts.json', data: JSON.stringify(bkEncode(rm)) }, { name: 'data/sounds.json', data: JSON.stringify(bkEncode(sm)) });
+  say('Packing the file…'); const blob = zbkZip(files), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = plan.file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  return blob;
+}
+const arcSame = (a, b) => { if (!a || !b || a.length !== b.length) return false; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; };
+async function arcVerify(plan, file, say) {
+  let z; try { z = await zbkOpen(file); } catch (e) { return { ok: false, why: 'This file could not be opened as a .zip file. Was the download finished?' }; }
+  const man = JSON.parse(await z.text('manifest.json') || 'null');
+  if (!man || !man.archive) return { ok: false, why: 'This is not an archive file made by the app.' };
+  if (man.archive.year !== plan.year || arcWhatOf(man.archive.what) !== arcWhatOf(plan.what)) return { ok: false, why: `This file is the archive of ${man.archive.year} (${arcWhatText(man.archive.what)}), not of ${plan.year} (${arcWhatText(plan.what)}).` };
+  await arcReceiptBytes(plan, say); const bad = []; let i = 0, n = plan.photos.length + plan.receipts.length + plan.sounds.length;
+  for (const x of plan.photos.concat(plan.receipts, plan.sounds)) { const b = await z.get(x._path).catch(() => null); if (!arcSame(b, x._bytes)) bad.push(x._path); i++; if (i % 10 === 0) say(`Checking the file… ${i} of ${n}`); }
+  if (!(await z.text('data/photos.json')) || !(await z.text('data/receipts.json')) || (plan.sounds.length && !(await z.text('data/sounds.json')))) bad.push('data/');
+  return bad.length ? { ok: false, why: `${bad.length} of ${n} file${n === 1 ? '' : 's'} in it ${bad.length === 1 ? 'is' : 'are'} missing or different (${bad.slice(0, 3).join(', ')}${bad.length > 3 ? ', …' : ''}). Make the file again.` } : { ok: true, n, file: file.name, size: file.size };
+}
+async function arcRemove(plan, fileObj, say) {
+  const at = new Date().toISOString(), tag = { file: fileObj.name, year: plan.year, at }; let kept = false;
+  try { if (window.caches) { const c = await caches.open('kbc-archives'); await c.put(new Request('/kbc-archive/' + encodeURIComponent(fileObj.name)), new Response(fileObj, { headers: { 'Content-Type': 'application/zip' } })); kept = !!(await c.match('/kbc-archive/' + encodeURIComponent(fileObj.name))); } } catch (e) { kept = false; }
+  if (!kept && !(await askConfirm('A copy of the archive file could not be kept on this device (storage full or not allowed here). The file you saved on your PC is the only copy. Remove them from Firebase anyway?', { ok: 'Remove anyway', cancel: 'Stop', danger: true }))) return null;
+  lsSet('kbc_archive_' + plan.year + '_' + plan.what, { at, file: fileObj.name, pictures: plan.photos.map(p => p.id), receipts: plan.receipts.map(r => r.id), recordings: plan.sounds.map(r => r.id) });
+  let done = 0; const n = plan.photos.length + plan.receipts.length + plan.sounds.length;
+  for (const p of plan.photos) { await withTimeout(photoCol().doc(p.id).update({ full: p.thumb || '', bytes: arcDataBytes(p.thumb), archived: Object.assign({ bytes: p.bytes || p._bytes.length, width: p.width || null, height: p.height || null }, tag) }), 60000); done++; say(`Removing… ${done} of ${n}`); }
+  for (const r of plan.receipts) { for (let i = 0; i < (r.parts || 1); i++) await withTimeout(rcptPartCol().doc(r.id + '_' + i).delete(), 60000);
+    await withTimeout(rcptCol().doc(r.id).update({ parts: 0, bytes: 0, archived: Object.assign({ bytes: r.bytes || 0 }, tag) }), 60000); done++; say(`Removing… ${done} of ${n}`); }
+  for (const r of plan.sounds) { await withTimeout(soundCol().doc(r.id).update({ audio: '', bytes: 0, archived: Object.assign({ bytes: r.bytes || r._bytes.length }, tag) }), 60000); done++; say(`Removing… ${done} of ${n}`); }
+  if (plan.photos.length || plan.sounds.length) { say('Counting photos and recordings…'); try { await recountStorage(); } catch (e) {} }
+  return { kept, n };
+}
+function arcDialog() {
+  const d = document.createElement('div'); d.className = 'gdlg'; d.id = 'arcDlg';
+  d.innerHTML = `<div class="card kv-card" style="max-width:600px"><div class="sec-title"><h3>Archive pictures and receipts</h3><button class="btn" data-x>✕</button></div>
+    <p class="sub" style="margin:0 0 8px">Frees space in Firebase: one year's full-size pictures, receipt copies and/or sound recordings go into a .zip file on your PC. Your records, prices, dates, sellers and notes stay; each picture keeps a small thumbnail and each recording its details.</p>
+    <div id="arcBody"><p class="sub" id="arcMsg">Reading…</p></div></div>`;
+  document.body.appendChild(d); const $ = s => d.querySelector(s); let plan = null, check = null, busy = false;
+  const say = t => { const m = $('#arcMsg'); if (m) m.textContent = t; };
+  const draw = (years) => {
+    if (!years.length) { $('#arcBody').innerHTML = '<p class="sub">There is nothing to archive: no full-size pictures, receipt copies or recordings are stored (or they are all archived already).</p>'; return; }
+    const mb = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+    $('#arcBody').innerHTML = `<div class="fld"><label for="arcYear">Year</label><select class="select" id="arcYear">${years.map(y => `<option value="${y.year}">${y.year} · ${y.ph} picture${y.ph === 1 ? '' : 's'} · ${y.rc} receipt${y.rc === 1 ? '' : 's'} · ${y.sd} recording${y.sd === 1 ? '' : 's'}</option>`).join('')}</select>
+      <p class="sub" style="margin:4px 0 0">Pictures count in the year their entry was bought (keycap sets: the latest kit you own), else the year the entry was added. Receipts by their own date, recordings by the day they were recorded.</p></div>
+      <div class="fld" style="margin-top:8px"><label>What to archive</label>
+        ${ARC_KINDS.map(([k, t]) => `<label class="check"><input type="checkbox" data-arck="${k}" checked> ${t}</label>`).join('')}</div>
+      <p class="sub" id="arcSum" style="margin:8px 0 0"></p>
+      <ol class="arc-steps">
+        <li><b>Make the archive file</b> and save it on your PC.<div class="btnrow"><button class="btn primary" id="arcMake">Make the archive file</button></div></li>
+        <li><b>Check the saved file</b>: choose it again; the app opens it and compares everything in it with Firebase.<div class="btnrow"><input type="file" id="arcFile" accept=".zip,application/zip" hidden><button class="btn" id="arcPick">Choose the saved file…</button></div></li>
+        <li><b>Remove them from Firebase</b> (only after a passing check). A copy of the file is kept on this device first.<div class="btnrow"><button class="btn danger" id="arcGo" disabled>Remove them from Firebase</button></div></li></ol>
+      <p class="sub" id="arcMsg" style="margin:8px 0 0"></p>`;
+    const upd = () => { const y = +$('#arcYear').value, w = [...d.querySelectorAll('[data-arck]:checked')].map(c => c.dataset.arck).join('+'); plan = arcPlan(arcSt, y, w); check = null; $('#arcGo').disabled = true;
+      const items = new Set(plan.photos.map(p => p.itemType + '/' + p.itemId)).size, b = plan.photos.reduce((a, p) => a + p._bytes.length, 0) + plan.receipts.reduce((a, r) => a + (r.bytes || 0), 0) + plan.sounds.reduce((a, r) => a + r._bytes.length, 0);
+      const tot = plan.photos.length + plan.receipts.length + plan.sounds.length; $('#arcSum').innerHTML = !w ? 'Tick at least one kind.' : tot ? `This archive: <b>${plan.photos.length}</b> picture${plan.photos.length === 1 ? '' : 's'} of ${items} entr${items === 1 ? 'y' : 'ies'}, <b>${plan.receipts.length}</b> receipt cop${plan.receipts.length === 1 ? 'y' : 'ies'} and <b>${plan.sounds.length}</b> recording${plan.sounds.length === 1 ? '' : 's'}, about ${mb(b)} → <b>${esc(plan.file)}</b>` : 'Nothing of this kind in that year.';
+      $('#arcMake').disabled = !tot; $('#arcPick').disabled = $('#arcMake').disabled; say(''); };
+    d.addEventListener('change', e => { if (e.target.id === 'arcYear' || e.target.dataset.arck) upd(); });
+    upd();
+  };
+  d.onclick = async e => {
+    if (e.target === d || e.target.closest('[data-x]')) { if (!busy) d.remove(); return; }
+    if (busy || !plan) return;
+    if (e.target.id === 'arcMake') { busy = true; e.target.disabled = true; try { const blob = await arcMake(plan, say); say(`Downloaded ${plan.file} (${(blob.size / 1048576).toFixed(1)} MB). Save it on your PC, then step 2.`); } catch (err) { say('Not made: ' + explain(err)); } busy = false; e.target.disabled = false; return; }
+    if (e.target.id === 'arcPick') { $('#arcFile').click(); return; }
+    if (e.target.id === 'arcGo') { if (!check || !check.ok) return;
+      const n = plan.photos.length, r = plan.receipts.length, sn = plan.sounds.length, parts = [n ? `${n} full-size picture${n === 1 ? '' : 's'}` : '', r ? `${r} receipt cop${r === 1 ? 'y' : 'ies'}` : '', sn ? `${sn} recording${sn === 1 ? '' : 's'}` : ''].filter(Boolean);
+      if (!(await askConfirm(`Remove ${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]} of ${plan.year} from Firebase?\n\nThey are in “${check.file}” (checked). The pictures keep a small thumbnail and the recordings their details; the records, prices and dates stay. To bring them back later: Settings → Restore from a backup → that file.`, { ok: 'Remove them', cancel: 'Not now', danger: true }))) return;
+      busy = true; e.target.disabled = true; try { const res = await arcRemove(plan, check.fileObj, say); if (res) { say(`Done: ${res.n} removed from Firebase${res.kept ? '; a copy of the file is kept on this device' : ''}. Keep ${check.file} safe.`); toast('Archived ' + plan.year); arcSt.photos = arcSt.photos.filter(p => !plan.photos.includes(p)); arcSt.receipts = arcSt.receipts.filter(x => !plan.receipts.includes(x)); arcSt.sounds = arcSt.sounds.filter(x => !plan.sounds.includes(x)); } else { say('Stopped: nothing was removed.'); e.target.disabled = false; } }
+      catch (err) { say('Stopped: ' + explain(err) + ' Running it again is safe (what is already removed is skipped).'); e.target.disabled = false; } busy = false; }
+  };
+  d.addEventListener('change', async e => { if (e.target.id !== 'arcFile') return; const f = e.target.files[0]; e.target.value = ''; if (!f || !plan) return;
+    busy = true; say('Checking the file…'); try { check = await arcVerify(plan, f, say); check.fileObj = f; } catch (err) { check = { ok: false, why: explain(err) }; } busy = false;
+    $('#arcGo').disabled = !check.ok; const m = $('#arcMsg');
+    m.innerHTML = check.ok ? `<span style="color:var(--ok-text)">✓ ${esc(check.file)} opens and holds all ${check.n} file${check.n === 1 ? '' : 's'}, each the same as in Firebase.</span> You can remove them now.` : `<span style="color:var(--bad-text)">✗ ${esc(check.why)}</span>`; });
+  (async () => { try { await arcLoad(say); draw(arcYears(arcSt)); } catch (err) { $('#arcBody').innerHTML = `<p class="sub">Could not read your pictures: ${esc(explain(err))}</p>`; } })();
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#btnArchive')) { e.preventDefault(); arcDialog(); } });
 function wireBackup() {
   const $ = id => document.getElementById(id); if (!$('btnBackupZip')) return;
-  if (!db || isFile) { ['btnBackupZip', 'btnRestorePick', 'btnRecount'].forEach(i => { if ($(i)) $(i).disabled = true; }); return; }
+  if (!db || isFile) { ['btnBackupZip', 'btnRestorePick', 'btnRecount', 'btnArchive'].forEach(i => { if ($(i)) $(i).disabled = true; }); return; }
   if ($('btnBackupZip')) $('btnBackupZip').onclick = zipBackupDialog;
   $('btnRestorePick').onclick = () => $('restoreFile').click();
   $('restoreFile').onchange = async () => { const f = $('restoreFile').files[0]; $('restoreFile').value = ''; if (!f) return; restoreData = null; zrs = null;
@@ -9353,7 +9742,7 @@ function renderSettings() {
     <h2 style="font-size:17px;margin:26px 0 12px">Backup and restore</h2>
     <div class="two">
       <div class="card" id="backupCard"><h3>Download a backup</h3><p class="sub">Saves a file to this device. It contains prices and receipt links, so keep it on your PC and never put it in the public GitHub repo.</p>
-        <div class="btnrow"><button class="btn primary" id="btnBackupZip" title="Choose what goes in and the kind of file">Back up…</button></div>
+        <div class="btnrow"><button class="btn primary" id="btnBackupZip" title="Choose what goes in and the kind of file">Back up…</button><button class="btn" id="btnArchive" title="Move one year's full-size pictures, receipt copies and sound recordings into a file on your PC to free space">Archive pictures, receipts and recordings…</button></div>
         <p class="sub" id="backupMsg" style="margin:8px 0 0">${(() => { const l = lsGet('kbc_last_backup'); return l ? `Last backup on this device: ${esc(fmtDate(String(l.at).slice(0, 10)))} (${l.full ? 'everything' : 'records'}).` : 'No backup made on this device yet.'; })()}</p>
         <p class="sub" style="margin:6px 0 0">Tip: press <b>?</b> anywhere for the keyboard shortcuts.</p>
         <p class="sub" style="margin:6px 0 0">Records = keyboards, switches, keycaps, PCBs, artisans, accessories and wishlist. The GMK catalog is not included; reload it from its own file.</p></div>
