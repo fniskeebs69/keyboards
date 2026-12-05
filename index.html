@@ -189,7 +189,7 @@
   .mp-n { color: var(--text-3); font-variant-numeric: tabular-nums; } .mp-p, .mp-c { text-align: right; font-variant-numeric: tabular-nums; } .mp-a { text-align: right; } .mp-a .sub { font-size: 11.5px; margin: 0; }
   .mp-s { overflow-wrap: anywhere; } .mp-x { color: var(--bad-text); }
   </style>
-<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .mp-row { grid-template-columns: 22px minmax(0, 1fr) auto; } .mp-d { grid-column: 2; } .mp-s { grid-column: 2 / -1; } .mp-c { grid-column: 2; text-align: left; } .mp-p { grid-column: 3; grid-row: 1; } .mp-a { grid-column: 2 / -1; text-align: left; } </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .ps-t thead { display: none; } .ps-t, .ps-t tbody { display: block; width: 100%; } .ps-t tr { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } #psDlg table.ps-t td { display: block; padding: 0; border: 0; text-align: left; } #psDlg table.ps-t td:first-child { grid-column: 1; grid-row: 1; } #psDlg table.ps-t { border: 0; background: none; } .ps-t td:nth-child(2) { grid-column: 2 / -1; } .ps-t td:nth-child(3) { grid-column: 2; } .ps-t td:nth-child(4) { grid-column: 3; } .ps-t td:nth-child(5) { grid-column: 2; } .ps-t td:nth-child(6) { grid-column: 3; } .ps-t td:nth-child(3)::before { content: "Now "; color: var(--text-2); font-size: 12px; } .ps-t td:nth-child(4)::before { content: "Retail "; color: var(--text-2); font-size: 12px; } .ps-t td:nth-child(5)::before { content: "%"; display: block; color: var(--text-2); font-size: 11px; } .ps-t td:nth-child(6)::before { content: "Paid"; display: block; color: var(--text-2); font-size: 11px; } .ps-t .money-in, .ps-t .ps-pct { max-width: none; margin: 0; width: 100%; } .ps-tot .rc-f { max-width: none; flex: 1 1 100%; } .mp-row { grid-template-columns: 22px minmax(0, 1fr) auto; } .mp-d { grid-column: 2; } .mp-s { grid-column: 2 / -1; } .mp-c { grid-column: 2; text-align: left; } .mp-p { grid-column: 3; grid-row: 1; } .mp-a { grid-column: 2 / -1; text-align: left; } </style>
 <style>
   .mp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; } .mp-grid > label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-2); } .mp-grid > .wide { grid-column: 1 / -1; }
   @media (max-width: 600px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -334,7 +334,7 @@
   .help-r { align-self: flex-start; background: var(--bg-2); border: var(--bw) var(--bs) var(--line); padding: 10px 14px; border-radius: 14px 14px 14px 4px; max-width: 92%; font-size: 13.5px; }
   .tgtbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border-color: var(--accent); margin-bottom: 14px; }
   .rdfill-g { border-top: var(--bw) var(--bs) var(--line); padding: 8px 0; } .rdfill-row { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; } .rdfill-row span { overflow-wrap: anywhere; }
-  .kuserow { align-items: flex-start; } .kuse { margin: 2px 0 0; font-size: 12px; } .kuse .chip { font-size: 11px; } .kspread { margin-top: 4px; } .ksp-t td, .ksp-t th { vertical-align: middle; } .ksp-t .money-in { max-width: 130px; margin-left: auto; }
+  .kuserow { align-items: flex-start; } .kuse { margin: 2px 0 0; font-size: 12px; } .kuse .chip { font-size: 11px; } .kspread { margin-top: 4px; } .ps-t td, .ps-t th { vertical-align: middle; } .ps-t .money-in { max-width: 120px; margin-left: auto; } .ps-t .ps-pct { max-width: 78px; margin-left: auto; text-align: right; } .ps-how { display: flex; flex-wrap: wrap; gap: 4px 14px; } .ps-tot { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-top: 8px; } .ps-tot .rc-f { max-width: 200px; } .ps-open { font-size: 12px; margin-left: 6px; text-transform: none; letter-spacing: 0; font-weight: 500; } .ksp-t td, .ksp-t th { vertical-align: middle; } .ksp-t .money-in { max-width: 130px; margin-left: auto; }
   .readinto { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; } .readinto .sub { margin: 0; font-size: 12px; }
   .pr-up { color: var(--bad-text); font-weight: 650; } .pr-dn { color: var(--ok-text); font-weight: 650; } .pr-eq { color: var(--text-2); }
   .vsret { grid-column: 1 / -1; padding: 10px 14px; border-radius: var(--radius-s); background: var(--bg-2); border: var(--bw) var(--bs) var(--line); font-size: 13px; color: var(--text-2); }
@@ -834,7 +834,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ===================== App constants ===================== */
-const APP_VERSION = 'v0.134.0';
+const APP_VERSION = 'v0.135.0';
 (function takeSharedLink() {   // a page shared to the app from the phone's share sheet arrives as ?url= / ?text=
   try { const q = new URLSearchParams(location.search), raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' '), m = /https?:\/\/[^\s"'<>]+/i.exec(raw);
     if (m) { sessionStorage.setItem('kbc_link', m[0]); history.replaceState(null, '', location.pathname + '#/import/link'); } } catch (e) {}
@@ -3098,6 +3098,8 @@ const HELP = [
     s: ['Purchase tab: under Total paid, "Retail … · you paid … before tax and shipping · $X less than retail" — green = you paid less, red = more. It updates while you type.', 'Tax and shipping are left out of the comparison (item price − discounts vs the shop\'s price), so it is like for like; Total paid still includes both.', 'Summary → "Paid and retail" (keyboards: "Build cost") lists each item with a Difference column and the total.', 'Retail comes from reading the product page; GMK kits without one use the group-buy price.'], go: '' },
   { id: 'pack', t: 'Switch packs and price per switch', g: 'Prices and value', ctx: ['switches'], k: 'pack per switch count 35 10 retail each how many switches change price per switch',
     s: ['The shop price covers a pack (10, 35, 36…). Summary → Paid and retail → Shop price shows "$12.25 for 35 switches" and the option chosen.', '"change" sets how many switches the shop price covers if it is wrong.', 'Purchase tab: "Price per switch" next to Price works both ways.'], go: '#/switches' },
+  { id: 'pricesplit', t: 'Split the price over kits or purchases', g: 'Prices and value', ctx: ['keycaps', 'item'], k: 'split price share distribute spread kits percentage percent equally amount paid price wrong edit paid prices base kit holds whole price several kits more purchases receipt total',
+    s: ['When one kit holds the price of several (an older set bought together), or a price paid was entered wrong: on the Summary, Paid and retail → "Edit paid prices…" (on a set, or any item with more than one purchase), or on a set in Edit, a kit → "Split the price…".', 'Tick the kits and purchases to include; extra purchases (from receipts or "Add as another purchase") are their own lines. The money to share is what the ticked lines hold now; change "Total to share" to correct the price paid.', 'Share it: Exact amounts (starts with today\'s prices), Equally, By percentage (type %, the $ follows; or type $, the % follows; it needs 100%), or By retail price (when every ticked kit has one, e.g. the GMK group-buy prices of a set linked to the GMK catalog). "Shared $135.00 of $135.00 ✓" must add up to the cent.', 'Save the prices: shipping and discounts are shared the same way, tax stays a rate, lines with no purchase details take them from the line the money came from (details a line already has are kept), and kits get a note. Undo for 10 seconds.', 'A "Full Set" line has its own tool ("Spread this full set over the kits…"), which also removes the Full Set line.'], go: '#/keycaps' },
   { id: 'value', t: 'Track market value', g: 'Prices and value', k: 'market value worth resale sell price history value page retail price typed switch back',
     s: ['On an entry, the Market value card: value, date, source (e.g. eBay sold listings) → Add value. Newest date = current value.', 'The card shows the retail price. Pick "Retail price" as the source and Value fills with it (switches: per switch × your count; a keycap set: its kits added up); type another amount if you like. Saving a different amount makes it the item\'s retail price ("Typed by you"); the one it replaced is kept, and "↩ Back to …" on the card switches back. For a keycap set with several kits, retail prices stay per kit, so only the value is saved.', 'Tools → Stats → Market value tab lists everything valued with what you paid; the Dashboard has a Market value tile.'], go: '#/value' },
   { id: 'stats', t: 'Spending and stats', g: 'Prices and value', k: 'spending stats total spent year month chart dashboard category seller',
@@ -4649,6 +4651,7 @@ function kitRowHtml(k, i) {
         <label class="wide">Receipt<input class="input k-receipt" placeholder="Order number or link" value="${val(k.receipt)}"></label>
         <label class="wide">Kit notes<input class="input k-notes" placeholder="e.g. Sealed, extra keys, sold the spares" value="${val(k.kitNotes)}"></label>
         <div class="wide kmp">${kitMpHtml(k)}</div>
+        ${!isFullSetKit(k) && !k.notOwned && editing && editing.id && kitsOf(savedKeycaps.find(x => x.id === editing.id) || {}).some(y => y.id === k.id) ? `<div class="wide kspread"><button type="button" class="btn" data-psplit="keycaps|${esc(editing.id)}|${esc(k.id)}" title="Share this kit's price with the set's other kits, or change it, by amount, equally, by percentage or by retail price">Split the price…</button></div>` : ''}
         ${isFullSetKit(k) && editing && editing.id && kitsOf(savedKeycaps.find(x => x.id === editing.id) || {}).some(y => y.id === k.id) ? `<div class="wide kspread"><button type="button" class="btn" data-kspread="${esc(k.id)}" title="Share this full set's price and purchase details over the set's other kits, then remove this line">Spread this full set over the kits…</button></div>` : ''}
         ${k.installedOnText ? `<p class="sub wide" style="margin:0">Excel "Installed On": ${esc(k.installedOnText)}</p>` : ''}
         ${k.excelRow ? `<p class="sub wide" style="margin:0">From Excel row ${k.excelRow}${k.kitsPurchasedExcel && k.kitsPurchasedExcel !== k.name ? ` · "${esc(k.kitsPurchasedExcel)}"` : ''}</p>` : ''}
@@ -5353,6 +5356,99 @@ function kitSpreadDialog(setId, kitId) {
       toastUndo(`${full.name} spread over ${names.length} kit${names.length === 1 ? '' : 's'}`, async () => { const r = { kits: before.kits, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }; ['splitKits', 'kitLinks', 'kitStock', 'kitPicPick', 'coverKit', 'splitBaseKits'].forEach(f => { r[f] = before[f] == null ? del : before[f]; }); await withTimeout(kcCol().doc(s.id).update(r)); toast('Undone'); }); }
     catch (err) { toast('Could not save: ' + explain(err)); } };
 }
+/* ===================== v0.135.0 (Faraz Dec 5): Split the price =====================
+   One list of what you paid: every owned kit of a set (or the item), one line per purchase, extra purchases from receipts included.
+   Tick the lines to include: the money to share is what the ticked lines hold now (the total can be changed, to correct the price paid).
+   Share it by exact amounts (starts with today's prices, so nothing changes until you do), equally, by percentage (% and $ stay in step),
+   or by retail price. Shipping and discounts follow the same shares; tax stays a rate. Lines with no purchase details take them from the
+   line the money came from; details a line already has are kept. Kits get a note. Undo for 10 seconds. A Full Set keeps its own tool. */
+function psLines(type, x) {
+  const units = type === 'keycaps' ? ownedKits(x).filter(k => !isFullSetKit(k)).map(k => ({ kit: k, name: k.name })) : [{ kit: null, name: '' }], out = [];
+  units.forEach(u => { const o = u.kit || x, ps = purchasesOf(o); ps.forEach((p, pi) => out.push({ key: (u.kit ? u.kit.id : '-') + ':' + pi, kitId: u.kit ? u.kit.id : '', pi, p, kit: u.kit,
+    label: (u.kit ? u.name : 'Purchase ' + (pi + 1)) + (u.kit && ps.length > 1 ? ' · purchase ' + (pi + 1) : ''),
+    sub: [p.datePurchased ? fmtDate(p.datePurchased) : '', p.purchasedFrom || '', p.receipt || (p.orderNumber ? 'Order ' + p.orderNumber : '')].filter(Boolean).join(' · ') })); });
+  return out;
+}
+function priceSplitDialog(type, id, focusKit) {
+  const x = itemsOfType(type).find(y => y.id === id); if (!x) return;
+  if (formDirty) { toast('Save or discard your changes first'); return; }
+  const L = psLines(type, x); if (!L.length) { toast(type === 'keycaps' ? 'The set has no kits you own' : 'Nothing to split'); return; }
+  const num = v => Number(v) || 0, cents = v => Math.round(v * 100) / 100, has = v => v !== undefined && v !== null && v !== '';
+  const rt = l => { if (type !== 'keycaps') return retHas(x.retailPrice) ? Number(x.retailPrice) : null; const r = kitRetailOf(x, l.kit); return r && r.v != null ? Number(r.v) : null; };
+  const on0 = l => !focusKit || l.kitId === focusKit || !(num(l.p.price) > 0);
+  const d = document.createElement('div'); d.className = 'gdlg'; d.id = 'psDlg';
+  d.innerHTML = `<div class="card kv-card" style="max-width:700px"><div class="sec-title"><h3>Split the price${type === 'keycaps' ? ' · ' + esc(x.name) : ''}</h3><button class="btn" data-x>✕</button></div>
+    <p class="sub" style="margin:0 0 8px">Tick the ${type === 'keycaps' ? 'kits and purchases' : 'purchases'} to include. The money to share is what the ticked lines hold now; change the total if the price paid was wrong. Shipping and discounts are shared the same way; tax stays a rate. Lines without purchase details take them from the line the money came from.</p>
+    <div class="fld"><label>Share it</label><div class="ps-how">
+      <label class="check"><input type="radio" name="psHow" value="amt" checked> Exact amounts</label>
+      <label class="check"><input type="radio" name="psHow" value="eq"> Equally</label>
+      <label class="check"><input type="radio" name="psHow" value="pct"> By percentage</label>
+      <label class="check"><input type="radio" name="psHow" value="rt"> By retail price</label></div></div>
+    <div class="costwrap"><table class="list ps-t"><thead><tr><th></th><th>${type === 'keycaps' ? 'Kit' : 'Purchase'}</th><th class="num">Now</th><th class="num">Retail</th><th class="num">%</th><th class="num">Paid</th></tr></thead><tbody>
+      ${L.map((l, i) => `<tr data-psi="${i}"><td><input type="checkbox" class="ps-on" aria-label="Include ${esc(l.label)}"${on0(l) ? ' checked' : ''}></td><td>${esc(l.label)}${l.sub ? `<div class="sub">${esc(l.sub)}</div>` : ''}</td><td class="num">${has(l.p.price) ? money(num(l.p.price)) : '—'}</td><td class="num">${rt(l) != null ? money(rt(l)) : '—'}</td>
+        <td class="num"><input class="input ps-pct" type="number" min="0" max="100" step="0.01" inputmode="decimal" aria-label="Percent for ${esc(l.label)}"></td><td class="num"><div class="money-in"><span>$</span><input class="input ps-amt" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Price paid for ${esc(l.label)}"></div></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="ps-tot"><label class="rc-f"><span>Total to share</span><div class="money-in"><span>$</span><input class="input" id="psTotal" type="number" min="0" step="0.01" inputmode="decimal"></div></label><button type="button" class="lnkbtn" id="psTotReset" hidden>Back to the ticked lines' total</button></div>
+    <p class="sub" id="psSum" style="margin:8px 0 0"></p>
+    <div class="btnrow" style="margin-top:10px"><button class="btn primary" id="psGo">Save the prices</button><button class="btn" data-x>Cancel</button></div></div>`;
+  document.body.appendChild(d);
+  const $ = q => d.querySelector(q), rows = () => [...d.querySelectorAll('tr[data-psi]')], line = r => L[+r.dataset.psi], how = () => (d.querySelector('[name=psHow]:checked') || {}).value;
+  const onR = () => rows().filter(r => r.querySelector('.ps-on').checked), pool = () => cents(onR().reduce((a, r) => a + num(line(r).p.price), 0));
+  let totEdited = false; const total = () => totEdited ? cents(num($('#psTotal').value)) : pool();
+  const shareOut = (t, w) => { const W = w.reduce((a, v) => a + v, 0), o = w.map(v => W ? Math.floor(t * v / W * 100) / 100 : 0); let left = cents(t - o.reduce((a, v) => a + v, 0)); for (let i = 0; left > 0.004 && o.length; i = (i + 1) % o.length) { if (!W || w[i] > 0) { o[i] = cents(o[i] + 0.01); left = cents(left - 0.01); } } return o; };
+  const setPctFromAmt = () => { const T = total(), on = onR(), ps = on.map(r => T ? Math.round(num(r.querySelector('.ps-amt').value) / T * 10000) / 100 : 0), A = cents(on.reduce((a, r) => a + num(r.querySelector('.ps-amt').value), 0));
+    if (T && on.length && Math.abs(A - T) < 0.005) { const big = ps.indexOf(Math.max(...ps)); ps[big] = Math.round((ps[big] + 100 - ps.reduce((a, v) => a + v, 0)) * 100) / 100; }   // whole amount shared → exactly 100%
+    on.forEach((r, i) => { r.querySelector('.ps-pct').value = T ? ps[i] : ''; }); };
+  const fill = (src) => { const on = onR(), h = how(), T = total(); if (!totEdited) $('#psTotal').value = T.toFixed(2); $('#psTotReset').hidden = !totEdited;
+    const rtOk = on.length && on.every(r => rt(line(r)) != null); d.querySelector('[name=psHow][value=rt]').disabled = !rtOk; if (h === 'rt' && !rtOk) d.querySelector('[name=psHow][value=amt]').checked = true;
+    rows().forEach(r => { const ok = r.querySelector('.ps-on').checked, a = r.querySelector('.ps-amt'), p = r.querySelector('.ps-pct'); a.disabled = !ok || !(how() === 'amt' || how() === 'pct'); p.disabled = !ok || !(how() === 'pct' || how() === 'amt'); a.readOnly = how() === 'pct'; if (!ok) { a.value = ''; p.value = ''; } });
+    if (how() === 'eq' || how() === 'rt') { const sh = shareOut(T, on.map(r => how() === 'rt' ? rt(line(r)) : 1)); on.forEach((r, i) => { r.querySelector('.ps-amt').value = sh[i].toFixed(2); }); setPctFromAmt(); }
+    else if (how() === 'pct') { const ps = on.map(r => num(r.querySelector('.ps-pct').value)), sum = Math.round(ps.reduce((a, v) => a + v, 0) * 100) / 100;
+      const sh = Math.abs(sum - 100) < 0.005 ? shareOut(T, ps) : ps.map(v => cents(T * v / 100)); on.forEach((r, i) => { r.querySelector('.ps-amt').value = sh[i].toFixed(2); }); }
+    else if (src !== 'pct') setPctFromAmt();
+    const shared = cents(on.reduce((a, r) => a + num(r.querySelector('.ps-amt').value), 0)), left = cents(T - shared), pSum = Math.round(on.reduce((a, r) => a + num(r.querySelector('.ps-pct').value), 0) * 100) / 100;
+    $('#psSum').innerHTML = !on.length ? 'Tick at least one line.' : `Shared ${money(shared)} of ${money(T)}${Math.abs(left) < 0.005 ? ' ✓' : left > 0 ? ` · <b style="color:var(--warn)">${money(left)} still to share</b>` : ` · <b style="color:var(--bad-text)">${money(-left)} too much</b>`}${how() === 'pct' ? ` · percentages add up to ${pSum}%${Math.abs(pSum - 100) < 0.005 ? '' : ' (needs 100%)'}` : ''}${totEdited && Math.abs(T - pool()) >= 0.005 ? ` · the price paid changes from ${money(pool())} to ${money(T)}` : ''}`;
+    $('#psGo').disabled = !on.length || Math.abs(left) >= 0.005 || (how() === 'pct' && Math.abs(pSum - 100) >= 0.005); };
+  // start: exact amounts = today's prices
+  rows().forEach(r => { if (r.querySelector('.ps-on').checked) r.querySelector('.ps-amt').value = num(line(r).p.price).toFixed(2); });
+  d.addEventListener('change', e => { const r = e.target.closest('tr[data-psi]');
+    if (e.target.classList.contains('ps-on') && e.target.checked) r.querySelector('.ps-amt').value = num(line(r).p.price).toFixed(2);
+    if (e.target.name === 'psHow' && e.target.value === 'pct') setPctFromAmt(); fill(e.target.classList.contains('ps-pct') ? 'pct' : ''); });
+  d.addEventListener('input', e => { if (e.target.id === 'psTotal') { totEdited = true; fill(); }
+    else if (e.target.classList.contains('ps-amt')) { if (how() !== 'amt') d.querySelector('[name=psHow][value=amt]').checked = true; fill('amt'); }
+    else if (e.target.classList.contains('ps-pct')) { if (how() !== 'pct') d.querySelector('[name=psHow][value=pct]').checked = true; fill('pct'); } });
+  fill();
+  d.onclick = async e => { if (e.target === d || e.target.closest('[data-x]')) { d.remove(); return; }
+    if (e.target.id === 'psTotReset') { totEdited = false; fill(); return; }
+    if (e.target.id !== 'psGo') return;
+    const on = onR(), sel = on.map(r => line(r)), amt = on.map(r => cents(num(r.querySelector('.ps-amt').value))), T = total();
+    const SH = cents(sel.reduce((a, l) => a + num(l.p.shipping), 0)), DI = cents(sel.reduce((a, l) => a + num(l.p.discounts), 0)), w = T ? amt : amt.map(() => 1);
+    const shS = shareOut(SH, w), shD = shareOut(DI, w), today = todayIso();
+    const src = sel.slice().sort((a, b) => num(b.p.price) - num(a.p.price))[0], srcName = src.label, srcAmt = num(src.p.price);
+    const COPY = ['datePurchased', 'dateReceived', 'purchasedFrom', 'receipt', 'orderNumber', 'pictureLink', 'taxRate', 'acquisition', 'cameWith'];
+    const live = itemsOfType(type).find(y => y.id === id) || x, before = JSON.parse(JSON.stringify(type === 'keycaps' ? { kits: live.kits || [] } : Object.fromEntries(['price', 'shipping', 'discounts', 'morePurchases', ...COPY].map(f => [f, live[f] === undefined ? null : live[f]]))));
+    const changed = [];
+    const apply = (p, i, l) => { const c = Object.assign({}, p), was = num(p.price);
+      if (l !== src) COPY.forEach(f => { if (!has(c[f]) && has(src.p[f]) && !(Array.isArray(src.p[f]) && !src.p[f].length)) c[f] = JSON.parse(JSON.stringify(src.p[f])); });
+      c.price = amt[i]; c.shipping = shS[i]; c.discounts = shD[i]; if (Math.abs(was - amt[i]) >= 0.005) changed.push(l.label); return { c, moved: Math.abs(was - amt[i]) >= 0.005 }; };
+    const note = l => l === src ? `Price split ${fmtDate(today)}: ${money(srcAmt)} shared over ${sel.length} line${sel.length === 1 ? '' : 's'}.` : `Price shared from ${srcName} (${money(srcAmt)}) on ${fmtDate(today)}.`;
+    let upd;
+    if (type === 'keycaps') {
+      const kits = kitsOf(live).map(k => { const mine = sel.map((l, i) => [l, i]).filter(([l]) => l.kitId === k.id); if (!mine.length) return k; const c = JSON.parse(JSON.stringify(k)); let moved = false;
+        mine.forEach(([l, i]) => { if (l.pi === 0) { const r = apply(c, i, l); Object.assign(c, r.c); moved = moved || r.moved; } else { const mp = c.morePurchases || []; const r = apply(mp[l.pi - 1] || {}, i, l); if (r.moved) r.c.note = [r.c.note, note(l)].filter(Boolean).join(' '); mp[l.pi - 1] = r.c; c.morePurchases = mp; } });
+        if (moved && sel.length > 1) c.kitNotes = [c.kitNotes, note(mine[0][0])].filter(Boolean).join(' '); return c; });
+      upd = { kits };
+    } else {
+      upd = {}; const mp = JSON.parse(JSON.stringify(morePurchasesOf(live)));
+      sel.forEach((l, i) => { if (l.pi === 0) { const r = apply(Object.fromEntries(['price', 'shipping', 'discounts', ...COPY].map(f => [f, live[f]])), i, l); Object.entries(r.c).forEach(([f, v]) => { if (v !== undefined && v !== null) upd[f] = v; }); }
+        else { const r = apply(mp[l.pi - 1] || {}, i, l); if (r.moved && sel.length > 1) r.c.note = [r.c.note, note(l)].filter(Boolean).join(' '); mp[l.pi - 1] = r.c; } });
+      if (mp.length) upd.morePurchases = mp;
+    }
+    try { await withTimeout(colOfType(type).doc(id).update(Object.assign(upd, { updatedAt: firebase.firestore.FieldValue.serverTimestamp(), appVersion: APP_VERSION }))); d.remove();
+      toastUndo(changed.length ? `Prices saved: ${changed.length} line${changed.length === 1 ? '' : 's'} changed` : 'Prices saved (no price changed)', async () => { const r = { updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, del = firebase.firestore.FieldValue.delete(); Object.entries(before).forEach(([f, v]) => { r[f] = v === null ? del : v; }); await withTimeout(colOfType(type).doc(id).update(r)); toast('Undone'); }); }
+    catch (err) { toast('Could not save: ' + explain(err)); } };
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-psplit]'); if (!b) return; const [t, i, k] = b.dataset.psplit.split('|'); priceSplitDialog(t, i, k || ''); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kspread]'); if (!b) return; const m = location.hash.match(/^#\/keycaps\/([^/?]+)/); if (m) kitSpreadDialog(m[1], b.dataset.kspread); });
 
 
@@ -9385,7 +9481,8 @@ function paidRetailHtml(type, x, retailDl) {
   const rows = paidRetailRows(type, x); if (!rows.length) return '';
   const has = v => v != null && !isNaN(v), sumP = rows.reduce((a, r) => a + (has(r.paid) ? r.paid : 0), 0), withR = rows.filter(r => has(r.retail)), sumR = withR.reduce((a, r) => a + r.retail, 0), miss = rows.length - withR.length;
   const many = rows.length > 1, diff = sumR - sumP;
-  return `<div class="sumsec" id="sumCost"><h4>${type === 'keyboards' ? 'Build cost: paid and retail' : 'Paid and retail'}</h4>${retailDl || ''}
+  const psOk = x && x.id && (type === 'keycaps' ? psLines('keycaps', x).length > 1 : purchasesOf(x).length > 1);   // v0.135.0
+  return `<div class="sumsec" id="sumCost"><h4>${type === 'keyboards' ? 'Build cost: paid and retail' : 'Paid and retail'}${psOk ? ` <button type="button" class="lnkbtn ps-open" data-psplit="${type}|${esc(x.id)}|">Edit paid prices…</button>` : ''}</h4>${retailDl || ''}
     <div class="costwrap"><table class="costtbl"><thead><tr>${many ? '<th></th>' : ''}<th>Item</th><th class="num" title="Price − discounts, without tax and shipping">Paid (item price)</th><th class="num">Retail</th><th class="num" title="Paid − retail: red = you paid more than retail, green = less">Difference</th></tr></thead><tbody>
     ${rows.map(r => { const dv = has(r.paid) && has(r.retail) ? paidVsRetail(r.paid, r.retail) : null; return `<tr>${many ? `<td class="sub">${esc(r.k)}</td>` : ''}<td>${r.href ? `<a class="lnk" href="${r.href}">${esc(r.label)}</a>` : esc(r.label)}${r.note ? `<span class="sub"> · ${esc(r.note)}</span>` : ''}</td><td class="num">${has(r.paid) ? money(r.paid) : '—'}</td><td class="num">${has(r.retail) ? money(r.retail) + (r.src ? `<span class="sub"> ${esc(r.src)}</span>` : '') : '—'}</td><td class="num ${dv ? dv.cls : ''}" ${dv ? `title="${esc(dv.txt)}"` : ''}>${dv ? dv.short : '—'}</td></tr>`; }).join('')}</tbody>
     ${many ? (() => { const pw = withR.filter(r => has(r.paid)).reduce((a, r) => a + r.paid, 0), dt = withR.some(r => has(r.paid)) ? paidVsRetail(pw, withR.filter(r => has(r.paid)).reduce((a, r) => a + r.retail, 0)) : null; return `<tfoot><tr><td></td><td><b>Total</b></td><td class="num"><b>${money(sumP)}</b></td><td class="num"><b>${withR.length ? money(sumR) : '—'}</b></td><td class="num ${dt ? dt.cls : ''}"><b>${dt ? dt.short : '—'}</b></td></tr></tfoot>`; })() : ''}</table></div>
