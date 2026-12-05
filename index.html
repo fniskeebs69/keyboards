@@ -189,7 +189,7 @@
   .mp-n { color: var(--text-3); font-variant-numeric: tabular-nums; } .mp-p, .mp-c { text-align: right; font-variant-numeric: tabular-nums; } .mp-a { text-align: right; } .mp-a .sub { font-size: 11.5px; margin: 0; }
   .mp-s { overflow-wrap: anywhere; } .mp-x { color: var(--bad-text); }
   </style>
-<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .ps-t thead { display: none; } .ps-t, .ps-t tbody { display: block; width: 100%; } .ps-t tr { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } #psDlg table.ps-t td { display: block; padding: 0; border: 0; text-align: left; } #psDlg table.ps-t td:first-child { grid-column: 1; grid-row: 1; } #psDlg table.ps-t { border: 0; background: none; } .ps-t td:nth-child(2) { grid-column: 2 / -1; } .ps-t td:nth-child(3) { grid-column: 2; } .ps-t td:nth-child(4) { grid-column: 3; } .ps-t td:nth-child(5) { grid-column: 2; } .ps-t td:nth-child(6) { grid-column: 3; } .ps-t td:nth-child(3)::before { content: "Now "; color: var(--text-2); font-size: 12px; } .ps-t td:nth-child(4)::before { content: "Retail "; color: var(--text-2); font-size: 12px; } .ps-t td:nth-child(5)::before { content: "%"; display: block; color: var(--text-2); font-size: 11px; } .ps-t td:nth-child(6)::before { content: "Paid"; display: block; color: var(--text-2); font-size: 11px; } .ps-t .money-in, .ps-t .ps-pct { max-width: none; margin: 0; width: 100%; } .ps-tot .rc-f { max-width: none; flex: 1 1 100%; } .mp-row { grid-template-columns: 22px minmax(0, 1fr) auto; } .mp-d { grid-column: 2; } .mp-s { grid-column: 2 / -1; } .mp-c { grid-column: 2; text-align: left; } .mp-p { grid-column: 3; grid-row: 1; } .mp-a { grid-column: 2 / -1; text-align: left; } </style>
+<style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .ps-t thead { display: none; } .ps-t, .ps-t tbody { display: block; width: 100%; } .ps-t tr { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } #psDlg table.ps-t td { display: block; padding: 0; border: 0; text-align: left; } #psDlg table.ps-t td:first-child { grid-column: 1; grid-row: 1; } #psDlg table.ps-t { display: block; border: 0; background: none; } .ps-t td:nth-child(2) { grid-column: 2 / -1; } .ps-t td:nth-child(3) { grid-column: 2; } .ps-t td:nth-child(4) { grid-column: 3; } .ps-t td:nth-child(5) { grid-column: 2; } .ps-t td:nth-child(6) { grid-column: 3; } .ps-t td:nth-child(3)::before { content: "Now "; color: var(--text-2); font-size: 12px; } .ps-t td:nth-child(4)::before { content: "Retail "; color: var(--text-2); font-size: 12px; } .ps-t td:nth-child(5)::before { content: "%"; display: block; color: var(--text-2); font-size: 11px; } .ps-t td:nth-child(6)::before { content: "Paid"; display: block; color: var(--text-2); font-size: 11px; } .ps-t .money-in, .ps-t .ps-pct { max-width: none; margin: 0; width: 100%; } .ps-tot .rc-f { max-width: none; flex: 1 1 100%; } .mp-row { grid-template-columns: 22px minmax(0, 1fr) auto; } .mp-d { grid-column: 2; } .mp-s { grid-column: 2 / -1; } .mp-c { grid-column: 2; text-align: left; } .mp-p { grid-column: 3; grid-row: 1; } .mp-a { grid-column: 2 / -1; text-align: left; } </style>
 <style>
   .mp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; } .mp-grid > label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-2); } .mp-grid > .wide { grid-column: 1 / -1; }
   @media (max-width: 600px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -372,10 +372,17 @@
   .use-list b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .use-list span { grid-column: 2; font-size: 12.5px; color: var(--text-2); }
   .form-grid > div:nth-child(2) { display: flex; flex-direction: column; gap: 14px; min-width: 0; } .form-grid > div:nth-child(2) > .side-card + .side-card { margin-top: 0; } .form-grid > div:nth-child(2) > [hidden] { display: none; }
   .boxbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; font-size: 12.5px; color: var(--text-2); } .boxbar span { flex: 1 1 100%; } .boxbar .lnk { background: none; border: 0; cursor: pointer; font: inherit; padding: 0; }
-  .boxmove { display: flex; gap: 6px; justify-content: flex-end; margin: -4px 0 8px; } .boxmove .btn { padding: 2px 10px; } .arranging > .card { outline: 1.5px dashed var(--line-2); outline-offset: 2px; }
+  .boxmove { display: flex; gap: 6px; justify-content: flex-end; align-items: center; margin: -4px 0 8px; } .boxmove .vc-sp { flex: 1; } .vc-show { margin: 0; font-size: 12.5px; }
+.vc-grip { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; color: var(--text-3); font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 6px; } .vc-grip:hover { color: var(--text); background: var(--surface-2); }
+.vc-hide { display: none !important; } #view.vc-on .vc-hide { display: block !important; opacity: .45; } #view.vc-on .vc-hide > .boxmove { opacity: 1; }
+#sumBox.arranging > .sumsec { outline: 1.5px dashed var(--line-2); outline-offset: 4px; border-radius: 6px; }
+.vc-dragging { opacity: .55; outline: 2px solid var(--accent, #2dd4bf) !important; } body.vc-drag-on, body.vc-drag-on * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+#kitList .kit { position: relative; padding-left: 28px; } .k-grip { position: absolute; left: 3px; top: 8px; bottom: 8px; display: flex; align-items: center; padding: 0 4px; }
+.vc-cgrip { position: absolute; top: 6px; left: 6px; z-index: 4; background: rgba(0, 0, 0, .6); color: #fff; } .vc-rgrip { margin-right: 6px; } .boxmove .btn { padding: 2px 10px; } .arranging > .card { outline: 1.5px dashed var(--line-2); outline-offset: 2px; }
   #galSize { display: none; }
   </style>
 <style class="kbl-wide" media="(min-width: 701px)" data-q="(min-width: 701px)"> #galSize { display: inline-block; }
+  #psDlg > .card.ps-card { width: min(1080px, calc(100vw - 48px)); max-width: none; } #psDlg table.ps-t { display: table; width: 100%; table-layout: fixed; } #psDlg .ps-t th:nth-child(1) { width: 44px; } #psDlg .ps-t th:nth-child(3), #psDlg .ps-t th:nth-child(4) { width: 104px; } #psDlg .ps-t th:nth-child(5) { width: 112px; } #psDlg .ps-t th:nth-child(6) { width: 168px; } #psDlg .ps-t td { overflow-wrap: anywhere; } #psDlg .ps-t .money-in, #psDlg .ps-t .ps-pct { width: 100%; max-width: none; box-sizing: border-box; }   /* v0.136.0: wider on a computer; the table fits, no sideways scrolling */
     #view[data-gal="xs"] .gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } #view[data-gal="xs"] .kcard .meta { padding: 8px 10px 10px; } #view[data-gal="xs"] .kcard .meta b { font-size: 13px; } #view[data-gal="xs"] .kcard .meta span { font-size: 11.5px; }
     #view[data-gal="s"] .gallery { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; } #view[data-gal="s"] .kcard .meta b { font-size: 14px; }
     #view[data-gal="l"] .gallery { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
@@ -834,7 +841,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ===================== App constants ===================== */
-const APP_VERSION = 'v0.135.0';
+const APP_VERSION = 'v0.136.0';
 (function takeSharedLink() {   // a page shared to the app from the phone's share sheet arrives as ?url= / ?text=
   try { const q = new URLSearchParams(location.search), raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' '), m = /https?:\/\/[^\s"'<>]+/i.exec(raw);
     if (m) { sessionStorage.setItem('kbc_link', m[0]); history.replaceState(null, '', location.pathname + '#/import/link'); } } catch (e) {}
@@ -2344,6 +2351,7 @@ function finishList(t, list) {
   const okC = f.startsWith('cat:') ? (x => (x.category || '(none)') === f.slice(4)) : f.startsWith('sub:') ? (x => (x.category || '(none)') + '|' + (x.subCategory || '') === f.slice(4)) : null;
   let out = ok ? list.filter(ok) : okC ? list.filter(okC) : list.slice();
   if (sort === 'modNew' || sort === 'modOld') out.sort((a, b) => (sort === 'modNew' ? -1 : 1) * (modMs(a) - modMs(b)));
+  if (sort === 'mine') out = vcMineSort(t, out);   // v0.136.0
   return out;
 }
 function redrawList(t) { if (listTypeNow() !== t) return; if (t === 'keyboards') drawKeyboardResults(); else if (t === 'switches') drawSwitchResults(); else if (t === 'keycaps') drawKeycapResults(); else drawPartResults(t); refreshFilterSelects(t); }
@@ -3074,8 +3082,8 @@ const HELP = [
   // ---------- Item pages ----------
   { id: 'summary', t: 'The Summary tab', g: 'Item pages', ctx: ['item'], k: 'summary face card overview edit row hide unhide your details label description name',
     s: ['The Summary is the first tab of every entry: everything filled in, the prices, links and pictures.', '✎ edits a row (Save at the top keeps it); Hide / "Show hidden rows" tidy it; "Your details" adds rows of your own (Lube, Films…).', '✎ next to the name or "+ Add a description" saves at once.'], go: '' },
-  { id: 'boxes', t: 'Rearrange the boxes on a page', g: 'Item pages', ctx: ['item'], k: 'arrange boxes order side column move up down layout',
-    s: ['"Arrange these boxes" at the top of the side column.', '▲ ▼ per box, then Done. The order is used for every entry of that kind, on all your devices.'], go: '' },
+  { id: 'boxes', t: 'Customize this view: move and hide boxes', g: 'Item pages', ctx: ['item', 'list'], k: 'customize view arrange boxes order side column move up down layout drag drop hide show summary sections kits order my order list gallery',
+    s: ['On an item page: "⚙ Customize this view" at the top of the side column.', 'Drag a box by ⠿ (or use ▲ ▼) to move it; untick Show to hide it (hidden boxes stay faint while you customize). On the Summary tab, its sections move and hide the same way. Done ends it; "Show all, default order" undoes it.', 'It applies to every entry of that kind (every keyboard, every deskmat…), on all your devices.', 'Kits of a keycap set: on the Kits tab, drag a kit by ⠿ on its left edge, then Save. That order is used everywhere the kits are listed.', 'Lists (Keyboards, Keycaps, Deskmats…): Sort → "My order (drag to arrange)", then drag the cards (⠿ at the top left) or the rows. Items you add later go to the end. Works with a mouse or a finger.'], go: '' },
   { id: 'qr', t: 'QR labels', g: 'Item pages', ctx: ['item'], k: 'qr code label print sticker bag box scan',
     s: ['On an entry: Share ▾ → "QR label" to print or save it as a picture.', 'For many: Select → QR labels (a print sheet, 4 across). The code opens the entry in the app.'], go: '' },
 
@@ -3423,7 +3431,7 @@ function wireDashboard() {
 }
 
 /* ===================== Keyboards: gallery / list ===================== */
-const SORTS = { newest: 'Newest first', oldest: 'Oldest first', modNew: 'Last modified', modOld: 'Longest untouched', nameAZ: 'Name A→Z', nameZA: 'Name Z→A', brandAZ: 'Brand A→Z', brandZA: 'Brand Z→A' };
+const SORTS = { mine: 'My order (drag to arrange)', newest: 'Newest first', oldest: 'Oldest first', modNew: 'Last modified', modOld: 'Longest untouched', nameAZ: 'Name A→Z', nameZA: 'Name Z→A', brandAZ: 'Brand A→Z', brandZA: 'Brand Z→A' };
 let kbSort = 'newest', kbView = 'gallery', kbQuery = '';
 function sortKeyboards(list) {
   const by = (f, dir) => (a, b) => dir * String(f(a) || '').localeCompare(String(f(b) || ''), 'en', { sensitivity: 'base' });
@@ -4626,7 +4634,7 @@ function newKitId() { return 'k' + Math.random().toString(36).slice(2, 10); }
 function kitRowHtml(k, i) {
   const tax = k.taxRate != null ? String(Math.round(k.taxRate * 1e8) / 1e6) : '';
   const val = v => v != null ? esc(String(v)) : '';
-  return `<div class="kit ${k.notOwned ? 'kit-no' : 'kit-own'}" data-kit="${esc(k.id)}">
+  return `<div class="kit ${k.notOwned ? 'kit-no' : 'kit-own'}" data-kit="${esc(k.id)}"><span class="vc-grip k-grip" role="button" aria-label="Drag to move this kit" title="Drag to change the order of the kits">⠿</span>
     <div class="kit-top">
       <button type="button" class="k-pic" title="Change this kit's picture">📷</button>
       <label class="kownt" title="Owned: you have this kit. Not owned: it stays in the set (greyed in the Kit gallery) but doesn't count as yours. On a saved kit the change is saved at once (Undo in the message)."><input type="checkbox" class="k-owned"${k.notOwned ? '' : ' checked'}><span class="kown-on">✓ Owned</span><span class="kown-off">Not owned</span></label>
@@ -5377,7 +5385,7 @@ function priceSplitDialog(type, id, focusKit) {
   const rt = l => { if (type !== 'keycaps') return retHas(x.retailPrice) ? Number(x.retailPrice) : null; const r = kitRetailOf(x, l.kit); return r && r.v != null ? Number(r.v) : null; };
   const on0 = l => !focusKit || l.kitId === focusKit || !(num(l.p.price) > 0);
   const d = document.createElement('div'); d.className = 'gdlg'; d.id = 'psDlg';
-  d.innerHTML = `<div class="card kv-card" style="max-width:700px"><div class="sec-title"><h3>Split the price${type === 'keycaps' ? ' · ' + esc(x.name) : ''}</h3><button class="btn" data-x>✕</button></div>
+  d.innerHTML = `<div class="card kv-card ps-card"><div class="sec-title"><h3>Split the price${type === 'keycaps' ? ' · ' + esc(x.name) : ''}</h3><button class="btn" data-x>✕</button></div>
     <p class="sub" style="margin:0 0 8px">Tick the ${type === 'keycaps' ? 'kits and purchases' : 'purchases'} to include. The money to share is what the ticked lines hold now; change the total if the price paid was wrong. Shipping and discounts are shared the same way; tax stays a rate. Lines without purchase details take them from the line the money came from.</p>
     <div class="fld"><label>Share it</label><div class="ps-how">
       <label class="check"><input type="radio" name="psHow" value="amt" checked> Exact amounts</label>
@@ -8715,26 +8723,81 @@ function ensureGalSize() {
 }
 new MutationObserver(() => ensureGalSize()).observe(document.getElementById('view'), { childList: true, subtree: true });
 
-/* B7: arrange the boxes in the side column of an item page; one order per category, on every item in it */
+/* B7 → v0.136.0 (Faraz Dec 5): "Customize this view" (was "Arrange these boxes"). On an item page, per kind of item (Keyboards, Keycaps,
+   Deskmats…): drag ⠿ (or ▲ ▼) the side boxes and the Summary sections into your order, and untick Show to hide a box. Kits of a set are
+   dragged on the Kits tab; lists get the sort "My order", arranged by dragging. Dragging works with a mouse or a finger. Synced (settings). */
 let boxOrder = lsGet('kbc_box_order') || {}, boxOrderAt = Number(lsGet('kbc_box_order_at')) || 0, boxArrange = false;
+let sumOrder = lsGet('kbc_sum_order') || {}, viewHide = lsGet('kbc_view_hide') || {}, listOrder = lsGet('kbc_list_order') || {};
+const vcHidden = (type, part, key) => (((viewHide[type] || {})[part]) || []).includes(key);
+function vcSetHidden(type, part, key, hide) { const t = viewHide[type] = Object.assign({}, viewHide[type]), l = new Set(t[part] || []); if (hide) l.add(key); else l.delete(key); t[part] = [...l]; saveBoxOrder(); }
 function boxKey(el) { if (el.classList.contains('savebar')) return '~save'; if (el.id === 'boxBar') return '~bar'; const h = el.querySelector('h3'); return String(h ? h.textContent : el.id || '').replace(/[\d(·:].*$/, '').trim().toLowerCase(); }
+function sumKey(el) { if (el.id) return '#' + el.id; const h = el.querySelector('h4'); return String(h ? h.textContent : '').replace(/[\d(·:].*$/, '').trim().toLowerCase(); }
 function boxSide() { const m = location.hash.match(/^#\/(\w+)\/([^/]+)$/); if (!m || !LIST_TYPES.includes(m[1]) || m[2] === 'new') return null; const side = document.querySelector('#view .form-grid > div:nth-child(2)'); return side ? { side, type: m[1] } : null; }
+const vcStrip = hidden => `<div class="boxmove"><span class="vc-grip" role="button" tabindex="0" aria-label="Drag to move this box" title="Drag to move">⠿</span><label class="check vc-show"><input type="checkbox" data-vcshow${hidden ? '' : ' checked'}> Show</label><span class="vc-sp"></span><button class="btn" type="button" data-box="up" aria-label="Move this box up">▲</button><button class="btn" type="button" data-box="down" aria-label="Move this box down">▼</button></div>`;
+function vcDecorate(el, hidden) { const mv = el.querySelector(':scope > .boxmove'); if (boxArrange && !mv) el.insertAdjacentHTML('afterbegin', vcStrip(hidden)); else if (!boxArrange && mv) mv.remove(); else if (mv) { const c = mv.querySelector('[data-vcshow]'); if (c && c.checked === hidden) c.checked = !hidden; } }
 function applyBoxOrder() {
-  const s = boxSide(); if (!s) { boxArrange = false; return; } const order = Array.isArray(boxOrder[s.type]) ? boxOrder[s.type] : [];
-  if (!document.getElementById('boxBar')) s.side.insertAdjacentHTML('afterbegin', `<div id="boxBar" class="boxbar">${boxArrange ? `<span>Move the boxes with ▲ ▼. The order is used on every ${esc(SEC[s.type].singular || 'item')} page.</span><button class="btn" type="button" data-box="reset">Default order</button><button class="btn primary" type="button" data-box="done">Done</button>` : '<button class="lnk" type="button" data-box="start">⇅ Arrange these boxes</button>'}</div>`);
+  const view = document.getElementById('view'), s = boxSide(); if (!s) { boxArrange = false; view.classList.remove('vc-on'); return; } const order = Array.isArray(boxOrder[s.type]) ? boxOrder[s.type] : [];
+  if (!document.getElementById('boxBar')) s.side.insertAdjacentHTML('afterbegin', `<div id="boxBar" class="boxbar">${boxArrange ? `<span>Drag ⠿ (or use ▲ ▼) to move a box; untick Show to hide it. This applies to every ${esc(SEC[s.type].singular || 'item')} page${document.querySelector('#view [data-panel="summary"]') ? ', and on the Summary tab to its sections' : ''}.</span><button class="btn" type="button" data-box="reset">Show all, default order</button><button class="btn primary" type="button" data-box="done">Done</button>` : '<button class="lnk" type="button" data-box="start">⚙ Customize this view</button>'}</div>`);
   [...s.side.children].forEach((el, i) => { const k = boxKey(el), at = order.indexOf(k), o = String(k === '~bar' ? -1 : k === '~save' ? 9999 : at >= 0 ? at : 500 + i); if (el.style.order !== o) el.style.order = o;
-    const movable = k && k[0] !== '~', mv = el.querySelector(':scope > .boxmove');
-    if (boxArrange && movable && !mv) el.insertAdjacentHTML('afterbegin', '<div class="boxmove"><button class="btn" type="button" data-box="up" aria-label="Move this box up">▲</button><button class="btn" type="button" data-box="down" aria-label="Move this box down">▼</button></div>');
-    else if (!boxArrange && mv) mv.remove(); });
-  s.side.classList.toggle('arranging', boxArrange);
+    const movable = k && k[0] !== '~', hid = movable && vcHidden(s.type, 'side', k); el.classList.toggle('vc-hide', hid); if (movable) vcDecorate(el, hid); });
+  view.classList.toggle('vc-on', boxArrange); s.side.classList.toggle('arranging', boxArrange); applySumView(s.type);
 }
-function saveBoxOrder() { boxOrderAt = Date.now(); lsSet('kbc_box_order', boxOrder); lsSet('kbc_box_order_at', boxOrderAt); if (db && !isFile) settingsRef().set({ boxOrder, boxOrderAt }, { merge: true }).catch(() => {}); }
+function applySumView(type) {
+  const box = document.getElementById('sumBox'); if (!box) return; const secs = [...box.children].filter(el => el.classList.contains('sumsec')); if (!secs.length) return;
+  const ord = sumOrder[type] || [], want = secs.map((el, i) => ({ el, i, a: ord.indexOf(sumKey(el)) })).sort((p, q) => (p.a < 0 ? 500 + p.i : p.a) - (q.a < 0 ? 500 + q.i : q.a)).map(o => o.el);
+  if (want.some((el, i) => el !== secs[i])) want.forEach(el => box.appendChild(el));
+  secs.forEach(el => { const hid = vcHidden(type, 'sum', sumKey(el)); el.classList.toggle('vc-hide', hid); vcDecorate(el, hid); });
+  box.classList.toggle('arranging', boxArrange);
+}
+function saveBoxOrder() { boxOrderAt = Date.now(); lsSet('kbc_box_order', boxOrder); lsSet('kbc_box_order_at', boxOrderAt); lsSet('kbc_sum_order', sumOrder); lsSet('kbc_view_hide', viewHide); lsSet('kbc_list_order', listOrder);
+  if (db && !isFile) { const d = { boxOrder, boxOrderAt, sumOrder, viewHide, listOrder }; settingsRef().update(d).catch(() => settingsRef().set(d, { merge: true })).catch(() => {}); } }   // update replaces each map whole, so a reset reaches your other devices
+const vcSumSecs = () => [...document.querySelectorAll('#sumBox > .sumsec')].filter(el => el.offsetParent !== null);
+const vcSideSeq = s => [...s.side.children].filter(el => { const k = boxKey(el); return k && k[0] !== '~' && el.offsetParent !== null; }).sort((x, y) => Number(x.style.order) - Number(y.style.order));
+function vcSaveSide(s, seq) { const keys = seq.map(boxKey), rest = (boxOrder[s.type] || []).filter(k => !keys.includes(k)); boxOrder[s.type] = keys.concat(rest); saveBoxOrder(); applyBoxOrder(); }
+function vcSaveSum(type) { const keys = [...document.querySelectorAll('#sumBox > .sumsec')].map(sumKey), rest = (sumOrder[type] || []).filter(k => !keys.includes(k)); sumOrder[type] = keys.concat(rest); saveBoxOrder(); applyBoxOrder(); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-box]'); if (!b) return; const s = boxSide(); if (!s) return; e.preventDefault(); const act = b.dataset.box, bar = document.getElementById('boxBar');
   if (act === 'start' || act === 'done') { boxArrange = act === 'start'; if (bar) bar.remove(); applyBoxOrder(); return; }
-  if (act === 'reset') { delete boxOrder[s.type]; saveBoxOrder(); applyBoxOrder(); toast('Boxes are back in the default order'); return; }
-  const seq = [...s.side.children].filter(el => { const k = boxKey(el); return k && k[0] !== '~' && !el.hidden && el.offsetParent !== null; }).sort((x, y) => Number(x.style.order) - Number(y.style.order)), i = seq.indexOf(b.closest('.boxmove').parentElement), j = act === 'up' ? i - 1 : i + 1;
-  if (i < 0 || j < 0 || j >= seq.length) return; [seq[i], seq[j]] = [seq[j], seq[i]];
-  const keys = seq.map(boxKey), rest = (boxOrder[s.type] || []).filter(k => !keys.includes(k)); boxOrder[s.type] = keys.concat(rest); saveBoxOrder(); applyBoxOrder(); });
+  if (act === 'reset') { delete boxOrder[s.type]; delete sumOrder[s.type]; delete viewHide[s.type]; saveBoxOrder(); [...s.side.children].forEach(el => { el.style.order = ''; }); applyBoxOrder(); toast('Every box is shown, in the default order'); if (document.querySelector('#view [data-panel="summary"]:not([hidden])')) document.querySelector('#view .tabs [data-tab="summary"]')?.click(); return; }
+  if (b.closest('#sumBox')) { const seq = vcSumSecs(), el = b.closest('.sumsec'), i = seq.indexOf(el), j = act === 'up' ? i - 1 : i + 1; if (i < 0 || j < 0 || j >= seq.length) return;
+    if (act === 'up') seq[j].before(el); else seq[j].after(el); vcSaveSum(s.type); return; }
+  const seq = vcSideSeq(s), i = seq.indexOf(b.closest('.boxmove').parentElement), j = act === 'up' ? i - 1 : i + 1;
+  if (i < 0 || j < 0 || j >= seq.length) return; [seq[i], seq[j]] = [seq[j], seq[i]]; vcSaveSide(s, seq); });
+document.addEventListener('change', e => { const c = e.target.closest && e.target.closest('[data-vcshow]'); if (!c) return; const s = boxSide(); if (!s) return; const sum = c.closest('#sumBox');
+  if (sum) vcSetHidden(s.type, 'sum', sumKey(c.closest('.sumsec')), !c.checked); else vcSetHidden(s.type, 'side', boxKey(c.closest('.boxmove').parentElement), !c.checked); applyBoxOrder(); });
+
+/* ---- drag and drop (pointer events: mouse, pen and touch) ---- */
+function vcDragCtx(grip) {
+  const s = boxSide();
+  if (grip.closest('#sumBox') && s) return { items: vcSumSecs, el: grip.closest('.sumsec'), place: (el, t, after) => after ? t.after(el) : t.before(el), end: () => vcSaveSum(s.type) };
+  if (s && grip.closest('.boxmove') && s.side.contains(grip)) { let seq = vcSideSeq(s); return { items: () => seq, el: grip.closest('.boxmove').parentElement, place: (el, t, after) => { seq = seq.filter(x => x !== el); seq.splice(seq.indexOf(t) + (after ? 1 : 0), 0, el); seq.forEach((x, i) => { x.style.order = String(i); }); }, end: () => vcSaveSide(s, seq) }; }
+  if (grip.closest('#kitList')) { const list = document.getElementById('kitList'); return { items: () => [...list.querySelectorAll(':scope > .kit')], el: grip.closest('.kit'), place: (el, t, after) => after ? t.after(el) : t.before(el), end: el => { const f = el.querySelector('.k-name'); if (f) f.dispatchEvent(new Event('input', { bubbles: true })); } }; }
+  const card = grip.closest('a.kcard, tr.row'), t = listTypeNow(); if (card && t) { const par = card.parentElement; return { items: () => [...par.children].filter(x => x.matches('a.kcard, tr.row')), el: card, place: (el, tg, after) => after ? tg.after(el) : tg.before(el), end: () => vcSaveList(t, par) }; }
+  return null;
+}
+document.addEventListener('pointerdown', e => {
+  const grip = e.target.closest && e.target.closest('.vc-grip'); if (!grip || (e.pointerType === 'mouse' && e.button !== 0)) return; const ctx = vcDragCtx(grip); if (!ctx || !ctx.el) return;
+  e.preventDefault(); const el = ctx.el; let moved = false, last = null; el.classList.add('vc-dragging'); document.body.classList.add('vc-drag-on'); try { grip.setPointerCapture(e.pointerId); } catch (x) {}
+  const mv = ev => { if (ev.clientY < 70) window.scrollBy(0, -14); else if (ev.clientY > innerHeight - 70) window.scrollBy(0, 14);
+    const hit = ctx.items().find(o => { if (o === el) return false; const r = o.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; });
+    if (!hit) { last = null; return; } if (hit === last) return; const seq = ctx.items(), after = seq.indexOf(el) < seq.indexOf(hit); ctx.place(el, hit, after); last = hit; moved = true; };
+  const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); el.classList.remove('vc-dragging'); document.body.classList.remove('vc-drag-on'); if (moved) ctx.end(el); };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+});
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.vc-grip')) { e.preventDefault(); e.stopPropagation(); } }, true);   // a grip inside a card or a row never opens it
+
+/* ---- lists: "My order" ---- */
+const vcIdOf = el => ((el.getAttribute('href') || el.dataset.href || '').match(/^#\/\w+\/([^/?]+)/) || [])[1] || '';
+function vcMineSort(t, list) { const ix = new Map((listOrder[t] || []).map((id, i) => [id, i])); return list.map((x, i) => ({ x, i })).sort((p, q) => (ix.has(p.x.id) ? ix.get(p.x.id) : 1e6 + p.i) - (ix.has(q.x.id) ? ix.get(q.x.id) : 1e6 + q.i)).map(o => o.x); }
+function vcSaveList(t, par) {
+  const shown = [...par.children].filter(x => x.matches('a.kcard, tr.row')).map(vcIdOf).filter(Boolean), set = new Set(shown);
+  const all = vcMineSort(t, itemsOfType(t).slice()).map(x => x.id), pos = all.map((id, i) => set.has(id) ? i : -1).filter(i => i >= 0); let k = 0;
+  pos.forEach(p => { all[p] = shown[k++]; }); listOrder[t] = all; saveBoxOrder(); }
+const vcSortOf = t => t === 'keyboards' ? kbSort : t === 'switches' ? swSort : t === 'keycaps' ? kcSort : (partState[t] || {}).sort;
+function vcListGrips() { const t = listTypeNow(); if (!t) return; const mine = vcSortOf(t) === 'mine', view = document.getElementById('view');
+  view.querySelectorAll('.gallery > a.kcard, table.list tr.row').forEach(el => { const g = el.querySelector('.vc-grip'), ok = mine && !/\/base\//.test(el.getAttribute('href') || '') && !!vcIdOf(el);
+    if (ok && !g) { if (el.tagName === 'TR') { const td = el.querySelector('td'); if (td) td.insertAdjacentHTML('afterbegin', '<span class="vc-grip vc-rgrip" role="button" aria-label="Drag to move" title="Drag to change the order">⠿</span>'); } else el.insertAdjacentHTML('afterbegin', '<span class="vc-grip vc-cgrip" role="button" aria-label="Drag to move" title="Drag to change the order">⠿</span>'); }
+    else if (!ok && g) g.remove(); }); }
+new MutationObserver(() => vcListGrips()).observe(document.getElementById('view'), { childList: true, subtree: true });
 new MutationObserver(() => applyBoxOrder()).observe(document.getElementById('view'), { childList: true, subtree: true });
 
 /* v0.67.0 (16): which kit's picture stands for a keycap set. kcMainPic is a view setting for the whole Keycaps gallery; coverKit is saved per set. */
@@ -10442,7 +10505,7 @@ const settingsRef = () => db.collection(FIRESTORE_COLLECTION).doc(ROOT_DOC).coll
 function saveThemeSoon() { if (!db || isFile) return; clearTimeout(themeSaveTimer); themeSaveTimer = setTimeout(() => { themeRemoteAt = Date.now(); settingsRef().set({ theme: themeCfg, themeAt: themeRemoteAt }, { merge: true }).catch(() => {}); }, 900); }
 function startThemeSync() {   // another device changed the theme → follow it
   if (!db || isFile || themeUnsub) return;
-  try { themeUnsub = settingsRef().onSnapshot(snap => { const d = snap.exists ? snap.data() : null; if (d && d.pantoneHex) setPantoneMap(Object.assign({}, pantoneMap, d.pantoneHex)); if (d && d.boxOrder && Number(d.boxOrderAt) > boxOrderAt) { boxOrder = d.boxOrder; boxOrderAt = Number(d.boxOrderAt); lsSet('kbc_box_order', boxOrder); lsSet('kbc_box_order_at', boxOrderAt); applyBoxOrder(); } if (!d || !d.theme || !d.themeAt || d.themeAt <= themeRemoteAt) return; themeRemoteAt = d.themeAt;
+  try { themeUnsub = settingsRef().onSnapshot(snap => { const d = snap.exists ? snap.data() : null; if (d && d.pantoneHex) setPantoneMap(Object.assign({}, pantoneMap, d.pantoneHex)); if (d && d.boxOrder && Number(d.boxOrderAt) > boxOrderAt) { boxOrder = d.boxOrder; boxOrderAt = Number(d.boxOrderAt); sumOrder = d.sumOrder || {}; viewHide = d.viewHide || {}; const lo = JSON.stringify(listOrder) !== JSON.stringify(d.listOrder || {}); listOrder = d.listOrder || {}; lsSet('kbc_box_order', boxOrder); lsSet('kbc_box_order_at', boxOrderAt); lsSet('kbc_sum_order', sumOrder); lsSet('kbc_view_hide', viewHide); lsSet('kbc_list_order', listOrder); applyBoxOrder(); const lt = listTypeNow(); if (lo && lt && vcSortOf(lt) === 'mine') redrawList(lt); } if (!d || !d.theme || !d.themeAt || d.themeAt <= themeRemoteAt) return; themeRemoteAt = d.themeAt;
     if (JSON.stringify(Object.assign({}, THEME_DEFAULT, d.theme)) !== JSON.stringify(themeCfg)) { applyTheme(d.theme, true); if (location.hash === '#/settings') drawThemeCard(); } }, () => {}); } catch (e) {}
 }
 /* Theme from a keycap set's palette: darkest (or lightest) color becomes the background, the most colorful ones the accents */
