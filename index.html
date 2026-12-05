@@ -355,6 +355,7 @@
   .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .cover span { display: grid; justify-items: center; gap: 6px; } .cover svg { width: 36px; height: 36px; }
   .rc-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .rc-f { display: grid; gap: 4px; font-size: 12px; color: var(--text-2); min-width: 0; } .rc-f .input { width: 100%; box-sizing: border-box; min-width: 0; }
+  .rdfill-img{display:block;max-width:120px;max-height:90px;margin:6px 0 2px;border-radius:6px;object-fit:contain;background:var(--bg-2)}.rdfill-sel{display:block;margin:6px 0 2px;max-width:100%}
   .rq-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.rq-row:first-child{border-top:0}.rq-main{flex:1 1 260px;min-width:0}.rq-items{margin:2px 0 0;overflow-wrap:anywhere}.rq-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rq-done .rq-main{opacity:.65}
   .rc-row { border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-s); padding: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; background: var(--bg-2); } .rc-row + .rc-row { margin-top: 8px; } .rc-row.skip { opacity: .6; }
   .rc-top { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; gap: 8px; align-items: start; } .rc-src { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; } .rc-opt { font-size: 12px; color: var(--text-3); margin-top: 3px; }
@@ -833,7 +834,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ===================== App constants ===================== */
-const APP_VERSION = 'v0.133.0';
+const APP_VERSION = 'v0.134.0';
 (function takeSharedLink() {   // a page shared to the app from the phone's share sheet arrives as ?url= / ?text=
   try { const q = new URLSearchParams(location.search), raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' '), m = /https?:\/\/[^\s"'<>]+/i.exec(raw);
     if (m) { sessionStorage.setItem('kbc_link', m[0]); history.replaceState(null, '', location.pathname + '#/import/link'); } } catch (e) {}
@@ -1099,8 +1100,8 @@ function undoToast(msg, list) {
 const MG_ONE = { keyboards: 'keyboard', switches: 'switch entry', keycaps: 'keycap set', pcbs: 'PCB', artisans: 'artisan', accessories: 'accessory' };
 const MG_SKIP = new Set(['morePurchases', 'id', 'createdAt', 'updatedAt', 'appVersion', 'source', 'addedFrom', 'isSample', 'doneAt', 'inQueue', 'values', 'isFavorite', 'colorway', 'palette', 'summaryExtra', 'summaryHidden', 'refImages', 'kits', 'allocations',
   'importKey', 'importAliases', 'excelRow', 'excelRows', 'excelTotal', 'excelTab', 'importNotes', 'importedTotal', 'formFactorExcel', 'kitsPurchasedExcel', 'coverPhotoId', 'coverThumb', 'coverFit', 'stockPhotoId', 'stockThumb',
-  'kitStock', 'kitStockCover', 'kitPhotos', 'kitLinks', 'kitPicPick', 'kitPicFrom', 'coverKit', 'descriptionOwn', 'shopTextSource', 'shopTextUrl', 'shopTextAt', 'retailPriceAt', 'retailSource', 'retailCount', 'refImage', 'refSource', 'countApprox']);
-const MG_FOLLOW = { description: ['descriptionOwn'], shopText: ['shopTextSource', 'shopTextUrl', 'shopTextAt'], retailPrice: ['retailPriceAt', 'retailSource', 'retailCount'], refUrl: ['refImage', 'refSource'], totalCount: ['countApprox'] };
+  'kitStock', 'kitStockCover', 'kitPhotos', 'kitLinks', 'kitPicPick', 'kitPicFrom', 'coverKit', 'descriptionOwn', 'shopTextSource', 'shopTextUrl', 'shopTextAt', 'retailPriceAt', 'retailSource', 'retailCount', 'retailPrev', 'refImage', 'refSource', 'countApprox']);
+const MG_FOLLOW = { description: ['descriptionOwn'], shopText: ['shopTextSource', 'shopTextUrl', 'shopTextAt'], retailPrice: ['retailPriceAt', 'retailSource', 'retailCount', 'retailPrev'], refUrl: ['refImage', 'refSource'], totalCount: ['countApprox'] };
 const MG_ID = ['importKey', 'excelRow', 'excelTotal', 'excelTab', 'importNotes', 'importedTotal', 'formFactorExcel', 'kitsPurchasedExcel', 'source'];   // where the entry came from in the workbook: travels with importKey
 const MG_TEXT = new Set(['notes', 'mods', 'reviewText', 'review', 'currentBuildText', 'included', 'specsText', 'installedOnText', 'belongsToText', 'colorsText', 'shopText', 'description']);
 const MG_ADD = { switches: new Set(['totalCount', 'price', 'shipping', 'discounts']) };
@@ -1609,7 +1610,7 @@ const DUP_GROUPS = [   // [key, label, fields, on by default]
   ['purchase', 'Purchase details (price, tax, shipping, dates, seller, receipt; every purchase)', ['price', 'taxRate', 'shipping', 'discounts', 'datePurchased', 'dateReceived', 'purchasedFrom', 'receipt', 'pictureLink', 'acquisition', 'orderNumber', 'morePurchases'], true],
   ['notes', 'Notes and review', ['notes', 'reviewText', 'ratings', 'review', 'mods', 'currentBuildText'], true],
   ['colors', 'Colors (palette or colorway)', ['palette', 'colorway', 'colorsText', 'keycapColor', 'legendColor'], true],
-  ['product', 'Product page, shop text, retail price, description and descriptors', ['refUrl', 'refImage', 'refImages', 'refSource', 'description', 'descriptionOwn', 'descriptors', 'shopText', 'shopTextSource', 'shopTextUrl', 'shopTextAt', 'retailPrice', 'retailPriceAt', 'retailSource', 'retailCount', 'alsoAvailable', 'included'], true],
+  ['product', 'Product page, shop text, retail price, description and descriptors', ['refUrl', 'refImage', 'refImages', 'refSource', 'description', 'descriptionOwn', 'descriptors', 'shopText', 'shopTextSource', 'shopTextUrl', 'shopTextAt', 'retailPrice', 'retailPriceAt', 'retailSource', 'retailCount', 'retailPrev', 'alsoAvailable', 'included'], true],
   ['summary', 'Your Summary rows and hidden rows', ['summaryExtra', 'summaryHidden'], true],
   ['values', 'Market value history', ['values'], false],
   ['fav', 'Favorite star', ['isFavorite'], false],
@@ -3097,8 +3098,8 @@ const HELP = [
     s: ['Purchase tab: under Total paid, "Retail … · you paid … before tax and shipping · $X less than retail" — green = you paid less, red = more. It updates while you type.', 'Tax and shipping are left out of the comparison (item price − discounts vs the shop\'s price), so it is like for like; Total paid still includes both.', 'Summary → "Paid and retail" (keyboards: "Build cost") lists each item with a Difference column and the total.', 'Retail comes from reading the product page; GMK kits without one use the group-buy price.'], go: '' },
   { id: 'pack', t: 'Switch packs and price per switch', g: 'Prices and value', ctx: ['switches'], k: 'pack per switch count 35 10 retail each how many switches change price per switch',
     s: ['The shop price covers a pack (10, 35, 36…). Summary → Paid and retail → Shop price shows "$12.25 for 35 switches" and the option chosen.', '"change" sets how many switches the shop price covers if it is wrong.', 'Purchase tab: "Price per switch" next to Price works both ways.'], go: '#/switches' },
-  { id: 'value', t: 'Track market value', g: 'Prices and value', k: 'market value worth resale sell price history value page',
-    s: ['On an entry, the Market value card: value, date, source (e.g. eBay sold listings) → Add value. Newest date = current value.', 'Tools → Stats → Market value tab lists everything valued with what you paid; the Dashboard has a Market value tile.'], go: '#/value' },
+  { id: 'value', t: 'Track market value', g: 'Prices and value', k: 'market value worth resale sell price history value page retail price typed switch back',
+    s: ['On an entry, the Market value card: value, date, source (e.g. eBay sold listings) → Add value. Newest date = current value.', 'The card shows the retail price. Pick "Retail price" as the source and Value fills with it (switches: per switch × your count; a keycap set: its kits added up); type another amount if you like. Saving a different amount makes it the item\'s retail price ("Typed by you"); the one it replaced is kept, and "↩ Back to …" on the card switches back. For a keycap set with several kits, retail prices stay per kit, so only the value is saved.', 'Tools → Stats → Market value tab lists everything valued with what you paid; the Dashboard has a Market value tile.'], go: '#/value' },
   { id: 'stats', t: 'Spending and stats', g: 'Prices and value', k: 'spending stats total spent year month chart dashboard category seller',
     s: ['Dashboard: spending by category and period (the eye hides amounts).', 'Tools → Stats: the Spending tab has spend by year and month, paid vs value by category, top sellers, sizes, most-used switches ("Show as table" under charts); the Market value tab lists every item you valued.'], go: '#/stats' },
 
@@ -3160,7 +3161,7 @@ const HELP = [
   { id: 'spreadfullset', t: 'Spread a Full Set over its kits', g: 'Keycaps', ctx: ['keycaps'], k: 'full set split spread kits share price base accents novelties bundle distribute',
     s: ['Open the keycap set → Kits tab → the "Full Set" kit → Purchase details → "Spread this full set over the kits…" (shown on a saved kit named or typed Full set).', 'Tick the kits it covers (kits that already have their own price start unticked) and choose how to share the price: Equally, By each kit\'s retail price, or type each share. The total must match the full set\'s price; shipping and discounts are shared the same way.', 'Press "Spread it and remove …": each ticked kit gets its share plus the full set\'s date, seller, receipt, order, tax rate and "came with keyboard", and a kit note. The Full Set line is removed (Undo for 10 seconds).', 'A workbook import does not bring the Full Set row back: the set remembers it was spread.'], go: '#/keycaps' },
   { id: 'filldetails', t: 'Fill missing details from another shop', g: 'Adding and reading', ctx: ['keyboards', 'switches', 'keycaps', 'pcbs', 'accessories', 'artisans', 'deskmats', 'switchparts', 'import'], k: 'fill missing details gaps another shop second site supplement specs empty fields divinikey kbdfans',
-    s: ['Open the entry → Tools ▾ → "Fill missing details from another page…".', 'Paste the link of another shop that sells the same item (even in another color) and press Read page. The line says "Fill missing details of an entry I have" and points at your entry (in any read you can also pick that in "Save as").', 'You are not asked which option (color, configuration): the page is read as your entry, with its own color and layout. Details that differ between the page\'s options are left out, so another color\'s plate or case is never copied.', 'Press Save: a window lists only the details your entry is missing (size, layout, mount, materials, angle, front height, what\'s included, designer…), each with a tick, plus "Also available in": the colors and configurations the page sells that your entry doesn\'t list yet (ticked). Stock notes such as "(Preorder)" are left off. Tick what you want and press "Fill the ticked details".', 'Your picture, link, color, price, shop text and the options already listed are never changed; options are only added. The Summary gets "Details from other pages" with the shop, date and the details it filled.'], go: '#/import/link' },
+    s: ['Open the entry → Tools ▾ → "Fill missing details from another page…".', 'Paste the link of another shop that sells the same item (even in another color) and press Read page. The line says "Fill missing details of an entry I have" and points at your entry (in any read you can also pick that in "Save as").', 'A missing shop picture, product page link, shop description or retail price is offered too (for switches the retail price comes with its pack size; when the page sells several packs or styles, pick which one in the window). Anything the entry already has is never replaced.', 'You are not asked which option (color, configuration): the page is read as your entry, with its own color and layout. Details that differ between the page\'s options are left out, so another color\'s plate or case is never copied.', 'Press Save: a window lists only the details your entry is missing (size, layout, mount, materials, angle, front height, what\'s included, designer…), each with a tick, plus "Also available in": the colors and configurations the page sells that your entry doesn\'t list yet (ticked). Stock notes such as "(Preorder)" are left off. Tick what you want and press "Fill the ticked details".', 'Your picture, link, color, price, shop text and the options already listed are never changed; options are only added. The Summary gets "Details from other pages" with the shop, date and the details it filled.'], go: '#/import/link' },
   { id: 'alsoavail', t: 'Also available in: what ✓ and ● mean', g: 'Adding and reading', ctx: ['keyboards', 'switches', 'keycaps', 'pcbs', 'accessories', 'artisans', 'deskmats', 'switchparts'], k: 'also available in options colors configurations kits tick check own dot summary shop options edit options',
     s: ['Summary → Also available in lists the options shops sell this item in (colors, layouts, configurations, kits). They come from the product pages you read; a second shop only adds the options that were missing.', '✓ marks yours: for keyboards and most items, the option this entry is; for a keycap set\'s kit list, every kit you own (Kits tab, kits switched to ✓ Owned). Mark a kit owned or not owned and the ticks follow.', '● marks an option you own in another entry of the same item (hover or tap to see which).', '"Edit options" adds or removes values and groups by hand, and sets which one is yours (not needed for a kit list).'], go: '#/keycaps' },
   { id: 'archive', t: 'Archive a year of pictures, receipts and recordings', g: 'Data and tools', ctx: ['settings'], k: 'archive free space storage full firebase old pictures receipts recordings sounds year zip pc move remove thumbnail',
@@ -6012,13 +6013,36 @@ function deltaHtml(paid, value) {
   return `<span style="color:${col}">${d >= 0 ? '+' : '−'}${money(Math.abs(d))}${pct != null ? ` (${d >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}%)` : ''}</span>`;
 }
 function trendOf(x) { const v = valuesOf(x); if (v.length < 2) return '—'; const a = v[v.length - 2].value, b = v[v.length - 1].value; return b > a ? '↑' : b < a ? '↓' : '→'; }
+/* v0.134.0 (Faraz Dec 5): the Market value card and the retail price work both ways. Source "Retail price" fills Value with the item's retail price
+   (switches: per switch × your count; a keycap set: its kits added up); you can type another. Saving a value with that source and a different amount
+   makes it the item's retail price ("Typed by you"); the one it replaces is kept in retailPrev and the card offers to switch back to it.
+   A keycap set with several kits keeps its retail prices per kit, so there only the value is saved. */
+const RET_MINE = 'Typed by you', RET_SRC = /^\s*retail( price)?\s*$/i;
+const retHas = v => v != null && v !== '' && isFinite(Number(v));
+function retailTarget(t, x) {   // where a typed retail price goes: the item, or a set's only kit
+  if (t !== 'keycaps') return { obj: x };
+  const ks = ownedKits(x); return ks.length === 1 ? { obj: ks[0], kit: ks[0] } : { obj: null, many: ks.length > 1 };
+}
+function retailForValue(t, x) {   // { v, src, at } for the whole item as the value card counts it
+  if (t === 'switches') { const n = Number(x.totalCount) || 0, sr = retHas(x.retailPrice) ? switchRetail(x) : null; return sr && sr.each != null && n ? { v: Math.round(sr.each * n * 100) / 100, src: x.retailSource || '', at: x.retailPriceAt || '' } : { v: null }; }
+  if (t === 'keycaps') { const ks = ownedKits(x), rs = ks.map(k => kitRetailOf(x, k)); if (!ks.length || rs.some(r => r.v == null)) return { v: null, partial: rs.some(r => r.v != null) };
+    return { v: Math.round(rs.reduce((a, r) => a + r.v, 0) * 100) / 100, src: ks.length === 1 ? rs[0].src : 'kits added up', at: ks.length === 1 ? ks[0].retailPriceAt || '' : '' }; }
+  return retHas(x.retailPrice) ? { v: Number(x.retailPrice), src: x.retailSource || '', at: x.retailPriceAt || '' } : { v: null };
+}
+function retailLineHtml(t, x) {
+  const r = retailForValue(t, x), tg = retailTarget(t, x), o = tg.obj, prev = o && o.retailSource === RET_MINE && o.retailPrev && retHas(o.retailPrev.retailPrice) ? o.retailPrev : null;
+  const pv = prev ? (t === 'switches' ? (() => { const n = Number(x.totalCount) || 0, c = Number(prev.retailCount) || Number(switchRetail(Object.assign({}, x, { retailCount: prev.retailCount })).count) || 0; return c && n ? Number(prev.retailPrice) / c * n : null; })() : Number(prev.retailPrice)) : null;
+  return `<p class="sub" id="vRetLine" style="margin:0 0 8px">Retail price: ${r.v != null ? `<b>${money(r.v)}</b>${r.src ? ' · ' + esc(r.src) : ''}${r.at ? ', ' + esc(fmtDate(r.at)) : ''}` : r.partial ? 'only some kits have one' : 'none yet'}${prev ? ` · <button type="button" class="lnkbtn" id="vRetBack" title="Use the retail price you had before you typed one">↩ Back to ${pv != null ? money(pv) : 'the earlier one'}${prev.retailSource ? ' (' + esc(prev.retailSource) + ')' : ''}</button>` : o && o.retailSource === RET_MINE ? ` · <button type="button" class="lnkbtn" id="vRetBack">Remove it</button>` : ''}</p>`;
+}
 function valueCardHtml(t, x) {
   const v = valuesOf(x), cur = currentValue(x), paid = paidFor(t, x);
   return `<div class="card side-card" id="valueCard"><h3>Market value</h3>
     ${cur ? `<div class="vnow"><b>${money(cur.value)}</b>${t === 'switches' && Number(x.totalCount) > 0 ? `<span style="display:block">${money(cur.value / x.totalCount)} per switch · you paid ${money(paid / x.totalCount)} per switch</span>` : ''}<span>${deltaHtml(paid, cur.value)} vs ${money(paid)} paid · ${trendOf(x)}</span></div><p class="sub" style="margin:4px 0 10px">Checked ${esc(fmtDate(cur.date))}${cur.source ? ' · ' + esc(cur.source) : ''}</p>`
       : `<p class="sub" style="margin:0 0 10px">Not valued yet. You paid ${money(paid)}.</p>`}
+    ${retailLineHtml(t, x)}
     ${v.length ? `<div class="alist">${v.slice().reverse().slice(0, 6).map(e => `<div class="arow" style="grid-template-columns:auto 1fr auto"><span class="sub" style="margin:0">${esc(fmtDate(e.date))}</span><span style="text-align:right;font-variant-numeric:tabular-nums">${money(e.value)}</span><button class="btn" data-vdel="${esc(e.id)}" aria-label="Remove this value">✕</button></div>`).join('')}${v.length > 6 ? `<p class="sub" style="margin:4px 0 0">+ ${v.length - 6} older</p>` : ''}</div>` : ''}
     <div class="vadd">${t === 'switches' && Number(x.totalCount) > 0 ? `<input class="input" id="vEach" type="number" min="0" step="0.001" placeholder="Per switch $" title="Value of one switch. The total is worked out from your count of ${x.totalCount}." data-count="${x.totalCount}">` : ''}<input class="input" id="vVal" type="number" min="0" step="0.01" placeholder="${t === 'switches' ? 'Whole lot $' : 'Value $'}"><input class="input" id="vDate" type="date" value="${todayIso()}"><input class="input" id="vSrc" placeholder="Source, e.g. eBay sold listings" list="dlValSrc"><button class="btn primary" id="vAdd">Add value</button></div>
+    <p class="sub" id="vRetHint" style="margin:6px 0 0" hidden></p>
     <datalist id="dlValSrc">${['eBay sold listings', 'r/mechmarket', 'Discord market', 'Retail price', 'Estimate'].map(o => `<option value="${o}">`).join('')}</datalist>
     <div class="msg" id="vMsg" style="color:var(--bad-text);font-size:12px;margin-top:6px"></div></div>`;
 }
@@ -6027,8 +6051,22 @@ function wireValueCard(t, x) {
   const write = async list => { try { await withTimeout(colOfType(t).doc(x.id).update({ values: list, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })); return true; } catch (e) { toast('Could not save the value: ' + explain(e)); return false; } };
   const latest = () => itemsOfType(t).find(y => y.id === x.id) || x;
   const ve = document.getElementById('vEach'), vv = document.getElementById('vVal');
-  if (ve && vv) { const n = Number(ve.dataset.count) || 0; ve.oninput = () => { vv.value = ve.value === '' ? '' : (Math.round(Number(ve.value) * n * 100) / 100); }; vv.oninput = () => { ve.value = vv.value === '' || !n ? '' : (Math.round(Number(vv.value) / n * 1000) / 1000); }; }
+  if (ve && vv) { const n = Number(ve.dataset.count) || 0; ve.oninput = () => { vv.value = ve.value === '' ? '' : (Math.round(Number(ve.value) * n * 100) / 100); retHint(); }; vv.oninput = () => { ve.value = vv.value === '' || !n ? '' : (Math.round(Number(vv.value) / n * 1000) / 1000); retHint(); }; }
+  else if (vv) vv.oninput = () => retHint();
+  const vs = document.getElementById('vSrc'), hint = document.getElementById('vRetHint'); let auto = null;   // v0.134.0: source "Retail price"
+  const setVal = v => { vv.value = v; if (ve) { const n = Number(ve.dataset.count) || 0; ve.value = n ? Math.round(v / n * 1000) / 1000 : ''; } auto = String(v); retHint(); };
+  function retHint() { if (!hint) return; const isR = RET_SRC.test(vs.value), r = retailForValue(t, latest()), tg = retailTarget(t, latest()), typed = vv.value.trim(), diff = typed !== '' && (r.v == null || Math.abs(Number(typed) - r.v) > 0.005);
+    hint.hidden = !isR; if (!isR) return;
+    hint.innerHTML = !tg.obj && tg.many ? `This set's retail prices are kept per kit (Paid and retail on the Summary), so only the value is saved.${r.v != null && diff ? ` <button type="button" class="lnkbtn" id="vRetUse">Use ${money(r.v)}</button>` : ''}`
+      : diff ? `Saving makes ${money(Number(typed))} this ${t === 'keycaps' ? 'kit' : 'item'}'s retail price${r.v == null ? '.' : tg.obj.retailSource === RET_MINE ? `, replacing the ${money(r.v)} you typed${tg.obj.retailPrev && retHas(tg.obj.retailPrev.retailPrice) ? ` (↩ back to the earlier one${tg.obj.retailPrev.retailSource ? ' from ' + esc(tg.obj.retailPrev.retailSource) : ''} stays on the card)` : ''}.` : `; the current ${money(r.v)} is kept and you can switch back.`}${r.v != null ? ` <button type="button" class="lnkbtn" id="vRetUse">Use ${money(r.v)}</button>` : ''}`
+      : r.v != null ? `The retail price${r.src ? ' (' + esc(r.src) + ')' : ''}. Type another amount to set a new retail price.` : 'No retail price yet: the value you save becomes its retail price.'; }
+  if (vs) vs.oninput = () => { const r = retailForValue(t, latest()); if (RET_SRC.test(vs.value) && r.v != null && (vv.value.trim() === '' || vv.value === auto)) setVal(r.v); retHint(); };
   card.onclick = async e => {
+    if (e.target.id === 'vRetUse') { const r = retailForValue(t, latest()); if (r.v != null) setVal(r.v); return; }
+    if (e.target.id === 'vRetBack') { const x2 = latest(), tg = retailTarget(t, x2), o = tg.obj; if (!o) return; const pr = o.retailPrev && retHas(o.retailPrev.retailPrice) ? o.retailPrev : null;
+      if (!await askConfirm(pr ? `Go back to the earlier retail price${pr.retailSource ? ' (' + pr.retailSource + ')' : ''}? The one you typed is removed.` : 'Remove the retail price you typed?', { ok: pr ? 'Switch back' : 'Remove' })) return;
+      const back = pr ? Object.fromEntries(Object.entries({ retailPrice: Number(pr.retailPrice), retailSource: pr.retailSource, retailPriceAt: pr.retailPriceAt, retailCount: pr.retailCount }).filter(([k, v]) => v != null && v !== '')) : {};
+      if (await retWrite(t, x2, tg, back, ['retailPrice', 'retailSource', 'retailPriceAt', 'retailCount', 'retailPrev'])) toast(pr ? 'Retail price switched back' : 'Retail price removed'); return; }
     const d = e.target.closest('[data-vdel]');
     if (d) { if (!await askConfirm('Remove this value from the history?')) return; if (await write(valuesOf(latest()).filter(v => v.id !== d.dataset.vdel))) toast('Value removed'); return; }
     if (e.target.id !== 'vAdd') return;
@@ -6037,8 +6075,25 @@ function wireValueCard(t, x) {
     if (!date) { msg.textContent = 'Pick the date you checked'; return; }
     if (date > todayIso()) { msg.textContent = 'The date cannot be in the future'; return; }
     const entry = { id: 'v' + Math.random().toString(36).slice(2, 10), date, value: Math.round(Number(val) * 100) / 100 }; if (src) entry.source = src;
-    if (await write(valuesOf(latest()).concat([entry]))) toast('Value saved');
+    if (!(await write(valuesOf(latest()).concat([entry])))) return;
+    if (RET_SRC.test(src)) {   // v0.134.0: a typed retail price becomes the item's retail price; the one it replaces is kept to switch back to
+      const x2 = latest(), r = retailForValue(t, x2), tg = retailTarget(t, x2), o = tg.obj;
+      if (o && (r.v == null || Math.abs(entry.value - r.v) > 0.005)) {
+        const upd = { retailPrice: entry.value, retailSource: RET_MINE, retailPriceAt: date };
+        if (t === 'switches' && Number(x2.totalCount) > 0) upd.retailCount = Number(x2.totalCount);
+        if (retHas(o.retailPrice) && o.retailSource !== RET_MINE) upd.retailPrev = Object.fromEntries(Object.entries({ retailPrice: Number(o.retailPrice), retailSource: o.retailSource || '', retailPriceAt: o.retailPriceAt || '', retailCount: o.retailCount != null ? o.retailCount : null }).filter(([k, v]) => v !== '' && v != null));
+        if (await retWrite(t, x2, tg, upd)) { toast(`Value saved · retail price is now ${money(entry.value)}${r.v != null ? ' (the earlier one is kept: ↩ on this card)' : ''}`); return; }
+      }
+    }
+    toast('Value saved');
   };
+}
+async function retWrite(t, x, tg, upd, drop) {   // v0.134.0: upd = fields to set, drop = fields to remove; on the item, or on a set's only kit
+  drop = (drop || []).filter(k => !(k in upd));
+  try { if (tg.kit) { const ks = kitsOf(x).map(k => { if (k.id !== tg.kit.id) return k; const n = Object.assign({}, k, upd); drop.forEach(a => delete n[a]); return n; });
+      await withTimeout(colOfType(t).doc(x.id).update({ kits: ks, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })); }
+    else { const u = Object.assign({}, upd, { updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); drop.forEach(a => { u[a] = firebase.firestore.FieldValue.delete(); }); await withTimeout(colOfType(t).doc(x.id).update(u)); }
+    return true; } catch (e) { toast('Could not save the retail price: ' + explain(e)); return false; }
 }
 /* while a form has unsaved typing, a value change only redraws the value card */
 function swapValueCardIfOnly(t, x) {
@@ -8947,6 +9002,7 @@ function rdPackCount(p, v) {
   const qi = p.options.findIndex(o => /^(qty|quantity|count|pack|pack size|packaging|amount|size)$/i.test(o.name) && o.values.every(x => /^\s*\d{1,4}\b/.test(x)));   // Mode "70"; Lume "35 in Film Packaging" (v0.95.0: the option beats "sold in packs of 10" in the text)
   if (v && qi >= 0 && /^\s*\d{1,4}\b/.test(v.opts[qi] || '')) return Number(/\d{1,4}/.exec(v.opts[qi])[0]);   // Mode: "Qty: 70 | 90 | 110"
   if (v && /^\s*(\d{1,4})\s*(?:\||\/|x\b|pcs\b|switches\b)/i.test(v.title || '')) return Number(/\d{1,4}/.exec(v.title)[0]);   // v0.94.0 CannonKeys: "36 | Dry"
+  if (v && /(?:^|\/\s*)[x×]\s?(\d{1,4})\b/i.test(v.title || '')) return Number(/[x×]\s?(\d{1,4})/i.exec(v.title)[1]);   // v0.134.0 UniKeys: "X35 in Film Box"
   const t = p.text + ' ' + (v ? v.title : ''), m = /(\d{1,4})\s+(?:included in each pack|switches? (?:per|in each) pack)/i.exec(t) || /(?:available in|sold in)\s+(?:quantities|packs|sets) of\s*(\d{1,4})/i.exec(t) || /(\d{1,4})\s*(?:-|\s)?\s*(?:set|pack|pcs|pieces|count|ct)\b/i.exec(v ? v.title : '') || /\((\d{1,4})\s*(?:pcs|pieces|pack|ct)\)/i.exec(p.title) || /(?:pack of|set of)\s*(\d{1,4})/i.exec(t) || /pack size:\s*(\d{1,4})/i.exec(t);
   return m ? Number(m[1]) : null;
 }
@@ -9109,7 +9165,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   rdState.rows.forEach(r => { if (r.type === 'keycaps' && r.mode !== 'wish') r.notOwned = !on; }); const rows = document.getElementById('rdRows'); if (rows) { rows.innerHTML = rdOwnBar() + rdState.rows.map(rdRowHtml).join(''); rdNotes(); } });
 function rdNotes() {
   document.querySelectorAll('#rdRows .rd-row').forEach(el => { const r = rdState.rows[+el.dataset.i], box = el.querySelector('.rd-note'); if (!r || !box) return; let h = '';
-    if (r.mode === 'fill' && r.itemId) { const x = itemsOfType(r.type).find(y => y.id === r.itemId); if (x) h = `Fills only the empty details of <b>${esc(rdMatchLabel(r.type, x))}</b> that you tick after pressing Save (sizes, materials, mount, angle, what's included…). Its picture, link, color, price, shop text and options are kept; options this page sells that it doesn't list yet are added to “Also available in”.`; }
+    if (r.mode === 'fill' && r.itemId) { const x = itemsOfType(r.type).find(y => y.id === r.itemId); if (x) h = `Fills only the empty details of <b>${esc(rdMatchLabel(r.type, x))}</b> that you tick after pressing Save (sizes, materials, mount, angle, what's included…). Anything it already has is kept (picture, link, color, prices, shop text, options); a missing picture, link, shop text or retail price is offered, and options this page sells that it doesn't list yet are added to “Also available in”.`; }
     else if (r.mode === 'existing' && r.itemId) { const x = itemsOfType(r.type).find(y => y.id === r.itemId); if (x) h = `Fills empty fields of <b>${esc(rdMatchLabel(r.type, x))}</b>${x.retailPrice != null && !r.replace ? ` · keeps its retail price ${money(x.retailPrice)}` : ''}${r.type === 'keycaps' ? (kitsOf(x).some(k => kitKey(k.name) === kitKey(r.kitName)) ? ` · kit “${esc(r.kitName)}” is already there; only its empty retail price is filled` : ` · adds kit “${esc(r.kitName)}”`) : ''}.`; }
     else if (r.mode === 'new') { const same = rdState.rows.filter(y => y.mode === 'new' && y.type === 'keycaps' && r.type === 'keycaps' && String(y.setName).trim().toLowerCase() === String(r.setName).trim().toLowerCase()).length; h = r.type === 'keycaps' ? (same > 1 ? `One new set with ${same} kits.` : 'New keycap set with this kit.') : 'Saved as its own entry.'; if (r.type === 'switches' && r.pack) h += ` ${(r.qty || 1) * r.pack} switches · ${money(rcRound((r.price || 0) / r.pack))} each.`; }
     else if (r.mode === 'wish') h = 'Goes on your Wishlist with the retail price as the estimated price. Nothing is added to your collection.';
@@ -9199,6 +9255,8 @@ function rdFillVariant(p, x) {   // v0.132.0: the page read as your entry: its c
     return ''; });
   return { id: '', title: '', opts, price: null };
 }
+function rdFillMatches(p, sv) {   // v0.134.0: the page's options that agree with your entry (color, layout); all of them when nothing narrows it
+  if (!sv) return p.variants.slice(); const ok = p.variants.filter(y => sv.opts.every((o, i) => !o || !y.opts[i] || avTokKey(rdStockless(y.opts[i])) === avTokKey(rdStockless(o)))); return ok.length ? ok : p.variants.slice(); }
 function rdFillCands(r) {
   const p = rdState.p, x = itemsOfType(r.type).find(y => y.id === r.itemId); if (!x) return [];
   const v = rdFillVariant(p, x), base = rdFields(p, v, r.type), out = [], show = (k, val) => Array.isArray(val) ? val.join(', ') : typeof val === 'boolean' ? (val ? 'Yes' : 'No') : k === 'keyboardType' ? ({ custom: 'Custom', prebuilt: 'Pre-built', vintage: 'Vintage' }[val] || val) : String(val);
@@ -9206,20 +9264,32 @@ function rdFillCands(r) {
   if ((p.includes || []).length && blank(x.included)) out.push({ k: 'included', val: p.includes.join('\n'), label: 'Included with the kit', show: p.includes.join(' · ') });
   const av = avNorm(rdAvailable(p, v)), miss = av && (av.groups || []).length ? avMissing(x.alsoAvailable, av) : [];   // v0.132.0: only the options your entry doesn't list yet, ticked
   if (miss.length) out.push({ k: 'alsoAvailable', val: av, label: 'Also available in', show: (x.alsoAvailable ? 'adds only the missing ' : '') + miss.map(g => `${g.name}: ${g.values.join(', ')}`).join('\n'), miss });
+  // v0.134.0: picture, link, shop text and retail price when the entry has none (never replaced)
+  const url = rdPageUrl(p, ''), today = todayIso(), fit = rdFillMatches(p, v);
+  if (!x.refImage && p.images.length) { const src = (fit.find(y => rdImageOf(p, y) && (y.imageSrc || y.imageId)) && rdImageOf(p, fit.find(y => y.imageSrc || y.imageId))) || p.images[0].src;
+    out.push({ k: 'refImage', set: { refImage: src, refImages: p.images.map(i => i.src).slice(0, 40), refSource: p.source }, label: 'Shop picture', show: `the page's ${src === (p.images[0] || {}).src ? 'main ' : ''}picture (${p.images.length} on the page; pick another later with Change picture)`, img: src }); }
+  if (blank(x.refUrl)) out.push({ k: 'refUrl', set: { refUrl: url, pictureLink: blank(x.pictureLink) ? url : undefined }, label: 'Product page link', show: url });
+  if (blank(x.shopText) && String(p.text || '').trim()) out.push({ k: 'shopText', set: { shopText: p.text, shopTextSource: p.source, shopTextUrl: url, shopTextAt: today }, label: "Shop's description", show: String(p.text).replace(/\s+/g, ' ').slice(0, 110) + (String(p.text).length > 110 ? '…' : '') });
+  if (r.type !== 'keycaps' && !retHas(x.retailPrice) && (!p.currency || p.currency === 'USD')) {
+    const ch = fit.filter(y => y.price != null).map(y => ({ id: y.id, price: Number(y.price), pack: r.type === 'switches' ? rdPackCount(p, y) : null, label: rdVariantLabel(y) || 'This product' }));
+    const stock = ch.filter(c => !/hand[- ]?lub|filmed|modded|custom lub/i.test(c.label)), use = (stock.length ? stock : ch).slice().sort((a, b) => (a.pack || 1e9) - (b.pack || 1e9) || a.price - b.price);
+    if (use.length) { const all = [...use, ...ch.filter(c => !use.includes(c))], lbl = c => `${money(c.price)}${c.pack ? ` for ${c.pack} switches` : ''}${all.length > 1 ? ' · ' + c.label : ''}`;
+      out.push({ k: 'retailPrice', label: 'Retail price', choices: all.map(c => Object.assign({}, c, { text: lbl(c) })), sel: 0, show: all.length > 1 ? 'pick the option it is priced as' : lbl(all[0]) }); } }
   return out;
 }
 function rdFillDialog(rows) {
   return new Promise(res => { const p = rdState.p, d = document.createElement('div'); d.className = 'gdlg'; d.id = 'rdFillDlg';
     const groups = rows.map((r, gi) => ({ r, x: itemsOfType(r.type).find(y => y.id === r.itemId), c: rdFillCands(r), gi }));
     d.innerHTML = `<div class="card kv-card" style="max-width:620px"><div class="sec-title"><h3>Fill missing details from ${esc(p.source)}</h3><button class="btn" data-x>✕</button></div>
-      <p class="sub" style="margin:0 0 8px">Only details the entry doesn't have yet are listed. Tick the ones to save; the entry's picture, link, color, price, shop text and the options it already lists stay as they are.</p>
-      ${groups.map(g => `<div class="rdfill-g"><b>${esc(rcLabel(g.r.type, g.x) || g.x.name)}</b>${g.c.length ? `<div class="btnrow" style="margin:4px 0"><button class="lnk" type="button" data-fall="${g.gi}">Tick all</button><button class="lnk" type="button" data-fnone="${g.gi}">Untick all</button></div>${g.c.map((c, ci) => `<label class="check rdfill-row"><input type="checkbox" data-fg="${g.gi}" data-fc="${ci}"${c.off ? '' : ' checked'}> <span><b>${esc(c.label)}</b>: ${esc(c.show).replace(/\n/g, ' · ')}</span></label>`).join('')}` : `<p class="sub" style="margin:4px 0 0">Nothing to fill: it already has every detail this page gives.</p>`}</div>`).join('')}
+      <p class="sub" style="margin:0 0 8px">Only details the entry doesn't have yet are listed, picture, link, shop text and retail price included. Tick the ones to save; anything the entry already has (its picture, link, color, prices, shop text, the options it lists) stays as it is.</p>
+      ${groups.map(g => `<div class="rdfill-g"><b>${esc(rcLabel(g.r.type, g.x) || g.x.name)}</b>${g.c.length ? `<div class="btnrow" style="margin:4px 0"><button class="lnk" type="button" data-fall="${g.gi}">Tick all</button><button class="lnk" type="button" data-fnone="${g.gi}">Untick all</button></div>${g.c.map((c, ci) => `<label class="check rdfill-row"><input type="checkbox" data-fg="${g.gi}" data-fc="${ci}"${c.off ? '' : ' checked'}> <span><b>${esc(c.label)}</b>: ${esc(c.show).replace(/\n/g, ' · ')}${c.img ? `<img class="rdfill-img" src="${esc(c.img)}" alt="" loading="lazy">` : ''}${c.choices && c.choices.length > 1 ? `<select class="select rdfill-sel" data-fsel="${g.gi}:${ci}">${c.choices.map((o, oi) => `<option value="${oi}"${oi === c.sel ? ' selected' : ''}>${esc(o.text)}</option>`).join('')}</select>` : ''}</span></label>`).join('')}` : `<p class="sub" style="margin:4px 0 0">Nothing to fill: it already has every detail this page gives.</p>`}</div>`).join('')}
       <div class="btnrow" style="margin-top:12px"><button class="btn primary" id="rdFillGo">Fill the ticked details</button><button class="btn" data-x>Keep reviewing</button></div></div>`;
     document.body.appendChild(d);
     const close = v => { d.remove(); res(v); };
     d.onclick = e => { if (e.target === d || e.target.closest('[data-x]')) { close(false); return; }
       const a = e.target.closest('[data-fall],[data-fnone]'); if (a) { const g = a.dataset.fall ?? a.dataset.fnone; d.querySelectorAll(`[data-fg="${g}"]`).forEach(c => c.checked = a.dataset.fall != null); return; }
-      if (e.target.id === 'rdFillGo') { groups.forEach(g => { g.r.fillPick = g.c.filter((c, ci) => d.querySelector(`[data-fg="${g.gi}"][data-fc="${ci}"]`)?.checked); }); close(true); } };
+      if (e.target.id === 'rdFillGo') { groups.forEach(g => { g.c.forEach((c, ci) => { const sl = d.querySelector(`[data-fsel="${g.gi}:${ci}"]`); if (sl) c.sel = Number(sl.value) || 0; }); g.r.fillPick = g.c.filter((c, ci) => d.querySelector(`[data-fg="${g.gi}"][data-fc="${ci}"]`)?.checked); }); close(true); } };
+    d.onchange = e => { const sl = e.target.closest('[data-fsel]'); if (sl) { const cb = d.querySelector(`[data-fg="${sl.dataset.fsel.split(':')[0]}"][data-fc="${sl.dataset.fsel.split(':')[1]}"]`); if (cb) cb.checked = true; } };
   });
 }
 async function rdSave() {
@@ -9242,7 +9312,10 @@ async function rdSave() {
     for (const r of rdState.rows) {
       const v = p.variants.find(x => x.id === r.vid) || null, base = rdFields(p, v, r.type);
       if (r.mode === 'fill') { const x = itemsOfType(r.type).find(y => y.id === r.itemId), pick = (r.fillPick || []), upd = {};   // v0.130.0: only the ticked empty details
-        pick.forEach(c => { if (c.k === 'alsoAvailable') upd.alsoAvailable = avAddMissing(x.alsoAvailable, c.val); else if (blank(x[c.k])) upd[c.k] = c.val; });   // v0.132.0: options are only added, never replaced
+        pick.forEach(c => { if (c.k === 'alsoAvailable') upd.alsoAvailable = avAddMissing(x.alsoAvailable, c.val);
+          else if (c.set) Object.entries(c.set).forEach(([k, v2]) => { if (v2 != null && v2 !== '' && blank(x[k])) upd[k] = v2; });   // v0.134.0: picture, link, shop text
+          else if (c.k === 'retailPrice') { const o = c.choices[c.sel || 0]; if (o && !retHas(x.retailPrice)) Object.assign(upd, { retailPrice: rcRound(o.price), retailPriceAt: today, retailSource: p.source }, o.pack ? { retailCount: o.pack } : {}); }
+          else if (blank(x[c.k])) upd[c.k] = c.val; });   // v0.132.0: options are only added, never replaced
         if (Object.keys(upd).length) { snapSpelling(upd); upd.detailSources = (Array.isArray(x.detailSources) ? x.detailSources : []).concat([{ source: p.source, url: pageUrl(r.vid), at: today, fields: pick.map(c => c.label) }]);
           await withTimeout(colOfType(r.type).doc(x.id).update(Object.assign(upd, { updatedAt: now, appVersion: APP_VERSION }))); }
         done.push({ label: rcLabel(r.type, x) || x.name, what: pick.length ? `${pick.length} detail${pick.length === 1 ? '' : 's'} filled` : 'nothing filled', href: `#/${r.type}/${x.id}` }); continue; }
