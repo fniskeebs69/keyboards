@@ -771,14 +771,15 @@
 <style>
   .kcard .ph { overflow: hidden; }
   .sumcar { position: relative; width: 220px; aspect-ratio: 4/3; flex: none; border-radius: var(--radius-s); overflow: hidden; background: var(--well); } .sumcar[hidden] { display: none; }
-  .sumcarimg { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; } .sumhead .sumcar img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; border-radius: 0; display: block; }
+  .sumcarimg { display: block; position: relative; overflow: hidden; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.pw-fbox { position: relative; } #view[data-gal="wide"] .kcard .ph img.cardpic { object-fit: contain; } .stdbar { height: 8px; border-radius: 4px; background: var(--well); overflow: hidden; margin-top: 10px; } .stdfill { height: 100%; width: 0; background: var(--accent); transition: width .2s; } .sumhead .sumcar img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; border-radius: 0; display: block; }
   .sumcarnav { position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s; } .sumcarnav.l { left: 6px; } .sumcarnav.r { right: 6px; }
   .sumcar:hover .sumcarnav, .sumcar:hover .sumcarfit { opacity: 1; } .sumcarn { position: absolute; left: 6px; bottom: 6px; font-size: 11px; background: rgba(0,0,0,.55); color: #fff; padding: 1px 7px; border-radius: 999px; }
   .sumcarfit { position: absolute; right: 6px; bottom: 6px; font: inherit; font-size: 11px; background: rgba(0,0,0,.55); color: #fff; border: 0; padding: 2px 8px; border-radius: 999px; cursor: pointer; opacity: 0; transition: opacity .15s; }
   @media (hover: none) { .sumcarnav, .sumcarfit { opacity: 1; } } </style>
 <style class="kbl-phone" media="(max-width: 700px)" data-q="(max-width: 700px)"> .sumcar { width: 132px; } .sumhead { align-items: flex-start; } </style>
 <style>
-  .fitbox { width: 100%; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius-s); background: var(--well); touch-action: none; user-select: none; } .fitbox img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .fitbox { position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius-s); background: var(--well); touch-action: none; user-select: none; } .fitbox img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .lbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.94); display: flex; flex-direction: column; color: #fff; } .lbtop { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 13px; gap: 10px; }
   .lbtools { display: flex; gap: 6px; } .lbtools button, .lbnav { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 8px; min-width: 36px; height: 34px; font-size: 15px; cursor: pointer; padding: 0 10px; } .lbtools button:hover, .lbnav:hover { background: rgba(255,255,255,.26); }
   .lbstage { flex: 1; min-height: 0; overflow: hidden; position: relative; touch-action: none; user-select: none; } .lbstage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: center; will-change: transform; pointer-events: none; }
@@ -841,7 +842,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ===================== App constants ===================== */
-const APP_VERSION = 'v0.136.0';
+const APP_VERSION = 'v0.137.0';
 (function takeSharedLink() {   // a page shared to the app from the phone's share sheet arrives as ?url= / ?text=
   try { const q = new URLSearchParams(location.search), raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' '), m = /https?:\/\/[^\s"'<>]+/i.exec(raw);
     if (m) { sessionStorage.setItem('kbc_link', m[0]); history.replaceState(null, '', location.pathname + '#/import/link'); } } catch (e) {}
@@ -1758,6 +1759,7 @@ function organizeHeader() {
     const seg = tools.querySelector('.seg[aria-label="View"]');
     hmenuFill(view, [seg, $('galSize'), $('cardCols'), $('kcMainPic')]);
     hmenuFill(more, [$('shareList'), $('kcStats'), tools.querySelector('[data-workmenu]')]);
+    { const mp = more.querySelector('.hpop'); if (mp && !mp.querySelector('[data-picstd]')) mp.insertAdjacentHTML('beforeend', '<button class="btn hitem" type="button" data-picstd="" title="Auto-fit every display picture of this list: the item fills the frame, nothing cut, sharp">Standardize pictures…</button>'); }   // v0.137.0
     const add = tools.querySelector('a[data-addmenu]'); if (add && add.nextElementSibling !== view) add.after(view); else if (!add && tools.firstElementChild !== view) tools.prepend(view);
     if (tools.lastElementChild !== more) tools.appendChild(more);
   }
@@ -2283,14 +2285,15 @@ function picWinKitsHtml(s) {
       <div class="pw-kbtns">${t.owned ? '' : `<button class="btn" type="button" data-kwish="${esc(t.name)}">+ Wishlist</button>`}<button class="btn" type="button" data-pwk="pic">Change picture…</button>${u ? `<button class="btn${on ? ' primary' : ''}" type="button" data-pwk="${on ? 'mainoff' : 'main'}" title="${on ? 'Stop using this kit as the set\'s main picture' : 'Show this kit\'s picture on the card and the Summary'}">${on ? '★ Main picture' : '☆ Use as main'}</button>` : ''}</div></div>`; }).join('')}</div>`;
 }
 function picWinFrameHtml(t, x) {
-  const src = coverSrcOf(t, x), f = x.coverFit || null, ts = src && trimmedSrc(x, src), shown = ts || src;
-  const fr = !f ? 'Fills the frame (default)' : f.fit === 'contain' ? 'Whole picture shown' : `Zoom ${(+(f.z || 1)).toFixed(2).replace(/\.?0+$/, '')}×, moved`;
+  const src = coverSrcOf(t, x), f = fitFor(t, x), cp = cardPicOf(t, x), ts = !cp && src && trimmedSrc(x, src), shown = cp || ts || src;
+  const fr = !f ? 'Fills the frame (default)' : f.v === 2 ? (f.auto ? 'Auto-fit: the item fills the frame, nothing cut' : Math.abs(f.z - 1) < 0.01 && Math.abs(f.cx - 0.5) < 0.005 && Math.abs(f.cy - 0.5) < 0.005 ? 'Whole picture shown' : `Zoom ${Math.round(f.z * 100)}%, moved`) + (cp ? ' · sharp card picture' : '') : f.fit === 'contain' ? 'Whole picture shown' : `Zoom ${(+(f.z || 1)).toFixed(2).replace(/\.?0+$/, '')}×, moved`;
   const main = t === 'keycaps' ? (x.coverKit ? `Kit picture: ${x.coverKit} (change on the Kits tab)` : 'Set picture (or a Base kit picture)') : (x.coverThumb ? 'Your default photo' : x.stockThumb ? 'Your stock picture' : x.refImage ? 'Shop picture' : '');
-  return src ? `<div class="pw-frame"><div class="pw-fbox" style="background:${esc(x.coverBg || '')}"><img src="${shown.startsWith('data:') ? shown : esc(shown)}" alt="" referrerpolicy="no-referrer" style="${ts ? 'object-fit:contain' : fitStyle(f)}"></div>
+  return src ? `<div class="pw-frame"><div class="pw-fbox" style="background:${esc((cp && x.cardPic.bg) || x.coverBg || '')}"><img src="${shown.startsWith('data:') ? shown : esc(shown)}" alt="" referrerpolicy="no-referrer" style="${cp ? '' : ts ? 'object-fit:contain' : fitStyle(f)}"></div>
     <div class="pw-finfo"><p class="sub" style="margin:0 0 6px">This is how the picture shows on the gallery card.</p>
       <div class="pw-row"><span>Picture</span><b>${esc(main)}</b></div><div class="pw-row"><span>Framing</span><b>${fr}</b></div>
       <div class="pw-row"><span>Side bars</span><b>${x.coverBg ? `<i class="pw-sw" style="background:${esc(x.coverBg)}"></i>${esc(x.coverBg)}` : 'Default'}</b></div>
-      ${f && f.trim ? `<div class="pw-row"><span>Plain bars in the picture</span><b>${ts ? 'Left out' : 'Left out (make the copy again with Adjust → Save)'}</b></div>` : ''}
+      <button class="btn" type="button" data-picstd="${t}" style="margin-top:8px" title="Auto-fit the display picture of every entry of this kind">Standardize all ${esc(picOne(t))} pictures…</button>
+      ${f && f.trim && f.v !== 2 ? `<div class="pw-row"><span>Plain bars in the picture</span><b>${ts ? 'Left out' : 'Left out (make the copy again with Adjust → Save)'}</b></div>` : ''}
       <button class="btn primary" type="button" data-pwf="adjust" style="margin-top:10px">Adjust…</button></div></div>`
     : '<p class="sub">This entry has no picture yet. Add a photo on the Your photos tab, or a shop picture on the Shop tab.</p>';
 }
@@ -2424,7 +2427,67 @@ function bulkEditDialog(t, ids) {
 /* ---------- v0.63.0: picture framing, Summary carousel + zoom viewer, price per switch ---------- */
 /* coverFit { z: zoom 1–4, x, y: focus point 0–100, fit: 'contain' | undefined } frames the display picture on cards and the Summary */
 const coverSrcOf = (t, x) => t === 'keycaps' ? (kcMainSrc(x).src || '') : (x.coverThumb || x.stockThumb || x.refImage || '');
-function fitStyle(f) { if (!f) return ''; if (f.fit === 'contain') return 'object-fit:contain;object-position:50% 50%;transform:none;'; const x = f.x == null ? 50 : f.x, y = f.y == null ? 50 : f.y; return `object-fit:cover;object-position:${x}% ${y}%;transform:scale(${f.z || 1});transform-origin:${x}% ${y}%;`; }
+/* ===================== v0.137.0 (Faraz Dec 5): display pictures, sharp and standardized =====================
+   Why pictures looked off: the card showed a 480 × 360 thumbnail; a kept shop picture is fitted whole into 4:3 on white, so on the card it looked
+   zoomed out, while Adjust left the white bars out and then filled the 4:3 frame with the square picture (cutting top and bottom), and its zoom
+   could only go further in. Now: a framing is a zoom (1 = the whole picture fits; below 1 smaller, with side bars) and the point of the picture
+   at the centre. Auto-fit finds the item (everything that isn't the plain background) and makes it fill the frame with a small margin, so it is
+   never cut. The card picture is drawn once from the sharpest copy there is (your full-size photo, or the shop's original) at 800 × 600 and kept
+   with the entry (cardPic), so cards and the Summary are sharp; the picture file itself is never changed. */
+const picOne = t => ({ switches: 'switch', keycaps: 'keycap set' })[t] || ((SEC[t] && (SEC[t].singular || SEC[t].title)) || t).toLowerCase();
+const CARD_PIC = { w: 800, h: 600, q: 0.86 }, FRAME_AR = 4 / 3, FIT_PAD = 0.05;
+const coverKeyOf = (t, x) => picKeyOf(coverSrcOf(t, x));
+const cardPicOf = (t, x) => x && x.cardPic && x.cardPic.src && x.cardPic.of === coverKeyOf(t, x) ? x.cardPic.src : '';
+function fitFor(t, x) { const f = x && x.coverFit; if (!f) return null; return f.v === 2 ? (f.of === coverKeyOf(t, x) ? f : null) : f; }   // a framing made for another picture is not used
+function fitRect(f) { const a = f.ar || FRAME_AR, iw = f.z * Math.min(1, a / FRAME_AR), ih = f.z * Math.min(1, FRAME_AR / a); return { iw, ih, L: 0.5 - f.cx * iw, T: 0.5 - f.cy * ih }; }
+function loadCors(src) { return new Promise(res => { const im = new Image(); if (!/^data:/.test(src)) { im.crossOrigin = 'anonymous'; im.referrerPolicy = 'no-referrer'; } im.onload = () => res(im.naturalWidth ? im : null); im.onerror = () => res(null); im.src = /^https?:/.test(src) ? src + (src.includes('?') ? '&' : '?') + 'kbcpx=1' : src; }); }   // its own cache entry, so an earlier plain load can't block reading it
+async function bestCoverSource(t, x) {   // the sharpest copy of the display picture there is
+  if (t !== 'keycaps') { const pid = x.coverThumb ? x.coverPhotoId : x.stockThumb ? x.stockPhotoId : '';
+    if (pid) { const own = (typeof currentPhotos !== 'undefined' && currentPhotos || []).find(p => p.id === pid && p.full); if (own) return own.full;
+      try { const d = await withTimeout(photoCol().doc(pid).get(), 15000); const p = d.exists && d.data(); if (p && p.full) return p.full; } catch (e) {} } }
+  return coverSrcOf(t, x);
+}
+function objectBox(im) {   // { box: {x0,y0,x1,y1} 0–1, bg: '#rrggbb' | '', plain } or null when the picture can't be read
+  const k = Math.min(1, 480 / Math.max(im.naturalWidth, im.naturalHeight)), W = Math.max(8, Math.round(im.naturalWidth * k)), H = Math.max(8, Math.round(im.naturalHeight * k));
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, W, H);
+  let d; try { d = g.getImageData(0, 0, W, H).data; } catch (e) { return null; }
+  const at = (x, y) => (y * W + x) * 4, buckets = new Map(); let n = 0, clear = 0;
+  const edge = (x, y) => { const i = at(x, y); n++; if (d[i + 3] < 24) { clear++; return; } const key = (d[i] >> 4) + ',' + (d[i + 1] >> 4) + ',' + (d[i + 2] >> 4), b = buckets.get(key) || { c: 0, r: 0, g: 0, b: 0 }; b.c++; b.r += d[i]; b.g += d[i + 1]; b.b += d[i + 2]; buckets.set(key, b); };
+  for (let x = 0; x < W; x++) { edge(x, 0); edge(x, 1); edge(x, H - 1); edge(x, H - 2); } for (let y = 2; y < H - 2; y++) { edge(0, y); edge(1, y); edge(W - 1, y); edge(W - 2, y); }
+  let top = null; buckets.forEach(b => { if (!top || b.c > top.c) top = b; });
+  const transparent = clear / n > 0.5; let bg = null, share = transparent ? clear / n : 0;
+  if (!transparent && top) { bg = [top.r / top.c, top.g / top.c, top.b / top.c]; share = 0; for (let x = 0; x < W; x++) for (const y of [0, H - 1]) { const i = at(x, y); if (Math.max(Math.abs(d[i] - bg[0]), Math.abs(d[i + 1] - bg[1]), Math.abs(d[i + 2] - bg[2])) <= 30) share++; } for (let y = 0; y < H; y++) for (const x of [0, W - 1]) { const i = at(x, y); if (Math.max(Math.abs(d[i] - bg[0]), Math.abs(d[i + 1] - bg[1]), Math.abs(d[i + 2] - bg[2])) <= 30) share++; } share /= 2 * (W + H); }
+  const hex = bg ? '#' + bg.map(v => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase() : '';
+  if (share < 0.55) return { box: { x0: 0, y0: 0, x1: 1, y1: 1 }, bg: hex, plain: false };   // a busy background: the whole picture is the item
+  const fg = i => transparent ? d[i + 3] >= 24 : d[i + 3] >= 24 && Math.max(Math.abs(d[i] - bg[0]), Math.abs(d[i + 1] - bg[1]), Math.abs(d[i + 2] - bg[2])) > 36;
+  const cols = new Uint32Array(W), rows = new Uint32Array(H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (fg(at(x, y))) { cols[x]++; rows[y]++; }
+  const tc = Math.max(2, Math.round(H * 0.01)), tr = Math.max(2, Math.round(W * 0.01)); let x0 = 0, x1 = W - 1, y0 = 0, y1 = H - 1;
+  while (x0 < W && cols[x0] < tc) x0++; while (x1 > x0 && cols[x1] < tc) x1--; while (y0 < H && rows[y0] < tr) y0++; while (y1 > y0 && rows[y1] < tr) y1--;
+  if (x0 >= x1 || y0 >= y1) return { box: { x0: 0, y0: 0, x1: 1, y1: 1 }, bg: hex, plain: true };
+  return { box: { x0: x0 / W, y0: y0 / H, x1: (x1 + 1) / W, y1: (y1 + 1) / H }, bg: transparent ? '#FFFFFF' : hex, plain: true };
+}
+function autoFitOf(im, ob) {   // the item fills the frame, with a small margin, never cut
+  const a = im.naturalWidth / im.naturalHeight, b = ob ? ob.box : { x0: 0, y0: 0, x1: 1, y1: 1 }, ow = (b.x1 - b.x0) * Math.min(1, a / FRAME_AR), oh = (b.y1 - b.y0) * Math.min(1, FRAME_AR / a);
+  const z = Math.max(0.5, Math.min(8, (1 - 2 * FIT_PAD) / Math.max(ow, oh, 0.01)));
+  return { v: 2, z: Math.round(z * 1000) / 1000, cx: Math.round((b.x0 + b.x1) / 2 * 10000) / 10000, cy: Math.round((b.y0 + b.y1) / 2 * 10000) / 10000, ar: Math.round(a * 10000) / 10000 };
+}
+function bakeCardPic(im, f, bg) {   // the card picture, drawn from the full-size copy (halving step by step keeps it sharp)
+  const W = CARD_PIC.w, H = CARD_PIC.h, r = fitRect(f), dw = r.iw * W, dh = r.ih * H, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = bg || '#FFFFFF'; g.fillRect(0, 0, W, H); let src = im, sw = im.naturalWidth, sh = im.naturalHeight;
+  while (sw / 2 >= dw && sh / 2 >= dh && sw > 64) { const t = document.createElement('canvas'); t.width = Math.round(sw / 2); t.height = Math.round(sh / 2); const tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.drawImage(src, 0, 0, t.width, t.height); src = t; sw = t.width; sh = t.height; }
+  g.imageSmoothingQuality = 'high'; g.drawImage(src, r.L * W, r.T * H, dw, dh);
+  try { let u = c.toDataURL('image/webp', CARD_PIC.q); if (!/^data:image\/webp/.test(u)) u = c.toDataURL('image/jpeg', 0.9); return u; } catch (e) { return ''; }
+}
+async function picFitWrite(t, x, f, bg, im) {   // saves a framing (and the sharp card picture when the picture can be read)
+  const key = coverKeyOf(t, x), del = firebase.firestore.FieldValue.delete(), cp = im ? bakeCardPic(im, f, bg) : '';
+  await withTimeout(colOfType(t).doc(x.id).update({ coverFit: Object.assign({}, f, { of: key }), coverBg: bg || del, cardPic: cp ? { of: key, src: cp, bg: bg || '#FFFFFF' } : del, coverTrimmed: del, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }));
+  return !!cp;
+}
+async function picAutoOne(t, x) {   // Auto-fit one entry: 'done', 'unreadable' or 'none'
+  if (!coverSrcOf(t, x)) return 'none'; const im = await loadCors(await bestCoverSource(t, x)); if (!im) return 'unreadable'; const ob = objectBox(im); if (!ob) return 'unreadable';
+  const f = Object.assign(autoFitOf(im, ob), { auto: true }); await picFitWrite(t, x, f, ob.bg || '#FFFFFF', im); return 'done';
+}
+function fitStyle(f) { if (!f) return ''; if (f.v === 2) { const r = fitRect(f); return `inset:auto;position:absolute;left:${(r.L * 100).toFixed(3)}%;top:${(r.T * 100).toFixed(3)}%;width:${(r.iw * 100).toFixed(3)}%;height:${(r.ih * 100).toFixed(3)}%;max-width:none;max-height:none;object-fit:fill;transform:none;`; } if (f.fit === 'contain') return 'object-fit:contain;object-position:50% 50%;transform:none;'; const x = f.x == null ? 50 : f.x, y = f.y == null ? 50 : f.y; return `object-fit:cover;object-position:${x}% ${y}%;transform:scale(${f.z || 1});transform-origin:${x}% ${y}%;`; }
 /* v0.111.0: plain bars baked into a picture (coverFit.trim) are left out by showing a trimmed display copy, coverTrimmed { of, src }
    (WebP, at most 800 px wide), made when you Save; "of" says which picture it was made from, so a new display picture is never replaced by it. */
 const picKeyOf = src => src ? src.length + ':' + src.slice(-48) : '';
@@ -2450,45 +2513,86 @@ async function plainBarsOf(src) {   // v0.111.0: plain bars baked into a picture
   return out.l || out.r || out.t || out.b ? out : null; }
 function applyFits() {
   const lt = listTypeNow();
-  if (lt) document.querySelectorAll('#view a.kcard').forEach(el => { const x = itemsOfType(lt).find(y => y.id === idOfEl(el)), img = el.querySelector('.ph img'); if (!img) return; const st = x && x.coverFit && !img.dataset.nofit ? fitStyle(x.coverFit) : ''; if ((img.dataset.fit || '') !== st) { img.dataset.fit = st; img.style.cssText = st; }
+  if (lt) document.querySelectorAll('#view a.kcard').forEach(el => { const x = itemsOfType(lt).find(y => y.id === idOfEl(el)), img = el.querySelector('.ph img'); if (!img) return;
+    const cp = x && !img.dataset.nofit && !/\/base\//.test(el.getAttribute('href') || '') && cardPicOf(lt, x);   // v0.137.0: the sharp card picture
+    if (cp) { if (img.getAttribute('src') !== cp) { img.src = cp; img.removeAttribute('referrerpolicy'); } if (img.dataset.fit !== 'cardpic') { img.dataset.fit = 'cardpic'; img.style.cssText = ''; img.classList.add('cardpic'); } const ph = el.querySelector('.ph'); if (ph && ph.style.background !== x.cardPic.bg) ph.style.background = x.cardPic.bg || ''; return; }
+    const st = x && !img.dataset.nofit ? fitStyle(fitFor(lt, x)) : ''; if ((img.dataset.fit || '') !== st) { img.dataset.fit = st; img.style.cssText = st; img.classList.remove('cardpic'); }
     const ts = !img.dataset.nofit && trimmedSrc(x, img.getAttribute('src')); if (ts) img.src = ts; });   // v0.111.0
 }
 new MutationObserver(() => { applyFits(); wireUnitPrice(); }).observe(document.getElementById('view'), { childList: true, subtree: true });
-function adjustPictureDialog(t, id) {
-  const x = itemsOfType(t).find(y => y.id === id), src = x && coverSrcOf(t, x); if (!src) { toast('This entry has no picture to adjust yet'); return; }
-  const f = Object.assign({ z: 1, x: 50, y: 50 }, x.coverFit || {}), d = document.createElement('div'); d.className = 'gdlg'; d.id = 'fitDlg';
-  d.innerHTML = `<div class="card kv-card" style="max-width:520px"><div class="sec-title"><h3>Adjust the display picture</h3><button class="btn" data-x>✕</button></div><p class="sub">This is how the picture shows on the card and the Summary. Drag the picture to move it, use the slider to zoom. The picture itself is not changed.</p>
-    <div class="fitbox" id="fitBox"><img id="fitImg" src="${src.startsWith('data:') ? src : esc(src)}" alt="" draggable="false" referrerpolicy="no-referrer"></div>
-    <div class="fld" style="margin-top:10px"><label for="fitZoom" style="display:flex;justify-content:space-between"><span>Zoom</span><span id="fitZoomV"></span></label><input type="range" id="fitZoom" min="1" max="4" step="0.05" style="width:100%;accent-color:var(--accent)"></div>
-    <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fitWhole"> Show the whole picture (no cropping; adds bars at the sides)</label>
-    <label id="fitTrimRow" style="display:none;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fitTrim"> <span id="fitTrimTxt"></span></label>
-    <div class="fld" style="margin-top:10px"><label>Side bars: the color around a picture that doesn't fill the frame</label><div class="btnrow" style="align-items:center"><button class="btn" type="button" id="bgDef">Default</button><button class="btn" type="button" id="bgAuto" title="Uses the average color of the picture's outer edge">Match picture edge</button><label class="btn" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer">Pick a color <input type="color" id="bgPick" style="width:28px;height:22px;border:0;padding:0;background:none"></label><span class="sub mono" id="bgNow"></span></div><p class="sub" id="bgHint" style="margin:6px 0 0"></p></div>
-    <div class="btnrow" style="margin-top:14px"><button class="btn primary" id="fitSave">Save</button><button class="btn" id="fitReset">Reset</button></div></div>`;
-  document.body.appendChild(d); const img = d.querySelector('#fitImg'), box = d.querySelector('#fitBox'), zo = d.querySelector('#fitZoom'), wh = d.querySelector('#fitWhole');
-  let trim = (x.coverFit && x.coverFit.trim) || null; const tk = d.querySelector('#fitTrim'), useTrim = () => trim && tk.checked ? trim : null;   // v0.111.0
-  let trimURL = ''; const setPrev = async () => { const want = useTrim(); if (want && !trimURL) trimURL = await makeTrimmed(src, want); const u = want && trimURL ? trimURL : src; if (img.getAttribute('src') !== u) img.src = u; };
-  const draw = () => { img.style.cssText = fitStyle(wh.checked ? { fit: 'contain' } : f); setPrev(); bgHintUp(); zo.value = f.z; zo.disabled = wh.checked; d.querySelector('#fitZoomV').textContent = wh.checked ? '—' : Math.round(f.z * 100) + '%'; box.style.cursor = wh.checked ? 'default' : 'grab'; };
-  function bgHintUp() { const h = d.querySelector('#bgHint'); if (h) h.textContent = !wh.checked ? 'Side bars show when “Show the whole picture” is ticked (otherwise the picture fills the frame).' : ''; }
-  plainBarsOf(src).then(tb => { const found = tb || trim; if (!found) return; trim = trim || tb; d.querySelector('#fitTrimRow').style.display = 'flex'; tk.checked = !!(x.coverFit && x.coverFit.trim) || !!tb;
-    const parts = [['l', 'left'], ['r', 'right'], ['t', 'top'], ['b', 'bottom']].filter(([k]) => trim[k]).map(([k, w]) => `${w} ${Math.round(trim[k])}%`).join(', ');
-    d.querySelector('#fitTrimTxt').textContent = `Leave out the plain bars that are part of this picture (${parts}), e.g. the white edges of a kept shop picture. The picture file itself is not changed.`; draw(); });
-  tk.onchange = draw;
-  let bg = x.coverBg || ''; const bgShow = () => { box.style.background = bg || ''; d.querySelector('#bgNow').textContent = bg ? bg : 'Default'; if (bg) d.querySelector('#bgPick').value = bg; };   // v0.110.0
-  const wantBars = () => { if (!wh.checked) { wh.checked = true; draw(); } };   // choosing a side-bar color shows the bars
-  d.querySelector('#bgDef').onclick = () => { bg = ''; bgShow(); }; d.querySelector('#bgPick').oninput = e => { bg = e.target.value.toUpperCase(); bgShow(); wantBars(); };
-  d.querySelector('#bgAuto').onclick = async () => { const h = await edgeColorOf(src, useTrim()); if (h) { bg = h; bgShow(); wantBars(); } else toast("This picture's website doesn't let apps read its colors; use Pick a color"); };
-  wh.checked = f.fit === 'contain'; draw(); bgShow();
-  zo.oninput = () => { f.z = +zo.value; draw(); }; wh.onchange = draw;
-  let drag = null; box.onpointerdown = e => { if (wh.checked) return; drag = { x: e.clientX, y: e.clientY, fx: f.x, fy: f.y }; box.setPointerCapture(e.pointerId); };
-  box.onpointermove = e => { if (!drag) return; const r = box.getBoundingClientRect(); f.x = Math.max(0, Math.min(100, drag.fx - (e.clientX - drag.x) / r.width * 100 / Math.max(.6, f.z * .8))); f.y = Math.max(0, Math.min(100, drag.fy - (e.clientY - drag.y) / r.height * 100 / Math.max(.6, f.z * .8))); draw(); };
-  box.onpointerup = box.onpointercancel = () => { drag = null; };
-  box.onwheel = e => { if (wh.checked) return; e.preventDefault(); f.z = Math.max(1, Math.min(4, f.z + (e.deltaY < 0 ? .1 : -.1))); draw(); };
+function adjustPictureDialog(t, id) {   // v0.137.0: zoom out as well as in, Auto-fit, Whole picture, from the sharpest copy
+  const x = itemsOfType(t).find(y => y.id === id), src0 = x && coverSrcOf(t, x); if (!src0) { toast('This entry has no picture to adjust yet'); return; }
+  const d = document.createElement('div'); d.className = 'gdlg'; d.id = 'fitDlg'; const ZMIN = 0.5, ZMAX = 8, toS = z => Math.round(Math.log(z / ZMIN) / Math.log(ZMAX / ZMIN) * 1000), toZ = v => ZMIN * Math.pow(ZMAX / ZMIN, v / 1000);
+  d.innerHTML = `<div class="card kv-card" style="max-width:560px"><div class="sec-title"><h3>Adjust the display picture</h3><button class="btn" data-x>✕</button></div>
+    <p class="sub">How the picture shows on the card and the Summary. Drag to move it; the slider, the mouse wheel or two fingers zoom in and out. The picture file itself is never changed.</p>
+    <div class="fitbox" id="fitBox"><img id="fitImg" src="${src0.startsWith('data:') ? src0 : esc(src0)}" alt="" draggable="false" referrerpolicy="no-referrer"></div>
+    <p class="sub" id="fitSrcNote" style="margin:6px 0 0">Loading the sharpest copy…</p>
+    <div class="fld" style="margin-top:8px"><label for="fitZoom" style="display:flex;justify-content:space-between"><span>Zoom <span class="sub">(100% = the whole picture fits)</span></span><span id="fitZoomV"></span></label><input type="range" id="fitZoom" min="0" max="1000" step="1" style="width:100%;accent-color:var(--accent)"></div>
+    <div class="btnrow"><button class="btn primary" type="button" id="fitAuto" title="Finds the item and makes it fill the frame with a small margin, never cut">Auto-fit</button><button class="btn" type="button" id="fitWholeBtn">Whole picture</button><button class="btn" type="button" id="fitFill" title="The picture fills the frame (may cut the edges)">Fill the frame</button></div>
+    <div class="fld" style="margin-top:10px"><label>Side bars: the color around a picture that doesn't fill the frame</label><div class="btnrow" style="align-items:center"><button class="btn" type="button" id="bgDef" title="The picture's own background (white when it can't be read)">Picture background</button><label class="btn" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer">Pick a color <input type="color" id="bgPick" style="width:28px;height:22px;border:0;padding:0;background:none"></label><span class="sub mono" id="bgNow"></span></div></div>
+    <div class="btnrow" style="margin-top:14px"><button class="btn primary" id="fitSave">Save</button><button class="btn" id="fitReset" title="Back to the plain thumbnail, filling the frame">Reset</button><button class="btn" type="button" data-picstd="${t}">Standardize all ${esc(picOne(t))} pictures…</button></div></div>`;
+  document.body.appendChild(d); const img = d.querySelector('#fitImg'), box = d.querySelector('#fitBox'), zo = d.querySelector('#fitZoom'), note = d.querySelector('#fitSrcNote');
+  const cur = fitFor(t, x); let im = null, ob = null, ar = (cur && cur.ar) || FRAME_AR, f = cur && cur.v === 2 ? { z: cur.z, cx: cur.cx, cy: cur.cy, auto: !!cur.auto } : null, bg = x.coverBg || '', bgAuto = '';
+  const draw = () => { if (!f) return; img.style.cssText = fitStyle(Object.assign({ v: 2, ar }, f)) + 'pointer-events:none;'; zo.value = toS(f.z); d.querySelector('#fitZoomV').textContent = Math.round(f.z * 100) + '%'; box.style.background = bg || bgAuto || '#FFFFFF'; d.querySelector('#bgNow').textContent = bg || (bgAuto ? 'Picture background ' + bgAuto : 'White'); if (bg) d.querySelector('#bgPick').value = bg; };
+  const fillZ = () => Math.max(ar / FRAME_AR, FRAME_AR / ar);
+  if (!f) { f = { z: fillZ(), cx: 0.5, cy: 0.5 }; }   // what the card showed so far (filling the frame)
+  img.onload = () => { if (img.naturalWidth && !im) { ar = img.naturalWidth / img.naturalHeight; if (!cur || cur.v !== 2) f.z = fillZ(); draw(); } };
+  (async () => { const best = await bestCoverSource(t, x); const got = await loadCors(best); if (!d.isConnected) return;
+    if (got) { im = got; ar = got.naturalWidth / got.naturalHeight; img.src = got.src; ob = objectBox(got); bgAuto = ob && ob.bg || ''; note.textContent = `Sharpest copy: ${got.naturalWidth} × ${got.naturalHeight} pixels${ob && ob.plain ? ' · item found on a plain background' : ''}.`; if (!cur || cur.v !== 2) f = Object.assign(autoFitOf(got, ob), { auto: true }); }
+    else { if (best !== src0) img.src = best; note.textContent = "This picture's website doesn't let apps read it, so Auto-fit can't find the item and the card keeps the small copy. Zoom and move it by hand, or keep a copy of the picture (Pictures → Shop)."; }
+    draw(); })();
+  draw();
+  zo.oninput = () => { f.z = toZ(+zo.value); f.auto = false; draw(); };
+  d.querySelector('#fitAuto').onclick = () => { if (!im) { toast("Auto-fit needs a picture the app can read"); return; } f = Object.assign(autoFitOf(im, ob), { auto: true }); draw(); };
+  d.querySelector('#fitWholeBtn').onclick = () => { f = { z: 1, cx: 0.5, cy: 0.5 }; draw(); };
+  d.querySelector('#fitFill').onclick = () => { f = { z: fillZ(), cx: 0.5, cy: 0.5 }; draw(); };
+  d.querySelector('#bgDef').onclick = () => { bg = ''; draw(); }; d.querySelector('#bgPick').oninput = e => { bg = e.target.value.toUpperCase(); draw(); };
+  const pts = new Map(); let start = null;
+  box.onpointerdown = e => { box.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); start = { f: Object.assign({}, f), pts: new Map([...pts].map(([k, v]) => [k, Object.assign({}, v)])) }; };
+  box.onpointermove = e => { if (!pts.has(e.pointerId) || !start) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const r = box.getBoundingClientRect(), fr = fitRect(Object.assign({ ar }, start.f));
+    if (pts.size >= 2 && start.pts.size >= 2) { const [a, b] = [...pts.values()], [a0, b0] = [...start.pts.values()], k = Math.hypot(a.x - b.x, a.y - b.y) / Math.max(1, Math.hypot(a0.x - b0.x, a0.y - b0.y)); f.z = Math.max(ZMIN, Math.min(ZMAX, start.f.z * k)); }
+    else { const p0 = start.pts.get(e.pointerId) || { x: e.clientX, y: e.clientY }; f.cx = start.f.cx - (e.clientX - p0.x) / (r.width * fr.iw); f.cy = start.f.cy - (e.clientY - p0.y) / (r.height * fr.ih); }
+    f.auto = false; draw(); };
+  box.onpointerup = box.onpointercancel = e => { pts.delete(e.pointerId); start = pts.size ? { f: Object.assign({}, f), pts: new Map([...pts].map(([k, v]) => [k, Object.assign({}, v)])) } : null; };
+  box.onwheel = e => { e.preventDefault(); f.z = Math.max(ZMIN, Math.min(ZMAX, f.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08))); f.auto = false; draw(); };
   d.onclick = async e => { if (e.target === d || e.target.closest('[data-x]')) { d.remove(); return; }
-    if (e.target.id !== 'fitSave' && e.target.id !== 'fitReset') return;
-    const val = e.target.id === 'fitReset' ? firebase.firestore.FieldValue.delete() : Object.assign(wh.checked ? { fit: 'contain' } : { z: Math.round(f.z * 100) / 100, x: Math.round(f.x * 10) / 10, y: Math.round(f.y * 10) / 10 }, useTrim() ? { trim: useTrim() } : {});
-    const tv = e.target.id !== 'fitReset' && useTrim() ? (trimURL || await makeTrimmed(src, useTrim())) : '';
-    try { await withTimeout(colOfType(t).doc(id).update({ coverFit: val, coverBg: e.target.id === 'fitReset' || !bg ? firebase.firestore.FieldValue.delete() : bg, coverTrimmed: tv ? { of: picKeyOf(src), src: tv } : firebase.firestore.FieldValue.delete() })); toast(e.target.id === 'fitReset' ? 'Picture reset' : 'Picture saved'); d.remove(); setTimeout(drawSumCarousel, 300); } catch (err) { toast('Not saved: ' + explain(err)); } };
+    if (e.target.id === 'fitReset') { const del = firebase.firestore.FieldValue.delete(); try { await withTimeout(colOfType(t).doc(id).update({ coverFit: del, coverBg: del, coverTrimmed: del, cardPic: del })); toast('Picture reset'); d.remove(); setTimeout(drawSumCarousel, 300); } catch (err) { toast('Not saved: ' + explain(err)); } return; }
+    if (e.target.id !== 'fitSave') return; e.target.disabled = true;
+    try { const sharp = await picFitWrite(t, itemsOfType(t).find(y => y.id === id) || x, Object.assign({ v: 2, ar: Math.round(ar * 10000) / 10000 }, f), bg || bgAuto || '#FFFFFF', im); toast(sharp ? 'Picture saved' : "Picture saved (its website doesn't let apps read it, so the card keeps the small copy)"); d.remove(); setTimeout(drawSumCarousel, 300); }
+    catch (err) { e.target.disabled = false; toast('Not saved: ' + explain(err)); } };
 }
+/* ---- v0.137.0: Standardize pictures (a whole category) and keep new ones standardized ---- */
+let picAuto = lsGet('kbc_pic_auto') || {};
+function picStdDialog(t) {
+  const all = itemsOfType(t).filter(x => x.id && !String(x.id).startsWith('sample') && coverSrcOf(t, x)), hand = all.filter(x => { const f = fitFor(t, x); return f && !f.auto; }), title = ((SEC[t] && SEC[t].title) || t).toLowerCase(), one = picOne(t);
+  const d = document.createElement('div'); d.className = 'gdlg'; d.id = 'stdDlg';
+  d.innerHTML = `<div class="card kv-card" style="max-width:560px"><div class="sec-title"><h3>Standardize ${esc(one)} pictures</h3><button class="btn" data-x>✕</button></div>
+    <p class="sub">Every ${esc(one)} display picture is auto-fitted: the item fills the frame with a small margin and nothing is cut, and the card picture is made again from the sharpest copy (800 × 600). The pictures themselves are not changed; Reset on a picture brings back the plain thumbnail.</p>
+    <p><b>${all.length}</b> with a picture${hand.length ? ` · ${hand.length} framed by hand` : ''}.</p>
+    ${hand.length ? `<label class="check"><input type="checkbox" id="stdHand" checked> Redo the ${hand.length} framed by hand too</label>` : ''}
+    <label class="check"><input type="checkbox" id="stdKeep"${picAuto[t] !== false ? ' checked' : ''}> Keep new ${esc(one)} pictures standardized (a new or changed display picture is auto-fitted in the background; not one you framed by hand)</label>
+    <div class="stdbar" hidden><div class="stdfill"></div></div><p class="sub" id="stdMsg"></p>
+    <div class="btnrow" style="margin-top:10px"><button class="btn primary" id="stdGo">Standardize ${all.length}</button><button class="btn" data-x>Close</button></div></div>`;
+  document.body.appendChild(d); let stop = false, running = false; const undo = [];
+  d.onclick = async e => { if (e.target === d || e.target.closest('[data-x]')) { stop = true; d.remove(); return; }
+    if (e.target.id === 'stdUndo') { e.target.disabled = true; const del = firebase.firestore.FieldValue.delete(); let k = 0; for (const u of undo) { try { await withTimeout(colOfType(t).doc(u.id).update(Object.fromEntries(Object.entries(u.v).map(([a, v]) => [a, v == null ? del : v])))); k++; } catch (err) {} } d.querySelector('#stdMsg').textContent = `Undone: ${k} picture${k === 1 ? '' : 's'} back as they were.`; return; }
+    if (e.target.id !== 'stdGo' || running) return; running = true; e.target.disabled = true; const keep = d.querySelector('#stdKeep').checked, inclHand = !d.querySelector('#stdHand') || d.querySelector('#stdHand').checked;
+    picAuto[t] = keep; lsSet('kbc_pic_auto', picAuto); saveBoxOrder();
+    const todo = all.filter(x => inclHand || !hand.includes(x)), bar = d.querySelector('.stdbar'), fill = d.querySelector('.stdfill'), msg = d.querySelector('#stdMsg'); bar.hidden = false; const res = { done: 0, unreadable: 0, failed: 0 };
+    for (let i = 0; i < todo.length && !stop; i++) { const x = itemsOfType(t).find(y => y.id === todo[i].id) || todo[i]; msg.textContent = `${i + 1} of ${todo.length}: ${[x.brand || x.manufacturer, x.name].filter(Boolean).join(' ')}`; fill.style.width = Math.round(i / todo.length * 100) + '%';
+      const before = { coverFit: x.coverFit || null, coverBg: x.coverBg || null, cardPic: x.cardPic || null, coverTrimmed: x.coverTrimmed || null };
+      try { const r = await picAutoOne(t, x); res[r === 'done' ? 'done' : 'unreadable']++; if (r === 'done') undo.push({ id: x.id, v: before }); } catch (err) { res.failed++; } }
+    fill.style.width = '100%';
+    msg.innerHTML = `${res.done} standardized${res.unreadable ? ` · ${res.unreadable} left as they were (their website doesn't let apps read the picture; keep a copy of it, or adjust by hand)` : ''}${res.failed ? ` · ${res.failed} not saved (offline?)` : ''}. ${res.done ? '<button class="btn" type="button" id="stdUndo">Undo all</button>' : ''}`; running = false; };
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-picstd]'); if (!b) return; e.preventDefault(); const t = b.dataset.picstd || listTypeNow(); if (!t) return; document.getElementById('fitDlg')?.remove(); picStdDialog(t); });
+const picAutoTried = new Set(); let picAutoBusy = false;
+async function picAutoTick() {   // new or changed display pictures of a standardized kind, one at a time, in the background
+  if (picAutoBusy || !db || isFile || !navigator.onLine || document.hidden || !currentUser) return;
+  for (const t of LIST_TYPES) { if (!picAuto[t]) continue;
+    const x = itemsOfType(t).find(y => { if (!y.id || String(y.id).startsWith('sample') || !coverSrcOf(t, y)) return false; const k = coverKeyOf(t, y); if (picAutoTried.has(t + y.id + k) || (y.cardPic && y.cardPic.of === k)) return false; const f = y.coverFit; return !f || (f.v === 2 ? (f.auto || f.of !== k) : false); });
+    if (!x) continue; picAutoBusy = true; picAutoTried.add(t + x.id + coverKeyOf(t, x)); try { await picAutoOne(t, x); } catch (e) {} picAutoBusy = false; setTimeout(() => picAutoTick().catch(() => {}), 1500); return; } }
+setInterval(() => { picAutoTick().catch(() => { picAutoBusy = false; }); }, 8000);
 /* Summary carousel: the display picture first, then your photos, the product picture and (keycaps) kit pictures */
 let sumCarIdx = 0, sumCarFor = '';
 function sumCarSlides(t, x) {
@@ -2513,8 +2617,9 @@ function drawSumCarousel() {
   const box = document.getElementById('sumCar'); if (!box) return; const t = box.dataset.type, x = itemsOfType(t).find(y => y.id === box.dataset.id); if (!x) { box.innerHTML = box.dataset.cover ? `<img src="${box.dataset.cover}" alt="">` : ''; box.hidden = !box.dataset.cover; return; }
   const slides = sumCarSlides(t, x); box.hidden = !slides.length; if (!slides.length) return; box.style.background = x.coverBg || '';   // v0.110.0
   if (sumCarFor !== x.id) { sumCarFor = x.id; sumCarIdx = 0; } sumCarIdx = Math.max(0, Math.min(slides.length - 1, sumCarIdx)); const sl = slides[sumCarIdx], isCover = sl.src === coverSrcOf(t, x);
-  const shown = (isCover && trimmedSrc(x, sl.src)) || sl.src;   // v0.111.0
-  box.innerHTML = `<button type="button" class="sumcarimg" data-car="open" title="Click to enlarge and zoom"><img src="${shown.startsWith('data:') ? shown : esc(shown)}" alt="" referrerpolicy="no-referrer" style="${isCover && x.coverFit ? fitStyle(x.coverFit) : ''}"></button>${sl.notOwned ? '<span class="basenotown">Not owned</span>' : ''}
+  const cp = isCover && cardPicOf(t, x), shown = cp || (isCover && trimmedSrc(x, sl.src)) || sl.src;   // v0.111.0; v0.137.0 the sharp card picture
+  if (cp) box.style.background = x.cardPic.bg || '';
+  box.innerHTML = `<button type="button" class="sumcarimg" data-car="open" title="Click to enlarge and zoom"><img src="${shown.startsWith('data:') ? shown : esc(shown)}" alt="" referrerpolicy="no-referrer" style="${isCover && !cp ? fitStyle(fitFor(t, x)) : ''}"></button>${sl.notOwned ? '<span class="basenotown">Not owned</span>' : ''}
     ${slides.length > 1 ? `<button type="button" class="sumcarnav l" data-car="prev" aria-label="Previous picture">‹</button><button type="button" class="sumcarnav r" data-car="next" aria-label="Next picture">›</button><span class="sumcarn">${sumCarIdx + 1} / ${slides.length}</span>` : ''}
     ${isCover ? '<button type="button" class="sumcarfit" data-car="fit" title="Adjust zoom and position of the display picture">Adjust</button>' : ''}`;
   box.onclick = e => { const b = e.target.closest('[data-car]'); if (!b) return; const a = b.dataset.car;
@@ -3092,8 +3197,8 @@ const HELP = [
     s: ['On an entry, the Photos card: drop pictures or choose files; on a phone "Take a photo".', 'Each is cropped to 4:3 and saved small (WebP). The first photo is the display picture; "Set as default" on another photo changes it. Crop and Delete are under each photo.', 'HEIC from an iPhone must be JPG (iPhone Settings → Camera → Formats → Most Compatible).'], go: '' },
   { id: 'pictures', t: 'The Pictures window: every picture in one place', g: 'Pictures', ctx: ['item'], k: 'pictures window photos shop kit pictures frame side bars all pictures one place tabs upload adjust main picture change picture',
     s: ['On any saved entry, click Pictures in the header (or "All pictures…" on the Primary photo card).', 'Your photos: add, crop, set the default photo or stock picture, delete (the same Photos card as on the page).', 'Shop: the From the shop card: shop pictures with ⬇ / Keep / ★ / ✕, the page link and options.', 'Kits (keycap sets): every kit with the picture it shows now; Change picture… picks another one (or swaps two kits); ☆ Use as main makes it the set\'s card and Summary picture.', 'Frame & side bars: how the picture shows on the card (framing, side-bar color, plain bars left out); Adjust… opens the framing window. Esc or ✕ closes the window.'], go: '' },
-  { id: 'mainpic', t: 'Choose and frame the main picture', g: 'Pictures', ctx: ['item'], k: 'main picture display cover stock adjust frame zoom crop card picture whole side bars background border edge fill color',
-    s: ['Your default photo is the card picture. "Use as stock picture" on a photo makes it the Summary picture.', 'Summary picture → Adjust: drag, zoom, or "Show the whole picture". Side bars sets the color around a picture that doesn\'t fill the frame (card and Summary): Default, "Match picture edge" (the average color of the picture\'s border), or Pick a color; choosing one ticks "Show the whole picture" so the bars show; then Save. A kept shop picture has white bars inside the picture itself: tick "Leave out the plain bars…" (offered when such bars are found) so your side-bar color replaces them (a small trimmed copy is saved for the card and Summary; your picture is not changed).', 'Keycap sets: Kit gallery → kit → "Use as main picture"; the Keycaps page "Main picture" menu switches all cards to Base / Novelties / Spacebars / Numpads.'], go: '' },
+  { id: 'mainpic', t: 'Choose and frame the main picture', g: 'Pictures', ctx: ['item'], k: 'main picture display cover stock adjust frame zoom out crop card picture whole side bars background border edge fill color standardize auto-fit autofit same size consistent sharp resolution blurry thumbnail',
+    s: ['Your default photo is the card picture. "Use as stock picture" on a photo makes it the Summary picture.', 'Summary picture → Adjust (or Pictures → Frame & side bars → Adjust…): it opens the sharpest copy there is (your full-size photo or the shop\'s original, not the small thumbnail). Drag to move; the slider, the mouse wheel or two fingers zoom in and out (100% = the whole picture fits, below 100% adds side bars). Auto-fit finds the item and makes it fill the frame with a small margin, never cut; Whole picture and Fill the frame are one click. Side bars: the picture\'s own background, or Pick a color. Save makes the card picture (800 × 600, sharp) from that copy; the picture file is never changed. Reset goes back to the plain thumbnail.', 'Standardize pictures: a list → More ▾ → "Standardize pictures…" (or the button in Adjust) auto-fits every display picture of that kind the same way, so all switches (or keyboards, deskmats…) show their item the same size. Choose whether to redo pictures framed by hand; "Undo all" puts them back. "Keep new … pictures standardized" auto-fits a new or changed display picture in the background (not one you framed by hand). A picture whose website doesn\'t let apps read it is left as it is: keep a copy of it (Pictures → Shop → Keep) and run it again.', 'Keycap sets: Kit gallery → kit → "Use as main picture"; the Keycaps page "Main picture" menu switches all cards to Base / Novelties / Spacebars / Numpads.'], go: '' },
   { id: 'shoppics', t: 'Shop pictures: download, keep, use or hide', g: 'Pictures', ctx: ['item'], k: 'shop pictures carousel download downloaded keep kept copy already duplicate remove delete star main link pictures from the shop',
     s: ['From the shop card → "Pictures from the shop": every picture of the page, saved as links (no storage).', '⬇ downloads one to your device · Keep copies it into your photos · ★ makes it the shop picture · ✕ removes it.', 'A picture already in your photos shows "✓ Kept" (also when you ticked Keep a copy while reading the page); Keep then does nothing, so there are no double copies. ⬇✓ = downloaded on this device before. Delete the copy from your photos and it shows Keep again.', 'Read the page again with Replace to get them all back.'], go: '' },
   { id: 'viewer', t: 'Zoom into pictures', g: 'Pictures', ctx: ['item'], k: 'zoom viewer full screen carousel enlarge bigger look closer save download keep picture catalog matrix copy',
@@ -8750,7 +8855,7 @@ function applySumView(type) {
   box.classList.toggle('arranging', boxArrange);
 }
 function saveBoxOrder() { boxOrderAt = Date.now(); lsSet('kbc_box_order', boxOrder); lsSet('kbc_box_order_at', boxOrderAt); lsSet('kbc_sum_order', sumOrder); lsSet('kbc_view_hide', viewHide); lsSet('kbc_list_order', listOrder);
-  if (db && !isFile) { const d = { boxOrder, boxOrderAt, sumOrder, viewHide, listOrder }; settingsRef().update(d).catch(() => settingsRef().set(d, { merge: true })).catch(() => {}); } }   // update replaces each map whole, so a reset reaches your other devices
+  if (db && !isFile) { const d = { boxOrder, boxOrderAt, sumOrder, viewHide, listOrder, picAuto: typeof picAuto === 'undefined' ? {} : picAuto }; settingsRef().update(d).catch(() => settingsRef().set(d, { merge: true })).catch(() => {}); } }   // update replaces each map whole, so a reset reaches your other devices
 const vcSumSecs = () => [...document.querySelectorAll('#sumBox > .sumsec')].filter(el => el.offsetParent !== null);
 const vcSideSeq = s => [...s.side.children].filter(el => { const k = boxKey(el); return k && k[0] !== '~' && el.offsetParent !== null; }).sort((x, y) => Number(x.style.order) - Number(y.style.order));
 function vcSaveSide(s, seq) { const keys = seq.map(boxKey), rest = (boxOrder[s.type] || []).filter(k => !keys.includes(k)); boxOrder[s.type] = keys.concat(rest); saveBoxOrder(); applyBoxOrder(); }
@@ -10505,7 +10610,7 @@ const settingsRef = () => db.collection(FIRESTORE_COLLECTION).doc(ROOT_DOC).coll
 function saveThemeSoon() { if (!db || isFile) return; clearTimeout(themeSaveTimer); themeSaveTimer = setTimeout(() => { themeRemoteAt = Date.now(); settingsRef().set({ theme: themeCfg, themeAt: themeRemoteAt }, { merge: true }).catch(() => {}); }, 900); }
 function startThemeSync() {   // another device changed the theme → follow it
   if (!db || isFile || themeUnsub) return;
-  try { themeUnsub = settingsRef().onSnapshot(snap => { const d = snap.exists ? snap.data() : null; if (d && d.pantoneHex) setPantoneMap(Object.assign({}, pantoneMap, d.pantoneHex)); if (d && d.boxOrder && Number(d.boxOrderAt) > boxOrderAt) { boxOrder = d.boxOrder; boxOrderAt = Number(d.boxOrderAt); sumOrder = d.sumOrder || {}; viewHide = d.viewHide || {}; const lo = JSON.stringify(listOrder) !== JSON.stringify(d.listOrder || {}); listOrder = d.listOrder || {}; lsSet('kbc_box_order', boxOrder); lsSet('kbc_box_order_at', boxOrderAt); lsSet('kbc_sum_order', sumOrder); lsSet('kbc_view_hide', viewHide); lsSet('kbc_list_order', listOrder); applyBoxOrder(); const lt = listTypeNow(); if (lo && lt && vcSortOf(lt) === 'mine') redrawList(lt); } if (!d || !d.theme || !d.themeAt || d.themeAt <= themeRemoteAt) return; themeRemoteAt = d.themeAt;
+  try { themeUnsub = settingsRef().onSnapshot(snap => { const d = snap.exists ? snap.data() : null; if (d && d.pantoneHex) setPantoneMap(Object.assign({}, pantoneMap, d.pantoneHex)); if (d && d.boxOrder && Number(d.boxOrderAt) > boxOrderAt) { boxOrder = d.boxOrder; boxOrderAt = Number(d.boxOrderAt); sumOrder = d.sumOrder || {}; viewHide = d.viewHide || {}; if (d.picAuto) { picAuto = d.picAuto; lsSet('kbc_pic_auto', picAuto); } const lo = JSON.stringify(listOrder) !== JSON.stringify(d.listOrder || {}); listOrder = d.listOrder || {}; lsSet('kbc_box_order', boxOrder); lsSet('kbc_box_order_at', boxOrderAt); lsSet('kbc_sum_order', sumOrder); lsSet('kbc_view_hide', viewHide); lsSet('kbc_list_order', listOrder); applyBoxOrder(); const lt = listTypeNow(); if (lo && lt && vcSortOf(lt) === 'mine') redrawList(lt); } if (!d || !d.theme || !d.themeAt || d.themeAt <= themeRemoteAt) return; themeRemoteAt = d.themeAt;
     if (JSON.stringify(Object.assign({}, THEME_DEFAULT, d.theme)) !== JSON.stringify(themeCfg)) { applyTheme(d.theme, true); if (location.hash === '#/settings') drawThemeCard(); } }, () => {}); } catch (e) {}
 }
 /* Theme from a keycap set's palette: darkest (or lightest) color becomes the background, the most colorful ones the accents */
