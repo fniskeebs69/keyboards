@@ -110,7 +110,50 @@
   .tile .hint { color: var(--text-3); font-size: 12.5px; }
   .tile .hint.good { color: var(--ok); }
   .tile .eye { position: absolute; right: 14px; top: 14px; }
-  .tile .blur, #spendCard .blur, .gdlg .blur { filter: blur(7px); user-select: none; }
+  .tile .blur, #spendCard .blur, .gdlg .blur, .dgrid .blur { filter: blur(7px); user-select: none; }
+  /* v0.140.0: the Dashboard grid of widgets */
+  #dashGrid.dgrid { display: grid; grid-template-columns: repeat(var(--dc, 2), minmax(0, 1fr)) !important; gap: 16px; grid-auto-flow: row dense; align-items: stretch; }
+  .dgrid > .dw { min-width: 0; display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .dgrid > .dw > .card { flex: 1 1 auto; margin: 0 !important; min-width: 0; }
+  .dgrid.dd-compact, .dgrid.dd-ultra { gap: 10px; } .dgrid.dd-compact > .dw > .card { padding: 12px 14px; } .dgrid.dd-compact .tile { gap: 10px; } .dgrid.dd-compact .tile .big { font-size: 24px; } .dgrid.dd-compact .tile .ic { width: 36px; height: 36px; }
+  .dgrid.dd-compact .tile .hint, .dgrid.dd-compact .card > p.sub, .dgrid.dd-compact .dw-desc { display: none; } .dgrid.dd-compact h3 { font-size: 15px; }
+  .dgrid.dd-big .tile .big { font-size: 52px; line-height: 1.05; } .dgrid.dd-big .big-n { font-size: 44px; }
+  .dw-chip { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer; padding: 12px 14px; min-height: 52px; }
+  .dw-chip:hover { border-color: var(--line-2); } .dw-chip .dw-ic { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: var(--radius-xs); background: var(--surface-2); font-size: 15px; } .dw-chip .dw-ic svg { width: 16px; height: 16px; }
+  .dw-chip b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .dw-chip .dw-more { color: var(--text-3); }
+  .dw-fold { align-self: flex-start; font: inherit; font-size: 12.5px; color: var(--text-2); background: var(--surface-2); border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-xs); padding: 3px 10px; cursor: pointer; }
+  .dw-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 6px; border: 1.5px dashed var(--line-2); border-radius: var(--radius-s); background: var(--surface-2); font-size: 12.5px; }
+  .dw-strip .select { padding: 3px 6px; font-size: 12.5px; width: auto; min-width: 0; } .dw-strip .btn { padding: 2px 9px; } .dw-strip .check { margin: 0; } .dw-sp { flex: 1; }
+  .dw-grip { cursor: grab; touch-action: none; font-size: 18px; line-height: 1; padding: 2px 4px; user-select: none; }
+  .dw.dw-hid > :not(.dw-strip) { opacity: .4; } .dd-edit > .dw > .card { outline: 1.5px dashed var(--line-2); outline-offset: 2px; }
+  .dashbar { margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; } .dashbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .dashbar .dlbl { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; } .dash-wlist .check { font-size: 13px; margin: 0; }
+  .big-n { font-size: 30px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
+  .meter { height: 10px; border-radius: 6px; background: var(--surface-2); border: var(--bw) var(--bs) var(--line); overflow: hidden; margin: 8px 0 6px; } .meter i { display: block; height: 100%; border-radius: 6px; background: var(--ok); } .meter i.near { background: var(--warn); } .meter i.over { background: var(--bad); }
+  .spot { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; margin-top: 8px; } .spot .sph { flex: 0 1 44%; min-width: 120px; max-width: 360px; aspect-ratio: 4 / 3; border-radius: var(--radius-s); overflow: hidden; background: var(--surface-2); display: grid; place-items: center; }
+  .spot .sph img { width: 100%; height: 100%; object-fit: cover; display: block; } .spot .sinfo { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 3px; } .spot .sinfo b { font-size: 16px; }
+  .favstrip { display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px 4px; scroll-snap-type: x proximity; } .favc { flex: 0 0 132px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: var(--text); font-size: 13px; }
+  .favc .fph { width: 132px; height: 99px; border-radius: var(--radius-s); overflow: hidden; background: var(--surface-2); display: grid; place-items: center; border: var(--bw) var(--bs) var(--line); } .favc .fph img { width: 100%; height: 100%; object-fit: cover; } .favc .fph svg { width: 34px; height: 34px; color: var(--text-3); } .favc b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .favc span:last-child { color: var(--text-3); font-size: 12px; }
+  .dw-sz-t .favstrip, .dw-sz-l .favstrip { flex-wrap: wrap; overflow: visible; }
+  .gl-h { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; margin: 12px 0 4px; } .gl-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: var(--bw) var(--bs) var(--line); text-decoration: none; color: var(--text); font-size: 13.5px; }
+  .gl-row:last-child { border-bottom: 0; } .gl-n { min-width: 0; display: flex; flex-direction: column; } .gl-n b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .gl-n .sub { margin: 0; font-size: 12px; } .gl-d { white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+  .need { border-bottom: var(--bw) var(--bs) var(--line); padding: 7px 0; } .need:last-of-type { border-bottom: 0; } .need summary, .need .nrow { display: flex; justify-content: space-between; gap: 10px; cursor: pointer; font-size: 14px; } .need .nrow { cursor: default; color: var(--text-3); }
+  .need .chips { margin: 8px 0 2px; } .needgo { cursor: pointer; font: inherit; font-size: 12px; }
+  .fb { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 0; border-bottom: var(--bw) var(--bs) var(--line); } .fb:last-child { border-bottom: 0; } .fb-parts { flex: 1 1 420px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+  .fb-p { display: flex; gap: 8px; align-items: center; text-decoration: none; color: var(--text); min-width: 0; font-size: 13px; } .fb-p .th { width: 44px; height: 33px; flex: none; border-radius: 6px; overflow: hidden; background: var(--surface-2); display: grid; place-items: center; } .fb-p .th img { width: 100%; height: 100%; object-fit: cover; } .fb-p .th svg { width: 18px; height: 18px; }
+  .fb-p > span:last-child { min-width: 0; display: flex; flex-direction: column; } .fb-p b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .fb-p small { color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fb-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12.5px; }
+  .fb-warn { color: var(--warn); font-size: 12.5px; }
+  .bd-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; margin-top: 6px; }
+  .vchart { position: relative; margin-top: 8px; } .vc-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 8px; } .vc-y { position: relative; width: 44px; height: 200px; font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .vc-y span { position: absolute; right: 0; transform: translateY(-50%); white-space: nowrap; } .vc-plot { position: relative; height: 200px; touch-action: pan-y; cursor: crosshair; } .vc-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dw-sz-t .vc-plot, .dw-sz-l .vc-plot, .dw-sz-t .vc-y, .dw-sz-l .vc-y { height: 320px; }
+  .vc-end { position: relative; width: 78px; font-size: 11.5px; font-variant-numeric: tabular-nums; } .vc-end span { position: absolute; left: 0; transform: translateY(-50%); white-space: nowrap; font-weight: 600; } .vc-end span.p { color: var(--text-2); font-weight: 500; }
+  .vc-x { position: relative; height: 16px; font-size: 11px; color: var(--text-3); margin: 6px 86px 0 52px; } .vc-x span { position: absolute; top: 0; white-space: nowrap; transform: translateX(-50%); } .vc-x span:first-child { transform: none; } .vc-x span:last-child { transform: translateX(-100%); }
+  .vchart { margin-top: 14px; } html.phonelay .vc-x span:not(:first-child):not(:last-child):not(:nth-child(3)) { display: none; } html.phonelay .vc-y { width: 36px; } html.phonelay .vc-end { width: 64px; } html.phonelay .vc-x { margin: 6px 72px 0 44px; }
+  .vc-line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--text-3); pointer-events: none; display: none; } .vc-dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid var(--surface); pointer-events: none; display: none; }
+  .vc-tip { position: absolute; top: 6px; z-index: 3; pointer-events: none; display: none; background: var(--surface); border: var(--bw) var(--bs) var(--line-2); border-radius: var(--radius-xs); box-shadow: var(--shadow); padding: 7px 10px; font-size: 12.5px; line-height: 1.5; white-space: nowrap; }
+  .vc-key { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--ch1); vertical-align: middle; margin-right: 6px; } .vc-key.p { border-top: 2px dashed var(--ch2); }
+  @media (max-width: 700px) { .vc-y { width: 36px; } .vc-end { width: 64px; } .vc-x { margin: 6px 72px 0 44px; } .vc-x span:not(:first-child):not(:last-child):not(:nth-child(3)) { display: none; } .fb-parts { grid-template-columns: minmax(0, 1fr); } } html.phonelay .fb-parts { grid-template-columns: minmax(0, 1fr); }
   a.tile.card:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
   .addrow { display: flex; gap: 10px; flex-wrap: wrap; }
   .addrow .btn svg { color: var(--c); }
@@ -844,7 +887,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ===================== App constants ===================== */
-const APP_VERSION = 'v0.139.0';
+const APP_VERSION = 'v0.140.0';
 (function takeSharedLink() {   // a page shared to the app from the phone's share sheet arrives as ?url= / ?text=
   try { const q = new URLSearchParams(location.search), raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' '), m = /https?:\/\/[^\s"'<>]+/i.exec(raw);
     if (m) { sessionStorage.setItem('kbc_link', m[0]); history.replaceState(null, '', location.pathname + '#/import/link'); } } catch (e) {}
@@ -2345,6 +2388,7 @@ function listFilterHtml(t) {
   return `<select class="select" data-listfilter="${t}" aria-label="Filter" title="Filter">${o('', 'Filter: all')}${o('fav', '★ Favorites')}
     ${doneUi() ? `<optgroup label="Work">${o('todo', `Not done yet (${its.length - nd})`)}${o('done', `Done (${nd})`)}${o('done7', 'Done in the last 7 days')}${o('queue', `My work queue (${nq})`)}</optgroup>` : ''}
     <optgroup label="Last modified">${o('mod7', 'Changed in the last 7 days')}${o('mod30', 'Changed in the last 30 days')}${o('old30', 'Not changed for 30+ days')}</optgroup>
+    <optgroup label="Needs attention">${Object.entries(NEED).map(([k, [ic, lbl]]) => o('need:' + k, `${ic} ${lbl} (${its.filter(needPred(k)(t)).length})`)).join('')}</optgroup>
     ${t === 'accessories' ? (() => { const cs = new Map(); its.forEach(x => { const c = x.category || '(none)'; if (!cs.has(c)) cs.set(c, { n: 0, subs: new Map() }); const e = cs.get(c); e.n++; if (x.subCategory) e.subs.set(x.subCategory, (e.subs.get(x.subCategory) || 0) + 1); });
       return `<optgroup label="Category">${[...cs.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([c, e]) => o('cat:' + c, `${c} (${e.n})`) + [...e.subs.entries()].sort().map(([sc, n]) => o('sub:' + c + '|' + sc, `   ${c} › ${sc} (${n})`)).join('')).join('')}</optgroup>`; })() : ''}
     ${t === 'keycaps' ? `<optgroup label="Keycaps">${o('kc:incomplete', 'Missing kits')}${savedKeycaps.some(x => { const c = completionOf(x); return c && c.check.length; }) ? o('kc:kitcheck', '⚠ Kit names to check') : ''}${[...new Set(savedKeycaps.map(x => x.profile).filter(Boolean))].sort().map(p2 => o('kc:profile:' + p2, 'Profile: ' + p2)).join('')}</optgroup>` : ''}</select>
@@ -2353,7 +2397,7 @@ function listFilterHtml(t) {
 function finishList(t, list) {
   const f0 = listFilter[t] || '', f = !doneUi() && ['todo', 'done', 'done7', 'queue'].includes(f0) ? '' : f0, now = Date.now(), sort = t === 'keyboards' ? kbSort : t === 'switches' ? swSort : t === 'keycaps' ? kcSort : (partState[t] || {}).sort;
   const ok = { fav: x => x.isSample ? favs.has(x.id) : !!x.isFavorite, todo: x => !x.doneAt, done: x => !!x.doneAt, done7: x => x.doneAt && now - x.doneAt < 7 * DAY, queue: x => !!x.inQueue, mod7: x => now - modMs(x) < 7 * DAY, mod30: x => now - modMs(x) < 30 * DAY, old30: x => now - modMs(x) >= 30 * DAY }[f];
-  const okC = f.startsWith('cat:') ? (x => (x.category || '(none)') === f.slice(4)) : f.startsWith('sub:') ? (x => (x.category || '(none)') + '|' + (x.subCategory || '') === f.slice(4)) : null;
+  const okC = f.startsWith('cat:') ? (x => (x.category || '(none)') === f.slice(4)) : f.startsWith('sub:') ? (x => (x.category || '(none)') + '|' + (x.subCategory || '') === f.slice(4)) : f.startsWith('need:') && needPred(f.slice(5)) ? needPred(f.slice(5))(t) : null;   // v0.140.0: Needs attention
   let out = ok ? list.filter(ok) : okC ? list.filter(okC) : list.slice();
   if (sort === 'modNew' || sort === 'modOld') out.sort((a, b) => (sort === 'modNew' ? -1 : 1) * (modMs(a) - modMs(b)));
   if (sort === 'mine') out = vcMineSort(t, out);   // v0.136.0
@@ -3071,7 +3115,7 @@ function pickFace(slot, v) {   // [picture, title, sub, href]
   if (!v) return ['', '', slot === 'kc' ? 'Every kit is already on a keyboard.' : slot === 'sw' ? 'No loose switches with a count.' : '', ''];
   if (slot === 'kb') return [v.coverThumb || v.stockThumb || v.refImage, v.name, [v.brand, v.size, `about ${keysNeeded(v)} keys`].filter(Boolean).join(' · '), '#/keyboards/' + v.id];
   if (slot === 'kc') return [v.s.coverThumb || setPhotoCoverOf(v.s), v.s.name, [v.k.name, v.s.profile].filter(Boolean).join(' · '), '#/keycaps/' + v.s.id];
-  return [v.coverThumb || v.stockThumb || v.refImage, [v.manufacturer, v.name].filter(Boolean).join(' '), `${looseCount(v)} loose · ${v.switchType || ''}`, '#/switches/' + v.id];
+  return [v.coverThumb || v.stockThumb || v.refImage, [v.manufacturer, v.name].filter(Boolean).join(' '), `${looseCount(v)} loose${v.switchType ? ' · ' + v.switchType : ''}`, '#/switches/' + v.id];
 }
 function pickBuild() {
   const rnd = a => a.length ? a[Math.floor(Math.random() * a.length)] : null, SLOTS = [['kb', 'Keyboard', 'keyboards'], ['kc', 'Keycaps', 'keycaps'], ['sw', 'Switches', 'switches']];
@@ -3079,12 +3123,12 @@ function pickBuild() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, ROW = 118;
   const cell = (slot, v) => { const [img, t] = pickFace(slot, v); return `<div class="rcell">${img ? `<img src="${img.startsWith('data:') ? img : esc(img)}" alt="" referrerpolicy="no-referrer">` : I[SLOTS.find(x => x[0] === slot)[2]]}<b>${esc(t || '—')}</b></div>`; };
   let d = document.getElementById('pickDlg'); if (!d) { d = document.createElement('div'); d.className = 'gdlg'; d.id = 'pickDlg'; document.body.appendChild(d);
-    d.onclick = e => { if (e.target === d || e.target.closest('[data-x]')) { d.remove(); return; } if (e.target.closest('#pickAgain')) spin(); const h = e.target.closest('[data-hold]'); if (h && !pickState.spinning) { const k = h.dataset.hold; pickState.lock[k] = !pickState.lock[k]; info(); } const a = e.target.closest('a[href]'); if (a) d.remove(); };
+    d.onclick = e => { if (e.target === d || e.target.closest('[data-x]')) { d.remove(); return; } if (e.target.closest('#pickAgain')) spin(); if (e.target.closest('#pickSave')) saveFutureBuild(e.target.closest('#pickSave')); const h = e.target.closest('[data-hold]'); if (h && !pickState.spinning) { const k = h.dataset.hold; pickState.lock[k] = !pickState.lock[k]; info(); } const a = e.target.closest('a[href]'); if (a) d.remove(); };
     d.onchange = e => { const c = e.target.closest('[data-lock]'); if (c) { pickState.lock[c.dataset.lock] = c.checked; info(); } }; }
   d.innerHTML = `<div class="card kv-card slotm" style="max-width:820px"><div class="sec-title"><h3>🎰 Pick my build</h3><button class="btn" data-x>✕</button></div>
     <p class="sub">Spin for a random board, keycaps that are not on a keyboard, and loose switches. Hold the ones you like and spin the rest.</p>
     <div class="slotbox">${SLOTS.map(([k, l]) => `<div class="slotcol" data-slot="${k}"><small>${l}</small><div class="reel"><div class="strip"></div><span class="heldtag">HELD</span></div><div class="pick"><div class="pbody"></div></div></div>`).join('')}</div>
-    <div class="btnrow" style="margin-top:14px;justify-content:center"><button class="btn primary slotgo" id="pickAgain">🎰 Spin</button></div></div>`;
+    <div class="btnrow" style="margin-top:14px;justify-content:center"><button class="btn primary slotgo" id="pickAgain">🎰 Spin</button><button class="btn" id="pickSave" type="button" disabled title="Keep this build in Future builds on your Dashboard">💾 Save this build</button></div></div>`;
   const info = () => SLOTS.forEach(([k]) => { const col = d.querySelector(`[data-slot="${k}"]`); if (!col) return; const v = pickState[k], [, t, sub, href] = pickFace(k, v), held = !!pickState.lock[k];
     col.classList.toggle('held', held); const need = keysNeeded(pickState.kb), warn = k === 'sw' && v && looseCount(v) < need ? `Only ${looseCount(v)} loose; this board needs about ${need}` : '';
     col.querySelector('.pbody').innerHTML = t ? `<a class="lnk" href="${href}"><b>${esc(t)}</b></a><span class="sub" style="margin:0">${esc(sub)}</span>${warn ? `<span style="color:var(--warn);font-size:12px">${esc(warn)}</span>` : ''}
@@ -3094,11 +3138,11 @@ function pickBuild() {
     if (!go.length) { toast('Everything is held. Release one to spin it.'); return; }
     go.forEach(k => { if (k !== 'sw') pickState[k] = rnd(pickCands(k)); }); if (go.includes('sw') || (go.includes('kb') && !L.sw)) pickState.sw = rnd(pickCands('sw'));
     if (go.includes('kb') && !go.includes('sw') && L.sw && pickState.sw && looseCount(pickState.sw) < keysNeeded(pickState.kb)) toast('The held switches may not be enough for this board');
-    pickState.spinning = true; const btn = d.querySelector('#pickAgain'); btn.disabled = true; let left = go.length;
+    pickState.spinning = true; const btn = d.querySelector('#pickAgain'), sv = d.querySelector('#pickSave'); btn.disabled = true; if (sv) { sv.disabled = true; sv.textContent = '💾 Save this build'; } let left = go.length;
     go.forEach((k, i) => { const col = d.querySelector(`[data-slot="${k}"]`), strip = col.querySelector('.strip'), pool = pickCands(k), filler = Array.from({ length: still ? 0 : 14 + i * 5 }, () => rnd(pool)), all = filler.concat([pickState[k]]);
       col.querySelector('.pbody').innerHTML = '<span class="sub" style="margin:0">…</span>'; col.classList.add('spin');
       strip.style.transition = 'none'; strip.style.transform = 'translateY(0)'; strip.innerHTML = all.map(v => cell(k, v)).join('');
-      const end = () => { col.classList.remove('spin'); if (--left === 0) { pickState.spinning = false; btn.disabled = false; info(); } };
+      const end = () => { col.classList.remove('spin'); if (--left === 0) { pickState.spinning = false; btn.disabled = false; if (sv) sv.disabled = !pickState.kb; info(); } };
       if (still) { end(); return; }
       void strip.offsetHeight; strip.style.transition = `transform ${1.1 + i * .55}s cubic-bezier(.15,.85,.25,1.02)`; strip.style.transform = `translateY(-${(all.length - 1) * ROW}px)`;
       strip.addEventListener('transitionend', end, { once: true }); });
@@ -3249,8 +3293,10 @@ const HELP = [
     s: ['Keyboard → Build timeline: switch, keycap and part changes are logged by themselves; add your own notes; remove lines you don\'t want.'], go: '#/keyboards' },
   { id: 'share', t: 'Share a picture of a build or a list', g: 'Keyboards', k: 'share image picture png build card instagram post grid',
     s: ['Keyboard → Share ▾ → "Share build card…": a 4:5 portrait picture (1080 × 1350) with the keyboard\'s photo, specs and colorway, and a tile with a picture of every installed switch lot, keycap kit and part (what you paid only if ticked). Pictures from websites that don\'t allow it show as a plain tile with the name.', 'Every list: More ▾ → Share as image: the cards on screen as one picture.'], go: '#/keyboards' },
-  { id: 'pick', t: 'Pick my build (slot machine)', g: 'Keyboards', k: 'pick my build random shuffle spin slot machine roulette hold reel suggest which keyboard today',
-    s: ['Dashboard → "🎰 Pick my build": three reels spin for a keyboard, a keycap kit that is not on a board, and switches with enough loose ones.', 'Press Hold under a reel to keep it, then Spin again for the rest. Hold all three and it tells you to release one.'], go: '#/dashboard' },
+  { id: 'pick', t: 'Pick my build (slot machine) and Future builds', g: 'Keyboards', k: 'pick my build random shuffle spin slot machine roulette hold reel suggest which keyboard today save future builds saved plan',
+    s: ['Dashboard → "🎰 Pick my build": three reels spin for a keyboard, a keycap kit that is not on a board, and switches with enough loose ones.', 'Press Hold under a reel to keep it, then Spin again for the rest. Hold all three and it tells you to release one.', 'Like what you see? Press 💾 Save this build when the reels stop. It goes to the Future builds widget on the Dashboard (all your devices), with links to the three items.', 'Future builds warns you when a saved kit has since gone on another board or the switches no longer have enough loose; ✕ removes a build you have made or no longer want.'], go: '#/dashboard' },
+  { id: 'dashcustom', t: 'Customize the Dashboard', g: 'Getting around', ctx: ['dashboard'], k: 'dashboard customize widgets move drag hide show size wide tall large full columns compact ultra compact title only big numbers preset layout phone computer budget spotlight favorites value over time gainers losers needs attention breakdown',
+    s: ['Dashboard → "⚙ Customize". Every block is a widget: drag it by ⠿ (or use ◀ ▶), untick Show to hide it (hidden ones stay faint until you press Done), and pick its size: Small, Wide, Tall, Large, Full width or Title only.', 'At the top: Columns (2–4 on a computer, 1–2 on a phone), Density (Comfortable; Compact hides the small print; Ultra-compact shows every widget as its title only) and Big numbers. Click a title-only widget to open it full width in place; ▴ Close folds it again.', 'Presets (Default, Compact, Big numbers, Ultra-compact) change the columns, density and sizes but keep your order and what is hidden. "💾 Save as my layout" keeps your own, and Presets → My layout brings it back. "Reset to default" undoes everything for this device.', 'Your computer and your phone each keep their own layout, saved to your account. "Show amounts" at the top un-blurs the money on every widget.', 'Widgets: Value over time (your valued items month by month against what you paid; hover or touch for the numbers), Gainers and losers ($ or %), Needs attention (no picture, price, retail price or receipt copy; a category opens its list showing just those — also in each list under Filter → Needs attention), Spending breakdown (by category and top sellers, for a period), Pinned favorites (items you starred), Monthly budget (set an amount; the bar shows this month), Spotlight (a different item each day; 🔀 Another) and Future builds (from Pick my build).'], go: '#/dashboard' },
 
   // ---------- Switches ----------
   { id: 'sounds', t: 'Record and compare switch sounds', g: 'Switches', ctx: ['switches', 'sounds'], k: 'sound test record recording audio typing compare listen play',
@@ -3500,6 +3546,182 @@ function latestHtml(kbs, sws, kcs) {
   if (!items.length) return '<p class="sub" style="margin:0">Nothing yet.</p>';
   return `<div class="recent">${items.map(([t, x]) => `<a href="#/${t}/${esc(x.id)}" style="--c:${SEC[t].color}"><span class="th">${x.coverThumb ? `<img src="${x.coverThumb}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">` : I[t]}</span><div><b>${esc(x.name)}</b><span>${esc(SEC[t].title)} · ${esc(fmtDate(t === 'keycaps' ? kitsOf(x).map(k => k.datePurchased || '').sort().pop() : x.datePurchased) || 'no date')}</span></div></a>`).join('')}</div>`;
 }
+/* ===================== v0.140.0 (Faraz Dec 6): a Dashboard you arrange =====================
+   Every block is a widget. ⚙ Customize: drag ⠿ (or ◀ ▶) to move a widget, untick Show to hide it, and pick its size (Small, Wide, Tall,
+   Large, Full width, Title only). 2–4 columns on a computer, 1–2 on a phone; Comfortable / Compact / Ultra-compact (every widget shows its
+   title only; click one and it opens full width in place); Big numbers; presets and "Save as my layout". The computer and the phone keep
+   their own layouts (settings dashCfg.desk / .phone, synced like the item-page layouts). The monthly budget and the chart range are shared.
+   New widgets: Value over time, Gainers and losers, Needs attention, Spending breakdown, Pinned favorites, Monthly budget, Spotlight, and
+   Future builds (saved from 🎰 Pick my build with 💾 Save this build; settings futureBuilds). */
+const DASH_W = [   // [id, title, default size, icon]
+  ['total', 'Total items', 's', 'boxes'], ['spent', 'Total spent', 's', 'wallet'], ['inuse', 'Boards in use', 's', 'pulse'], ['unalloc', 'Unallocated kits', 's', 'keycaps'], ['value', 'Market value', 's', 'value'], ['loose', 'Loose switches', 's', 'switches'],
+  ['budget', 'Monthly budget', 's', '🎯'], ['spotlight', 'Spotlight', 's', '🔦'], ['valuechart', 'Value over time', 'f', '📈'], ['gainers', 'Gainers and losers', 's', '↕'], ['attention', 'Needs attention', 's', '⚠'],
+  ['future', 'Future builds', 'f', '🎰'], ['favs', 'Pinned favorites', 'f', '★'], ['spend', 'Spending by category', 'f', '🧾'], ['breakdown', 'Spending breakdown', 'f', '📊'], ['use', 'In use and not in use', 'f', '🔌'],
+  ['add', 'Add to your vault', 'f', '➕'], ['recent', 'Recent items', 'f', '🕘'], ['status', 'Board status', 's', '🛠'], ['latest', 'Latest in your vault', 's', '🆕'], ['sizes', 'Keyboard sizes', 's', '📏'], ['mix', 'Inventory mix', 's', '🧩']];
+const DASH_SIZES = { s: 'Small', w: 'Wide', t: 'Tall', l: 'Large', f: 'Full width', title: 'Title only' };
+const DASH_DEN = { comfy: 'Comfortable', compact: 'Compact', ultra: 'Ultra-compact' };
+const DASH_PRESETS = { def: { t: 'Default' }, compact: { t: 'Compact', desk: { cols: 3, density: 'compact' }, phone: { cols: 2, density: 'compact' } },
+  big: { t: 'Big numbers', desk: { cols: 3, big: true }, phone: { cols: 1, big: true } }, ultra: { t: 'Ultra-compact', desk: { cols: 4, density: 'ultra' }, phone: { cols: 2, density: 'ultra' } } };
+let dashCfg = lsGet('kbc_dash') || {}, dashAt = Number(lsGet('kbc_dash_at')) || 0, dashEdit = false, dashOpenW = new Set(), spotOff = 0, dashBudgetEdit = false, dashVC = null;
+let futureBuilds = lsGet('kbc_future') || [], futureAt = Number(lsGet('kbc_future_at')) || 0;
+const dashDev = () => document.documentElement.classList.contains('phonelay') || window.innerWidth <= 700 ? 'phone' : 'desk';
+const dashDef = id => (DASH_W.find(w => w[0] === id) || [])[2] || 's';
+function dashLay(dev = dashDev()) {
+  const c = dashCfg[dev] && typeof dashCfg[dev] === 'object' ? dashCfg[dev] : {}, ids = DASH_W.map(w => w[0]), colsOk = dev === 'phone' ? [1, 2] : [2, 3, 4];
+  const order = (Array.isArray(c.order) ? c.order : []).filter(id => ids.includes(id)); ids.forEach(id => { if (!order.includes(id)) order.push(id); });
+  return { order, hidden: Array.isArray(c.hidden) ? c.hidden.filter(id => ids.includes(id)) : [], sizes: Object.assign({}, c.sizes || {}),
+    cols: colsOk.includes(Number(c.cols)) ? Number(c.cols) : colsOk[0], density: DASH_DEN[c.density] ? c.density : 'comfy', big: !!c.big };
+}
+function dashSet(fn) { const dev = dashDev(), l = dashLay(dev); fn(l); dashCfg = Object.assign({}, dashCfg, { [dev]: { order: l.order, hidden: l.hidden, sizes: l.sizes, cols: l.cols, density: l.density, big: l.big } }); saveDash(); }
+function saveDash() { dashAt = Date.now(); lsSet('kbc_dash', dashCfg); lsSet('kbc_dash_at', dashAt);
+  if (db && !isFile) { const d = { dashCfg, dashAt }; settingsRef().update(d).catch(() => settingsRef().set(d, { merge: true })).catch(() => {}); } }
+function saveFuture() { futureAt = Date.now(); lsSet('kbc_future', futureBuilds); lsSet('kbc_future_at', futureAt);
+  if (db && !isFile) { const d = { futureBuilds, futureAt }; settingsRef().update(d).catch(() => settingsRef().set(d, { merge: true })).catch(() => {}); } }
+function dashRemote(d) {   // another device changed the dashboard or saved a build
+  if (!d) return; let re = false;
+  if (d.dashCfg && Number(d.dashAt) > dashAt) { dashCfg = d.dashCfg; dashAt = Number(d.dashAt); lsSet('kbc_dash', dashCfg); lsSet('kbc_dash_at', dashAt); re = true; }
+  if (Array.isArray(d.futureBuilds) && Number(d.futureAt) > futureAt) { futureBuilds = d.futureBuilds; futureAt = Number(d.futureAt); lsSet('kbc_future', futureBuilds); lsSet('kbc_future_at', futureAt); re = true; }
+  if (re && !dashEdit && !(document.activeElement && document.activeElement.id === 'budgetIn')) dashRedraw();
+}
+function dashRedraw() { const g = document.getElementById('dashGrid'), view = document.getElementById('view'); if (!g || !view) return; const y = window.scrollY; view.innerHTML = dashboardHtml(); wireDashboard(); window.scrollTo(0, y); }
+function dashSpan(sz, cols) { return { s: [1, 1], w: [Math.min(2, cols), 1], t: [1, 2], l: [Math.min(2, cols), 2], f: [cols, 1], title: [1, 1] }[sz] || [1, 1]; }
+const dashIc = w => I[w[3]] || `<span aria-hidden="true">${w[3]}</span>`;
+const kindOf = t => { const v = (SEC[t] && (SEC[t].singular || SEC[t].title)) || t; return v.charAt(0).toUpperCase() + v.slice(1); };
+const dashAmt = v => `<span class="${spendHidden ? 'blur' : ''}">${money(v)}</span>`;
+const dashAllPurchases = () => allKeyboards().concat(savedSwitches, savedKeycaps.flatMap(kitsOf), ...PART_IDS.map(t => savedParts[t])).flatMap(purchasesOf);
+const shortMoney = v => { const a = Math.abs(v); return (v < 0 ? '−$' : '$') + (a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e4 ? Math.round(a / 1e3) + 'k' : a >= 1e3 ? (a / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : Math.round(a)); };
+const monthAx = ym => { const [y, m] = ym.split('-').map(Number); return new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'short' }) + ' ’' + String(y).slice(2); };
+const monthLbl = ym => { const [y, m] = ym.split('-').map(Number); return new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); };
+
+/* ---- Needs attention (also list filters: Filter → Needs attention) ---- */
+const NEED = { pic: ['📷', 'No picture', (t, x) => !coverSrcOf(t, x)], price: ['💲', 'No price paid', (t, x) => !(paidFor(t, x) > 0) && !/gift|free|trade/i.test([].concat(x.acquisition || []).map(a => typeof a === 'string' ? a : a && (a.type || a.how || '')).join(' '))],
+  retail: ['🏷', 'No retail price', (t, x) => retailForValue(t, x).v == null], receipt: ['🧾', 'No receipt copy', (t, x, rk) => !rk.has(t + ':' + x.id)] };
+const needKeys = () => new Set(savedReceipts.flatMap(r => r.refKeys || []));
+function needPred(k) { const f = NEED[k] && NEED[k][2]; if (!f) return null; const rk = k === 'receipt' ? needKeys() : null; return t => x => !x.isSample && f(t, x, rk); }
+function needHtml() {
+  const rows = Object.entries(NEED).map(([k, [ic, lbl]]) => { const p = needPred(k), per = LIST_TYPES.map(t => [t, itemsOfType(t).filter(p(t)).length]).filter(q => q[1]); return { k, ic, lbl, n: per.reduce((a, q) => a + q[1], 0), per }; });
+  return `<div class="card" id="needCard"><h3>⚠ Needs attention</h3><p class="sub">Items missing a detail. Open a line to see where; a category opens its list showing just those.</p>
+    ${rows.map(r => r.n ? `<details class="need" data-need="${r.k}"><summary><span>${r.ic} ${esc(r.lbl)}</span><b>${r.n}</b></summary><div class="chips">${r.per.map(([t, n]) => `<button type="button" class="chip needgo" data-needgo="${t}|${r.k}">${esc(SEC[t].title)} · ${n} ›</button>`).join('')}</div></details>`
+      : `<div class="need" data-need="${r.k}"><div class="nrow"><span>${r.ic} ${esc(r.lbl)}</span><span>✓ none</span></div></div>`).join('')}
+    ${typeof rcptLoaded !== 'undefined' && !rcptLoaded && db && !isFile ? '<p class="sub" style="margin:6px 0 0">Receipt copies are still loading.</p>' : ''}</div>`;
+}
+/* ---- Value over time: market value vs price paid, month by month (before an item's first value, its price paid counts) ---- */
+function valueSeries(rng) {
+  const rows = VALUE_TYPES.flatMap(t => itemsOfType(t).filter(x => !x.isSample && valuesOf(x).length).map(x => { const vs = valuesOf(x).filter(v => v.date);
+    const d0 = (t === 'keycaps' ? kitsOf(x).map(k => k.datePurchased || '').filter(Boolean).sort()[0] : x.datePurchased) || (vs[0] && vs[0].date) || ''; return { p: paidFor(t, x), d0, vs }; })).filter(r => r.d0);
+  if (!rows.length) return null;
+  const now = todayIso().slice(0, 7), ym = d => d.slice(0, 7), step = m => { let [y, mo] = m.split('-').map(Number); mo++; if (mo > 12) { mo = 1; y++; } return y + '-' + String(mo).padStart(2, '0'); };
+  let start = rows.map(r => ym(r.d0)).sort()[0]; const back = { '1y': 12, '2y': 24, '5y': 60 }[rng];
+  if (back) { const d = new Date(); d.setMonth(d.getMonth() - back + 1); const lim = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); if (start < lim) start = lim; }
+  if (start > now) start = now; const m = []; for (let c = start; c <= now && m.length < 400; c = step(c)) m.push(c);
+  if (m.length < 2) { const d = new Date(); d.setMonth(d.getMonth() - 1); m.unshift(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')); }
+  const paid = [], val = [];
+  m.forEach(c => { const end = c + '-31'; let p = 0, v = 0; rows.forEach(r => { if (r.d0 > end) return; p += r.p; let last = null; r.vs.forEach(x => { if (x.date <= end) last = x; }); v += last ? Number(last.value) || 0 : r.p; }); paid.push(p); val.push(v); });
+  return { m, paid, val, n: rows.length };
+}
+function valueChartHtml() {
+  const rng = ['1y', '2y', '5y', 'all'].includes(dashCfg.vrange) ? dashCfg.vrange : '2y', S = valueSeries(rng); dashVC = S;
+  const head = `<div class="sec-title"><h3>📈 Value over time</h3><div class="seg" role="group" aria-label="Range">${[['1y', '1Y'], ['2y', '2Y'], ['5y', '5Y'], ['all', 'All']].map(([v, t]) => `<button type="button" data-vrange="${v}" class="${v === rng ? 'on' : ''}">${t}</button>`).join('')}</div></div>`;
+  if (!S) return `<div class="card" id="vcCard">${head}<p class="sub">Add market values on item pages (the Market value card) and this chart shows how your collection's value and what you paid add up month by month.</p></div>`;
+  const all = S.val.concat(S.paid), mx = Math.max(1, ...all), raw = mx / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), stp = [1, 2, 2.5, 5, 10].find(k => k * mag >= raw) * mag, top = Math.ceil(mx * 1.04 / stp) * stp;
+  const n = S.m.length, X = i => i / (n - 1) * 1000, Y = v => 300 - v / top * 300, path = a => a.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+  const ticks = []; for (let v = 0; v <= top + 1e-9; v += stp) ticks.push(v);
+  const xi = [...new Set(Array.from({ length: Math.min(6, n) }, (_, k) => Math.round(k * (n - 1) / Math.max(1, Math.min(6, n) - 1))))];
+  const lv = S.val[n - 1], lp = S.paid[n - 1], pctY = v => (Y(v) / 300 * 100).toFixed(2) + '%', hb = spendHidden ? ' blur' : '';
+  let ey = [pctY(lv), pctY(lp)]; if (Math.abs(Y(lv) - Y(lp)) < 36) { const up = lv >= lp; ey = up ? [`calc(${pctY(lv)} - 9px)`, `calc(${pctY(lp)} + 9px)`] : [`calc(${pctY(lv)} + 9px)`, `calc(${pctY(lp)} - 9px)`]; }
+  return `<div class="card" id="vcCard">${head}
+    <p class="sub" style="margin:2px 0 0">${S.n} valued item${S.n === 1 ? '' : 's'} · now ${dashAmt(lv)} against ${dashAmt(lp)} paid · <span class="${hb.trim()}">${deltaHtml(lp, lv)}</span></p>
+    <div class="chlegend" style="margin:8px 0 0"><span><span class="vc-key"></span>Market value</span><span><span class="vc-key p"></span>Price paid</span></div>
+    <div class="vchart"><div class="vc-wrap"><div class="vc-y${hb}">${ticks.map(v => `<span style="top:${pctY(v)}">${shortMoney(v)}</span>`).join('')}</div>
+      <div class="vc-plot" role="img" aria-label="Line chart: market value and price paid by month, ${esc(monthLbl(S.m[0]))} to ${esc(monthLbl(S.m[n - 1]))}">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">${ticks.map(v => `<line x1="0" x2="1000" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('')}
+          <path d="${path(S.val)} L1000 300 L0 300 Z" fill="var(--ch1)" opacity=".10"/>
+          <path d="${path(S.paid)}" fill="none" stroke="var(--ch2)" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+          <path d="${path(S.val)}" fill="none" stroke="var(--ch1)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+        <div class="vc-line"></div><span class="vc-dot" style="background:var(--ch1)"></span><span class="vc-dot p" style="background:var(--ch2)"></span><div class="vc-tip"></div></div>
+      <div class="vc-end${hb}"><span style="top:${ey[0]};color:var(--text)">${shortMoney(lv)}</span><span class="p" style="top:${ey[1]}">${shortMoney(lp)}</span></div></div>
+    <div class="vc-x">${xi.map(i => `<span style="left:${(i / (n - 1) * 100).toFixed(2)}%">${esc(monthAx(S.m[i]))}</span>`).join('')}</div></div>
+    <p class="sub dw-desc" style="margin:8px 0 0">Each month: the latest value of every valued item you had by then (its price paid until its first value), and what you paid for them. A keycap set counts from its first kit's date.</p></div>`;
+}
+function vcHover(e) {
+  const p = document.querySelector('#dashGrid .vc-plot'); if (!p || !dashVC) return; const line = p.querySelector('.vc-line'), tip = p.querySelector('.vc-tip'), dots = p.querySelectorAll('.vc-dot');
+  if (!e) { [line, tip, ...dots].forEach(el => { el.style.display = 'none'; }); return; }
+  const r = p.getBoundingClientRect(), n = dashVC.m.length, i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1)))), x = i / (n - 1) * 100;
+  const mx = Math.max(1, ...dashVC.val, ...dashVC.paid), raw = mx / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), stp = [1, 2, 2.5, 5, 10].find(k => k * mag >= raw) * mag, top = Math.ceil(mx * 1.04 / stp) * stp;
+  line.style.display = 'block'; line.style.left = x + '%';
+  [[dots[0], dashVC.val[i]], [dots[1], dashVC.paid[i]]].forEach(([d, v]) => { d.style.display = 'block'; d.style.left = x + '%'; d.style.top = (100 - v / top * 100) + '%'; });
+  tip.innerHTML = `<b>${esc(monthLbl(dashVC.m[i]))}</b><br><span class="vc-key"></span>Market value ${dashAmt(dashVC.val[i])}<br><span class="vc-key p"></span>Price paid ${dashAmt(dashVC.paid[i])}<br><span class="${spendHidden ? 'blur' : ''}">${deltaHtml(dashVC.paid[i], dashVC.val[i])}</span>`;
+  tip.style.display = 'block'; if (x > 55) { tip.style.left = ''; tip.style.right = (100 - x) + '%'; tip.style.marginRight = '10px'; tip.style.marginLeft = ''; } else { tip.style.right = ''; tip.style.left = x + '%'; tip.style.marginLeft = '10px'; tip.style.marginRight = ''; }
+}
+/* ---- other new widgets ---- */
+function gainersHtml() {
+  const by = dashCfg.glBy === 'pct' ? 'pct' : 'usd', r = VALUE_TYPES.flatMap(t => itemsOfType(t).filter(x => !x.isSample && currentValue(x)).map(x => { const p = paidFor(t, x), v = Number(currentValue(x).value) || 0; return { t, x, p, v, d: v - p, q: p ? (v - p) / p : 0 }; })).filter(o => o.p > 0);
+  const key = o => by === 'pct' ? o.q : o.d, up = r.filter(o => o.d > 0.005).sort((a, b) => key(b) - key(a)).slice(0, 4), dn = r.filter(o => o.d < -0.005).sort((a, b) => key(a) - key(b)).slice(0, 4);
+  const row = o => `<a class="gl-row" href="#/${o.t}/${esc(o.x.id)}"><span class="gl-n"><b>${esc(o.x.name)}</b><span class="sub">${esc(kindOf(o.t))} · paid ${dashAmt(o.p)}</span></span><span class="gl-d${spendHidden ? ' blur' : ''}">${deltaHtml(o.p, o.v)}</span></a>`;
+  return `<div class="card" id="glCard"><div class="sec-title"><h3>↕ Gainers and losers</h3><div class="seg" role="group" aria-label="Rank by"><button type="button" data-glby="usd" class="${by === 'usd' ? 'on' : ''}">$</button><button type="button" data-glby="pct" class="${by === 'pct' ? 'on' : ''}">%</button></div></div>
+    ${r.length ? `<div class="gl-h">▲ Gained the most</div>${up.length ? up.map(row).join('') : '<p class="sub" style="margin:0">None above what you paid yet.</p>'}<div class="gl-h">▼ Lost the most</div>${dn.length ? dn.map(row).join('') : '<p class="sub" style="margin:0">Nothing below what you paid.</p>'}`
+      : '<p class="sub">Add market values on item pages and the items that gained or lost the most against what you paid show here.</p>'}</div>`;
+}
+function budgetHtml() {
+  const b = Number(dashCfg.budget) || 0, now = new Date(), ym = todayIso().slice(0, 7), lm = (() => { const d = new Date(now.getFullYear(), now.getMonth() - 1, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); })();
+  const P = dashAllPurchases(), spent = P.filter(k => (k.datePurchased || '').slice(0, 7) === ym).reduce((a, k) => a + kbTotal1(k), 0), last = P.filter(k => (k.datePurchased || '').slice(0, 7) === lm).reduce((a, k) => a + kbTotal1(k), 0);
+  const left = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate(), frac = b ? spent / b : 0, st = frac > 1 ? 'over' : frac >= .85 ? 'near' : 'ok';
+  const form = `<div class="btnrow" style="margin-top:8px"><input class="input" id="budgetIn" type="number" min="0" step="1" inputmode="decimal" placeholder="Amount (USD)" aria-label="Monthly budget in USD" value="${b || ''}" style="max-width:150px"><button class="btn primary" type="button" data-budgetset>Set</button>${b ? '<button class="btn" type="button" data-budgetset="clear">Remove budget</button><button class="btn" type="button" data-budgetset="cancel">Cancel</button>' : ''}</div>`;
+  return `<div class="card" id="budgetCard"><div class="sec-title"><h3>🎯 Monthly budget</h3>${b && !dashBudgetEdit ? '<button class="lnkbtn" type="button" data-budgetedit>Change</button>' : ''}</div>
+    ${!b || dashBudgetEdit ? `<p class="sub">How much you plan to spend on the hobby each month. It is the same on all your devices.</p>${form}` : `
+    <div class="big-n${spendHidden ? ' blur' : ''}">${money(spent)}</div><div class="sub" style="margin:0">spent in ${esc(now.toLocaleDateString('en-US', { month: 'long' }))} of ${dashAmt(b)}</div>
+    <div class="meter" role="meter" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(frac * 100)}"><i class="${st}" style="width:${Math.min(100, frac * 100).toFixed(1)}%"></i></div>
+    <div class="sub" style="margin:0">${st === 'over' ? `⚠ Over by ${dashAmt(spent - b)}` : `${st === 'near' ? '⚠ Nearly there · ' : '✓ On track · '}${dashAmt(b - spent)} left · ${left} day${left === 1 ? '' : 's'} to go`}${last ? ` · last month ${dashAmt(last)}` : ''}</div>`}</div>`;
+}
+function spotlightHtml() {
+  const pool = LIST_TYPES.flatMap(t => itemsOfType(t).filter(x => !x.isSample && x.id && coverSrcOf(t, x)).map(x => ({ t, x })));
+  if (!pool.length) return '<div class="card" id="spotCard"><h3>🔦 Spotlight</h3><p class="sub">Add pictures to your items and one of them is featured here each day.</p></div>';
+  let h = 0; for (const c of todayIso()) h = (h * 31 + c.charCodeAt(0)) >>> 0; const { t, x } = pool[(h + spotOff) % pool.length];
+  const src = cardPicOf(t, x) || coverSrcOf(t, x), since = t === 'keycaps' ? kitsOf(x).map(k => k.datePurchased || '').filter(Boolean).sort()[0] : x.datePurchased, cv = currentValue(x), paid = paidFor(t, x);
+  return `<div class="card" id="spotCard"><div class="sec-title"><h3>🔦 Spotlight</h3><button class="lnkbtn" type="button" data-spotnext title="Show another item">🔀 Another</button></div>
+    <div class="spot"><a class="sph" href="#/${t}/${esc(x.id)}"><img src="${src.startsWith('data:') ? src : esc(src)}" alt="${esc(x.name)}" referrerpolicy="no-referrer" loading="lazy"></a>
+      <div class="sinfo"><span class="sub" style="margin:0">${esc(kindOf(t))}${x.brand || x.manufacturer ? ' · ' + esc(x.brand || x.manufacturer) : ''}</span><b>${esc(x.name)}</b>
+        ${since ? `<span class="sub" style="margin:0">In your vault since ${esc(fmtDate(since))}</span>` : ''}${paid > 0 ? `<span class="sub" style="margin:0">Paid ${dashAmt(paid)}${cv ? ` · worth ${dashAmt(cv.value)}` : ''}</span>` : ''}
+        <a class="lnk" href="#/${t}/${esc(x.id)}">Open it ›</a></div></div></div>`;
+}
+function favsHtml() {
+  const L = LIST_TYPES.flatMap(t => itemsOfType(t).filter(x => x.id && (t === 'keyboards' ? isFav(x) : !!x.isFavorite)).map(x => ({ t, x })));
+  return `<div class="card" id="favCard"><div class="sec-title"><h3>★ Pinned favorites</h3><span class="sub" style="margin:0">${L.length ? `${L.length} starred` : ''}</span></div>
+    ${L.length ? `<div class="favstrip">${L.map(({ t, x }) => { const src = cardPicOf(t, x) || coverSrcOf(t, x); return `<a class="favc" href="#/${t}/${esc(x.id)}"><span class="fph">${src ? `<img src="${src.startsWith('data:') ? src : esc(src)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : I[t] || ''}</span><b>${esc(x.name)}</b><span>${esc(kindOf(t))}</span></a>`; }).join('')}</div>`
+      : '<p class="sub">Star ★ items (in a list, on a card, or Select → Favorite) and they are pinned here.</p>'}</div>`;
+}
+function breakdownHtml() {
+  const rows = spendRows(spendPeriod).filter(r => r.total > 0.004), tot = rows.reduce((a, r) => a + r.total, 0), mx = Math.max(1, ...rows.map(r => r.total));
+  const sel = new Map(); dashAllPurchases().filter(k => inPeriod(k, spendPeriod)).forEach(k => { const nm = String(k.purchasedFrom || '').trim(); if (!nm) return; const key = nm.toLowerCase().replace(/\s+/g, ' '), e = sel.get(key) || { nm, v: 0, n: 0 }; e.v += kbTotal1(k); e.n++; sel.set(key, e); });
+  const top = [...sel.values()].filter(e => e.v > 0).sort((a, b) => b.v - a.v).slice(0, 6), smx = Math.max(1, ...top.map(e => e.v));
+  const bar = (lbl, v, m, c, extra = '') => `<div class="bar" style="--c:${c}"><span title="${esc(lbl)}">${esc(lbl)}</span><span class="track"><span class="fill" style="width:${(v / m * 100).toFixed(1)}%"></span></span><span class="n">${dashAmt(v)}${extra}</span></div>`;
+  return `<div class="card" id="bdCard"><div class="sec-title"><h3>📊 Spending breakdown</h3><select class="select" data-spendp aria-label="Period">${Object.entries(PERIODS).map(([v, t]) => `<option value="${v}"${v === spendPeriod ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+    ${rows.length ? `<div class="bd-cols"><div><div class="gl-h">By category · ${dashAmt(tot)}</div><div class="bars">${rows.sort((a, b) => b.total - a.total).map(r => bar(`${r.sec.title} · ${(r.total / (tot || 1) * 100).toFixed(0)}%`, r.total, mx, r.sec.color)).join('')}</div></div>
+      <div><div class="gl-h">Top sellers</div>${top.length ? `<div class="bars">${top.map(e => bar(`${e.nm} (${e.n})`, e.v, smx, 'var(--ch1)')).join('')}</div>` : '<p class="sub" style="margin:0">No seller recorded on these purchases.</p>'}</div></div>`
+      : `<p class="sub">Nothing bought in ${esc(PERIODS[spendPeriod].toLowerCase())}.</p>`}
+    <p class="sub dw-desc" style="margin:8px 0 0">Totals include tax and shipping, less discounts. The number after a seller is how many purchases.</p></div>`;
+}
+function futureRowHtml(b) {
+  const kb = savedKeyboards.find(x => x.id === b.kb), st = savedKeycaps.find(x => x.id === b.kcs), kit = st && kitsOf(st).find(k => k.id === b.kck), sw = savedSwitches.find(x => x.id === b.sw), nm = b.n || [];
+  const part = (slot, v, i, t) => { if (!v) return `<span class="fb-p"><span class="th">${I[t]}</span><span><b>${esc(nm[i] || '—')}</b><small>${nm[i] ? 'No longer in your vault' : 'None picked'}</small></span></span>`;
+    const [img, title, sub, href] = pickFace(slot, v); return `<a class="fb-p" href="${href}"><span class="th">${img ? `<img src="${img.startsWith('data:') ? img : esc(img)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : I[t]}</span><span><b>${esc(title)}</b><small>${esc(sub)}</small></span></a>`; };
+  const warn = []; if (kit && kit.installedOn && kit.installedOn !== b.kb) { const on = savedKeyboards.find(k => k.id === kit.installedOn); warn.push(`Keycaps are now on ${on ? on.name : 'another board'}`); }
+  if (sw && kb && (looseCount(sw) || 0) < keysNeeded(kb)) warn.push(`Only ${looseCount(sw) || 0} switches loose`);
+  return `<div class="fb" data-fb="${esc(b.id)}"><div class="fb-parts">${part('kb', kb, 0, 'keyboards')}${part('kc', st ? { s: st, k: kit || { name: '' } } : null, 1, 'keycaps')}${part('sw', sw, 2, 'switches')}</div>
+    <div class="fb-meta"><span class="sub" style="margin:0">Saved ${esc(fmtDate(b.at))}</span>${warn.map(w => `<span class="fb-warn">⚠ ${esc(w)}</span>`).join('')}<button class="btn" type="button" data-fbdel="${esc(b.id)}" aria-label="Remove this saved build" title="Remove">✕</button></div></div>`;
+}
+function futureHtml() {
+  return `<div class="card" id="futureCard"><div class="sec-title"><h3>🎰 Future builds</h3><button class="btn" type="button" onclick="pickBuild()">🎰 Pick my build</button></div>
+    ${futureBuilds.length ? `<div class="fbl">${futureBuilds.slice().reverse().map(futureRowHtml).join('')}</div>` : '<p class="sub">Spin 🎰 Pick my build, then press 💾 Save this build. Your saved builds wait here until you build them.</p>'}</div>`;
+}
+function saveFutureBuild(btn) {
+  const { kb, kc, sw } = pickState; if (pickState.spinning || !kb) return;
+  if (futureBuilds.some(b => b.kb === kb.id && (b.kck || '') === (kc ? kc.k.id || '' : '') && (b.kcs || '') === (kc ? kc.s.id : '') && (b.sw || '') === (sw ? sw.id : ''))) { toast('This build is already saved'); return; }
+  const b = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: todayIso(), kb: kb.id, kcs: kc ? kc.s.id : '', kck: kc ? kc.k.id || '' : '', sw: sw ? sw.id : '',
+    n: [kb.name || '', kc ? [kc.s.name, kc.k.name].filter(Boolean).join(' · ') : '', sw ? [sw.manufacturer, sw.name].filter(Boolean).join(' ') : ''] };
+  futureBuilds = futureBuilds.concat([b]).slice(-60); saveFuture(); if (btn) { btn.disabled = true; btn.textContent = '✓ Saved'; } toast('Saved to Future builds on your Dashboard'); dashRedraw();
+}
+
 function dashboardHtml() {
   const kbs = allKeyboards(), sws = savedSwitches, kcs = savedKeycaps, pts = PART_IDS.flatMap(t => savedParts[t].map(x => Object.assign({ _t: t }, x)));
   const sizes = {}; kbs.forEach(k => { sizes[k.size || 'Unknown'] = (sizes[k.size || 'Unknown'] || 0) + 1; });
@@ -3508,50 +3730,124 @@ function dashboardHtml() {
     .sort((a, b) => sortDate(b).localeCompare(sortDate(a))).slice(0, 5);
   const mix = SECTIONS.filter(s => s.singular).map(s => ({ s, n: s.id === 'keyboards' ? kbs.length : s.id === 'switches' ? sws.length : s.id === 'keycaps' ? kcs.length : savedParts[s.id] ? savedParts[s.id].length : 0 }));
   const total = mix.reduce((a, m) => a + m.n, 0) || 1;
-  const comingTile = (title, icon, color, when) => `<div class="card tile" style="--c:${color}"><span class="ic">${icon}</span><div><div class="lbl">${title}</div><div class="big" style="color:var(--text-3)">—</div><div class="hint">Coming in ${when}</div></div></div>`;
-  return `
-  <div class="pagehead"><div><h1>Dashboard</h1><p>Your keyboard collection at a glance.</p></div><div class="tools"><button class="btn" id="btnPickBuild" type="button" onclick="pickBuild()">🎰 Pick my build</button></div></div>
-  ${activeSamples().length ? '<div class="note">Includes the 5 sample keyboards from your v18 workbook (marked "Sample"). They go away when you import your Excel list (Import page).</div>' : ''}
-  <div class="dash-grid">
-    <a class="card tile" href="#/keyboards" style="--c:var(--kb)" title="Keyboards and switches"><span class="ic">${I.boxes}</span><div><div class="lbl">Total items</div><div class="big">${kbs.length + sws.length + kcs.length + pts.length}</div><div class="hint">${kbs.length} keyboards · ${sws.length} switch entries · ${kcs.length} keycap set${kcs.length === 1 ? '' : 's'}${PART_IDS.map(t => ` · ${savedParts[t].length} ${savedParts[t].length === 1 ? PART_TYPES[t].singular : t === 'pcbs' ? 'PCBs' : PART_TYPES[t].title.toLowerCase()}`).join('')}</div></div></a>
-    <div class="card tile" style="--c:var(--kc)"><span class="ic">${I.wallet}</span><div><div class="lbl">Total spent</div>
+  const W = {
+    total: () => `<a class="card tile" href="#/keyboards" style="--c:var(--kb)" title="Keyboards and switches"><span class="ic">${I.boxes}</span><div><div class="lbl">Total items</div><div class="big">${kbs.length + sws.length + kcs.length + pts.length}</div><div class="hint">${kbs.length} keyboards · ${sws.length} switch entries · ${kcs.length} keycap set${kcs.length === 1 ? '' : 's'}${PART_IDS.map(t => ` · ${savedParts[t].length} ${savedParts[t].length === 1 ? PART_TYPES[t].singular : t === 'pcbs' ? 'PCBs' : PART_TYPES[t].title.toLowerCase()}`).join('')}</div></div></a>`,
+    spent: () => `<div class="card tile" style="--c:var(--kc)"><span class="ic">${I.wallet}</span><div><div class="lbl">Total spent</div>
       <div class="big ${spendHidden ? 'blur' : ''}" id="spendAmt">${money(spendFor(spendPeriod))}</div>
       <select class="select" id="spendPeriod" aria-label="Spend period">${Object.entries(PERIODS).map(([v, t]) => `<option value="${v}"${v === spendPeriod ? ' selected' : ''}>${t}</option>`).join('')}</select>
       <div class="hint" style="margin-top:6px">${spendHidden ? 'Amount hidden.' : 'Price + tax + shipping − discounts.'}</div></div>
-      <button class="btn eye" id="spendEye" aria-label="${spendHidden ? 'Show' : 'Hide'} amount">${I.eye}</button></div>
-    <a class="card tile" href="#/keyboards" style="--c:#34d399"><span class="ic">${I.pulse}</span><div><div class="lbl">Boards in use</div><div class="big">${kbs.filter(k => switchesOn(k.id).length || kitsOn(k.id).length || partsOn(k.id).length).length}</div><div class="hint ${kbs.some(k => switchesOn(k.id).length || kitsOn(k.id).length || partsOn(k.id).length) ? 'good' : ''}">With switches, keycaps or parts installed${kbs.length ? ` · of ${kbs.length}` : ''}</div></div></a>
-    <a class="card tile" href="#/keycaps" style="--c:var(--kc)"><span class="ic">${I.keycaps}</span><div><div class="lbl">Unallocated kits</div><div class="big">${unallocatedKits().length}</div><div class="hint">Not installed on a board${kcs.length ? ` · of ${kcs.reduce((n, s) => n + kitsOf(s).length, 0)} kits` : ''}</div></div></a>
-    ${(() => { const r = VALUE_TYPES.flatMap(t => itemsOfType(t).filter(x => !x.isSample && currentValue(x)).map(x => ({ p: paidFor(t, x), v: currentValue(x).value })));
+      <button class="btn eye" id="spendEye" aria-label="${spendHidden ? 'Show' : 'Hide'} amount">${I.eye}</button></div>`,
+    inuse: () => `<a class="card tile" href="#/keyboards" style="--c:#34d399"><span class="ic">${I.pulse}</span><div><div class="lbl">Boards in use</div><div class="big">${kbs.filter(k => switchesOn(k.id).length || kitsOn(k.id).length || partsOn(k.id).length).length}</div><div class="hint ${kbs.some(k => switchesOn(k.id).length || kitsOn(k.id).length || partsOn(k.id).length) ? 'good' : ''}">With switches, keycaps or parts installed${kbs.length ? ` · of ${kbs.length}` : ''}</div></div></a>`,
+    unalloc: () => `<a class="card tile" href="#/keycaps" style="--c:var(--kc)"><span class="ic">${I.keycaps}</span><div><div class="lbl">Unallocated kits</div><div class="big">${unallocatedKits().length}</div><div class="hint">Not installed on a board${kcs.length ? ` · of ${kcs.reduce((n, s) => n + kitsOf(s).length, 0)} kits` : ''}</div></div></a>`,
+    value: () => { const r = VALUE_TYPES.flatMap(t => itemsOfType(t).filter(x => !x.isSample && currentValue(x)).map(x => ({ p: paidFor(t, x), v: currentValue(x).value })));
       const p = r.reduce((s, x) => s + x.p, 0), v = r.reduce((s, x) => s + x.v, 0);
-      return `<a class="card tile" href="#/value" style="--c:#34d399"><span class="ic">${I.value}</span><div><div class="lbl">Market value</div><div class="big ${spendHidden ? 'blur' : ''}">${r.length ? money(v) : '—'}</div><div class="hint">${r.length ? `${deltaHtml(p, v)} on ${r.length} valued item${r.length === 1 ? '' : 's'}` : 'Add values on item pages'}</div></div></a>`; })()}
-    <a class="card tile" href="#/switches" style="--c:var(--sw)"><span class="ic">${I.switches}</span><div><div class="lbl">Loose switches</div><div class="big">${sws.reduce((s, w) => s + (looseCount(w) || 0), 0).toLocaleString()}</div><div class="hint">Not installed on a board${sws.some(w => w.totalCount == null) ? ` · ${sws.filter(w => w.totalCount == null).length} entries have no count` : ''}</div></div></a>
-  </div>
-  ${spendCardHtml()}
-  ${useCardHtml()}
-  <div class="card" style="margin-top:16px"><h3>Add to your vault</h3><p class="sub">Save a new item. You can fill in the details later.</p>
+      return `<a class="card tile" href="#/value" style="--c:#34d399"><span class="ic">${I.value}</span><div><div class="lbl">Market value</div><div class="big ${spendHidden ? 'blur' : ''}">${r.length ? money(v) : '—'}</div><div class="hint">${r.length ? `${deltaHtml(p, v)} on ${r.length} valued item${r.length === 1 ? '' : 's'}` : 'Add values on item pages'}</div></div></a>`; },
+    loose: () => `<a class="card tile" href="#/switches" style="--c:var(--sw)"><span class="ic">${I.switches}</span><div><div class="lbl">Loose switches</div><div class="big">${sws.reduce((s, w) => s + (looseCount(w) || 0), 0).toLocaleString()}</div><div class="hint">Not installed on a board${sws.some(w => w.totalCount == null) ? ` · ${sws.filter(w => w.totalCount == null).length} entries have no count` : ''}</div></div></a>`,
+    budget: budgetHtml, spotlight: spotlightHtml, valuechart: valueChartHtml, gainers: gainersHtml, attention: needHtml, future: futureHtml, favs: favsHtml, breakdown: breakdownHtml,
+    spend: spendCardHtml, use: useCardHtml,
+    add: () => `<div class="card"><h3>Add to your vault</h3><p class="sub">Save a new item. You can fill in the details later.</p>
     <div class="addrow">${SECTIONS.filter(s => s.singular).map(s => s.id === 'keyboards'
       ? `<a class="btn" style="--c:${s.color}" href="#/keyboards/new">${I[s.id]}Add keyboard</a>`
       : s.id === 'switches' ? `<a class="btn" style="--c:${s.color}" href="#/switches/new">${I[s.id]}Add switches</a>`
       : s.id === 'keycaps' ? `<a class="btn" style="--c:${s.color}" href="#/keycaps/new">${I[s.id]}Add keycap set</a>`
       : PART_TYPES[s.id] && s.built ? `<a class="btn" style="--c:${s.color}" href="#/${s.id}/new">${I[s.id]}${PART_TYPES[s.id].addLabel}</a>`
-      : `<button class="btn" style="--c:${s.color}" disabled title="Coming in ${s.when}">${I[s.id]}Add ${esc(s.singular)}</button>`).join('')}</div>
-</div>
-  <div class="card" style="margin-top:16px"><div class="sec-title"><h3>Recent items</h3><span class="sub" style="margin:0">Latest 5 by purchase date (or date added)</span></div>
-    <div class="recent" style="margin-top:10px">${recent.map(k => `<a href="#/${k._t}/${esc(k.id)}" style="--c:${SEC[k._t] ? SEC[k._t].color : 'var(--kb)'}"><span class="th">${k.coverThumb ? `<img src="${k.coverThumb}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">` : I[k._t]}</span><div><b>${esc(k.name)}</b><span>${esc(k.brand || k.manufacturer || '')}</span></div></a>`).join('')}</div></div>
-  <div class="two" style="margin-top:16px">
-    ${boardStatusCardHtml(kbs)}
-    <div class="card"><h3>Latest in your vault</h3><p class="sub">Newest keyboard, keycap set and switches by purchase date.</p>${latestHtml(kbs, sws, kcs)}</div>
-  </div>
-  <div class="two" style="margin-top:16px">
-    <div class="card"><h3>Keyboard sizes</h3><p class="sub">Distribution of keyboards by size.</p><div class="bars">${Object.entries(sizes).sort((a, b) => b[1] - a[1]).map(([s, n]) => `<div class="bar"><span>${esc(s)}</span><span class="track"><span class="fill" style="width:${n / maxSize * 100}%"></span></span><span class="n">${n}</span></div>`).join('')}</div></div>
-    <div class="card"><h3>Inventory mix</h3><p class="sub">Items by category.</p><div class="bars">${mix.map(m => `<div class="bar" style="--c:${m.s.color}"><span>${m.s.title}</span><span class="track"><span class="fill" style="width:${m.n / total * 100}%"></span></span><span class="n">${m.n} · ${(m.n / total * 100).toFixed(0)}%</span></div>`).join('')}</div></div>
-  </div>`;
+      : `<button class="btn" style="--c:${s.color}" disabled title="Coming in ${s.when}">${I[s.id]}Add ${esc(s.singular)}</button>`).join('')}</div></div>`,
+    recent: () => `<div class="card"><div class="sec-title"><h3>Recent items</h3><span class="sub" style="margin:0">Latest 5 by purchase date (or date added)</span></div>
+    <div class="recent" style="margin-top:10px">${recent.map(k => `<a href="#/${k._t}/${esc(k.id)}" style="--c:${SEC[k._t] ? SEC[k._t].color : 'var(--kb)'}"><span class="th">${k.coverThumb ? `<img src="${k.coverThumb}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">` : I[k._t]}</span><div><b>${esc(k.name)}</b><span>${esc(k.brand || k.manufacturer || '')}</span></div></a>`).join('')}</div></div>`,
+    status: () => boardStatusCardHtml(kbs),
+    latest: () => `<div class="card"><h3>Latest in your vault</h3><p class="sub">Newest keyboard, keycap set and switches by purchase date.</p>${latestHtml(kbs, sws, kcs)}</div>`,
+    sizes: () => `<div class="card"><h3>Keyboard sizes</h3><p class="sub">Distribution of keyboards by size.</p><div class="bars">${Object.entries(sizes).sort((a, b) => b[1] - a[1]).map(([s, n]) => `<div class="bar"><span>${esc(s)}</span><span class="track"><span class="fill" style="width:${n / maxSize * 100}%"></span></span><span class="n">${n}</span></div>`).join('')}</div></div>`,
+    mix: () => `<div class="card"><h3>Inventory mix</h3><p class="sub">Items by category.</p><div class="bars">${mix.map(m => `<div class="bar" style="--c:${m.s.color}"><span>${m.s.title}</span><span class="track"><span class="fill" style="width:${m.n / total * 100}%"></span></span><span class="n">${m.n} · ${(m.n / total * 100).toFixed(0)}%</span></div>`).join('')}</div></div>`
+  };
+  const L = dashLay(), ultra = L.density === 'ultra', dev = dashDev(), mvL = L.cols > 1 ? ['◀', '▶', 'earlier', 'later'] : ['▲', '▼', 'up', 'down'];
+  if (dashEdit) dashOpenW.clear();
+  const cells = L.order.filter(id => dashEdit || !L.hidden.includes(id)).map(id => {
+    const w = DASH_W.find(x => x[0] === id), sz = L.sizes[id] || w[2], hid = L.hidden.includes(id), short = ultra || sz === 'title', chip = short && !dashOpenW.has(id), open = short && !chip;
+    const span = chip ? [1, 1] : open ? [L.cols, 1] : dashSpan(sz, L.cols); let body = '';
+    if (chip) body = `<button type="button" class="card dw-chip" data-dwopen="${id}" aria-expanded="false" title="Open ${esc(w[1])}"><span class="dw-ic">${dashIc(w)}</span><b>${esc(w[1])}</b><span class="dw-more" aria-hidden="true">▸</span></button>`;
+    else { try { body = W[id](); } catch (e) { body = `<div class="card"><h3>${esc(w[1])}</h3><p class="sub">Could not show this: ${esc(e.message || String(e))}</p></div>`; }
+      if (open) body = `<button type="button" class="dw-fold" data-dwfold="${id}" aria-expanded="true">▴ Close ${esc(w[1])}</button>` + body; }
+    const strip = dashEdit ? `<div class="dw-strip"><span class="dw-grip" role="button" tabindex="0" aria-label="Drag to move ${esc(w[1])}" title="Drag to move">⠿</span><label class="check"><input type="checkbox" data-dwshow="${id}"${hid ? '' : ' checked'}> Show</label>
+      <select class="select" data-dwsize="${id}" aria-label="Size of ${esc(w[1])}">${Object.entries(DASH_SIZES).map(([v, t]) => `<option value="${v}"${v === sz ? ' selected' : ''}>${t}</option>`).join('')}</select><span class="dw-sp"></span>
+      <button class="btn" type="button" data-dwmove="-1" aria-label="Move ${esc(w[1])} ${mvL[2]}">${mvL[0]}</button><button class="btn" type="button" data-dwmove="1" aria-label="Move ${esc(w[1])} ${mvL[3]}">${mvL[1]}</button></div>` : '';
+    return `<section class="dw dw-sz-${chip ? 'chip' : open ? 'f' : sz}${hid ? ' dw-hid' : ''}" data-w="${id}" style="grid-column:span ${span[0]};grid-row:span ${span[1]}">${strip}${body}</section>`;
+  });
+  return `
+  <div class="pagehead"><div><h1>Dashboard</h1><p>Your keyboard collection at a glance.</p></div><div class="tools"><button class="btn" id="btnPickBuild" type="button" onclick="pickBuild()">🎰 Pick my build</button><button class="btn" type="button" data-dash="eye" aria-pressed="${!spendHidden}" title="${spendHidden ? 'Show' : 'Hide'} the amounts on the dashboard">${I.eye}${spendHidden ? 'Show amounts' : 'Hide amounts'}</button><button class="btn${dashEdit ? ' primary' : ''}" type="button" id="btnDashCustom" data-dash="${dashEdit ? 'done' : 'start'}">${dashEdit ? '✓ Done' : '⚙ Customize'}</button></div></div>
+  ${activeSamples().length ? '<div class="note">Includes the 5 sample keyboards from your v18 workbook (marked "Sample"). They go away when you import your Excel list (Import page).</div>' : ''}
+  ${dashEdit ? dashBarHtml(L, dev) : ''}
+  <div class="dash-grid dgrid dd-${L.density}${L.big ? ' dd-big' : ''}${dashEdit ? ' dd-edit' : ''}" id="dashGrid" style="--dc:${L.cols}">${cells.join('')}</div>`;
+}
+function dashBarHtml(L, dev) {
+  const colsOpt = dev === 'phone' ? [1, 2] : [2, 3, 4], mine = dashCfg.mine && dashCfg.mine[dev];
+  return `<div class="card dashbar" id="dashBar"><div class="dashbar-row"><b>Customize the dashboard</b><span class="sub" style="margin:0">This layout is for ${dev === 'phone' ? 'this phone; your computer keeps its own' : 'this computer; your phone keeps its own'}. Drag ⠿ to move a widget, untick Show to hide it, and pick its size.</span></div>
+    <div class="dashbar-row"><span class="dlbl">Columns</span><div class="seg" role="group" aria-label="Columns">${colsOpt.map(c => `<button type="button" data-dashcols="${c}" class="${L.cols === c ? 'on' : ''}">${c}</button>`).join('')}</div>
+      <span class="dlbl">Density</span><div class="seg" role="group" aria-label="Density">${Object.entries(DASH_DEN).map(([v, t]) => `<button type="button" data-dashden="${v}" class="${L.density === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <label class="check" style="margin:0"><input type="checkbox" data-dashbig${L.big ? ' checked' : ''}> Big numbers</label></div>
+    <div class="dashbar-row"><select class="select" data-dashpreset aria-label="Presets" style="width:auto"><option value="">Presets…</option>${Object.entries(DASH_PRESETS).map(([v, p]) => `<option value="${v}">${p.t}</option>`).join('')}${mine ? '<option value="mine">My layout (saved)</option>' : ''}</select>
+      <button class="btn" type="button" data-dash="save">💾 Save as my layout</button><button class="btn" type="button" data-dash="reset">Reset to default</button><span class="dw-sp"></span><button class="btn primary" type="button" data-dash="done">Done</button></div>
+    <div class="dashbar-row dash-wlist"><span class="dlbl">Show</span>${DASH_W.map(([id, t]) => `<label class="check"><input type="checkbox" data-dwshow="${id}"${L.hidden.includes(id) ? '' : ' checked'}> ${esc(t)}</label>`).join('')}</div></div>`;
 }
 function wireDashboard() {
   refreshDashMeta();
-  document.getElementById('spendPeriod').onchange = e => { spendPeriod = e.target.value; route(); };
-  document.getElementById('spendEye').onclick = () => { spendHidden = !spendHidden; route(); };
+  const sp = document.getElementById('spendPeriod'); if (sp) sp.onchange = e => { spendPeriod = e.target.value; dashRedraw(); };
+  const ey = document.getElementById('spendEye'); if (ey) ey.onclick = () => { spendHidden = !spendHidden; dashRedraw(); };
+  const vp = document.querySelector('#dashGrid .vc-plot'); if (vp) { vp.onpointermove = vcHover; vp.onpointerdown = vcHover; vp.onpointerleave = () => vcHover(null); }
 }
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-dash],[data-dashcols],[data-dashden],[data-dwopen],[data-dwfold],[data-dwmove],[data-needgo],[data-fbdel],[data-spotnext],[data-budgetset],[data-budgetedit],[data-vrange],[data-glby]'); if (!b) return;
+  const ds = b.dataset;
+  if (ds.needgo) { const [t, k] = ds.needgo.split('|'); listFilter[t] = 'need:' + k; if (t === 'keycaps' && typeof kcChip !== 'undefined') kcChip = ''; location.hash = '#/' + t; return; }
+  if (!document.getElementById('dashGrid') && !ds.dash) return;
+  if (ds.dash) { const a = ds.dash, dev = dashDev();
+    if (a === 'eye') spendHidden = !spendHidden;
+    else if (a === 'start') { dashEdit = true; dashOpenW.clear(); }
+    else if (a === 'done') dashEdit = false;
+    else if (a === 'save') { dashCfg = Object.assign({}, dashCfg, { mine: Object.assign({}, dashCfg.mine, { [dev]: JSON.parse(JSON.stringify(dashLay(dev))) }) }); saveDash(); toast('Saved as your layout. Presets → My layout brings it back.'); }
+    else if (a === 'reset') { const c = Object.assign({}, dashCfg); delete c[dev]; dashCfg = c; saveDash(); toast(`Default dashboard for this ${dev === 'phone' ? 'phone' : 'computer'}`); }
+    else return; dashRedraw(); return; }
+  if (ds.dashcols) { dashSet(l => { l.cols = Number(ds.dashcols); }); dashRedraw(); return; }
+  if (ds.dashden) { dashSet(l => { l.density = ds.dashden; }); dashOpenW.clear(); dashRedraw(); return; }
+  if (ds.dwopen) { if (dashEdit) return; dashOpenW.add(ds.dwopen); dashRedraw(); const el = document.querySelector(`#dashGrid [data-w="${ds.dwopen}"]`); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); return; }
+  if (ds.dwfold) { dashOpenW.delete(ds.dwfold); dashRedraw(); return; }
+  if (ds.dwmove) { const id = b.closest('[data-w]').dataset.w, dir = Number(ds.dwmove); dashSet(l => { const i = l.order.indexOf(id), j = i + dir; if (i < 0 || j < 0 || j >= l.order.length) return; [l.order[i], l.order[j]] = [l.order[j], l.order[i]]; }); dashRedraw(); return; }
+  if (ds.fbdel) { (async () => { if (!await askConfirm('Remove this saved build from Future builds?', { ok: 'Remove', danger: true })) return; futureBuilds = futureBuilds.filter(x => x.id !== ds.fbdel); saveFuture(); dashRedraw(); toast('Build removed'); })(); return; }
+  if ('spotnext' in ds) { spotOff++; dashRedraw(); return; }
+  if ('budgetedit' in ds) { dashBudgetEdit = true; dashRedraw(); setTimeout(() => { const i = document.getElementById('budgetIn'); if (i) i.focus(); }, 30); return; }
+  if ('budgetset' in ds) { const v = ds.budgetset, inp = document.getElementById('budgetIn'), n = Number(inp && inp.value);
+    if (v === 'cancel') { dashBudgetEdit = false; dashRedraw(); return; }
+    if (v === 'clear') { const c = Object.assign({}, dashCfg); delete c.budget; dashCfg = c; }
+    else { if (!(n > 0)) { toast('Type the amount you plan to spend each month'); return; } dashCfg = Object.assign({}, dashCfg, { budget: Math.round(n * 100) / 100 }); }
+    dashBudgetEdit = false; saveDash(); dashRedraw(); return; }
+  if (ds.vrange) { dashCfg = Object.assign({}, dashCfg, { vrange: ds.vrange }); saveDash(); dashRedraw(); return; }
+  if (ds.glby) { dashCfg = Object.assign({}, dashCfg, { glBy: ds.glby }); saveDash(); dashRedraw(); return; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'budgetIn') { e.preventDefault(); const b = document.querySelector('[data-budgetset=""]'); if (b) b.click(); } });
+document.addEventListener('change', e => {
+  const t = e.target; if (!t || !t.closest || !document.getElementById('dashGrid')) return; const ds = t.dataset || {};
+  if (ds.dwshow) { const id = ds.dwshow, on = t.checked; dashSet(l => { l.hidden = on ? l.hidden.filter(x => x !== id) : l.hidden.concat(l.hidden.includes(id) ? [] : [id]); }); dashRedraw(); return; }
+  if (ds.dwsize) { const id = ds.dwsize, v = t.value; dashSet(l => { if (v === dashDef(id)) delete l.sizes[id]; else l.sizes[id] = v; }); dashRedraw(); return; }
+  if ('dashbig' in ds) { dashSet(l => { l.big = t.checked; }); dashRedraw(); return; }
+  if ('dashpreset' in ds) { const v = t.value, dev = dashDev(); if (!v) return;
+    if (v === 'mine') { const m = dashCfg.mine && dashCfg.mine[dev]; if (m) { dashCfg = Object.assign({}, dashCfg, { [dev]: JSON.parse(JSON.stringify(m)) }); saveDash(); } }
+    else { const p = (DASH_PRESETS[v] || {})[dev] || {}; dashSet(l => { l.cols = p.cols || (dev === 'phone' ? 1 : 2); l.density = p.density || 'comfy'; l.big = !!p.big; l.sizes = {}; }); }
+    dashOpenW.clear(); dashRedraw(); toast(`${v === 'mine' ? 'My layout' : DASH_PRESETS[v].t} applied`); return; }
+  if ('spendp' in ds) { spendPeriod = t.value; dashRedraw(); return; }
+});
+document.addEventListener('click', e => { if (!dashEdit) return; const w = e.target.closest && e.target.closest('#dashGrid .dw'); if (!w || e.target.closest('.dw-strip')) return; e.preventDefault(); e.stopPropagation(); }, true);   // while customizing, a widget's links and buttons do nothing
+document.addEventListener('pointerdown', e => {   // drag ⠿ to move a widget (mouse, pen or finger)
+  const grip = e.target.closest && e.target.closest('.dw-grip'); if (!grip || (e.pointerType === 'mouse' && e.button !== 0)) return; const grid = document.getElementById('dashGrid'), el = grip.closest('.dw'); if (!grid || !el) return;
+  e.preventDefault(); let moved = false, last = null; el.classList.add('vc-dragging'); document.body.classList.add('vc-drag-on'); try { grip.setPointerCapture(e.pointerId); } catch (x) {}
+  const items = () => [...grid.children].filter(x => x.classList.contains('dw'));
+  const mv = ev => { if (ev.clientY < 70) window.scrollBy(0, -14); else if (ev.clientY > innerHeight - 70) window.scrollBy(0, 14);
+    const hit = items().find(o => { if (o === el) return false; const r = o.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; });
+    if (!hit) { last = null; return; } if (hit === last) return; const seq = items(); if (seq.indexOf(el) < seq.indexOf(hit)) hit.after(el); else hit.before(el); last = hit; moved = true; };
+  const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); el.classList.remove('vc-dragging'); document.body.classList.remove('vc-drag-on');
+    if (moved) { const ord = items().map(x => x.dataset.w); dashSet(l => { l.order = ord.concat(l.order.filter(id => !ord.includes(id))); }); dashRedraw(); } };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+});
+window.addEventListener('hashchange', () => { if (!/^#?\/?(dashboard)?$/.test(location.hash)) { dashEdit = false; dashOpenW.clear(); dashBudgetEdit = false; } });
+let dashDevNow = null; window.addEventListener('resize', () => { const d = dashDev(); if (dashDevNow && d !== dashDevNow && !dashEdit) dashRedraw(); dashDevNow = d; });
 
 /* ===================== Keyboards: gallery / list ===================== */
 const SORTS = { mine: 'My order (drag to arrange)', newest: 'Newest first', oldest: 'Oldest first', modNew: 'Last modified', modOld: 'Longest untouched', nameAZ: 'Name A→Z', nameZA: 'Name Z→A', brandAZ: 'Brand A→Z', brandZA: 'Brand Z→A' };
@@ -10659,7 +10955,7 @@ const settingsRef = () => db.collection(FIRESTORE_COLLECTION).doc(ROOT_DOC).coll
 function saveThemeSoon() { if (!db || isFile) return; clearTimeout(themeSaveTimer); themeSaveTimer = setTimeout(() => { themeRemoteAt = Date.now(); settingsRef().set({ theme: themeCfg, themeAt: themeRemoteAt }, { merge: true }).catch(() => {}); }, 900); }
 function startThemeSync() {   // another device changed the theme → follow it
   if (!db || isFile || themeUnsub) return;
-  try { themeUnsub = settingsRef().onSnapshot(snap => { const d = snap.exists ? snap.data() : null; if (d && d.pantoneHex) setPantoneMap(Object.assign({}, pantoneMap, d.pantoneHex)); if (d && d.boxOrder && Number(d.boxOrderAt) > boxOrderAt) { boxOrder = d.boxOrder; boxOrderAt = Number(d.boxOrderAt); sumOrder = d.sumOrder || {}; viewHide = d.viewHide || {}; if (d.picAuto) { picAuto = d.picAuto; lsSet('kbc_pic_auto', picAuto); } const lo = JSON.stringify(listOrder) !== JSON.stringify(d.listOrder || {}); listOrder = d.listOrder || {}; lsSet('kbc_box_order', boxOrder); lsSet('kbc_box_order_at', boxOrderAt); lsSet('kbc_sum_order', sumOrder); lsSet('kbc_view_hide', viewHide); lsSet('kbc_list_order', listOrder); applyBoxOrder(); const lt = listTypeNow(); if (lo && lt && vcSortOf(lt) === 'mine') redrawList(lt); } if (!d || !d.theme || !d.themeAt || d.themeAt <= themeRemoteAt) return; themeRemoteAt = d.themeAt;
+  try { themeUnsub = settingsRef().onSnapshot(snap => { const d = snap.exists ? snap.data() : null; dashRemote(d); if (d && d.pantoneHex) setPantoneMap(Object.assign({}, pantoneMap, d.pantoneHex)); if (d && d.boxOrder && Number(d.boxOrderAt) > boxOrderAt) { boxOrder = d.boxOrder; boxOrderAt = Number(d.boxOrderAt); sumOrder = d.sumOrder || {}; viewHide = d.viewHide || {}; if (d.picAuto) { picAuto = d.picAuto; lsSet('kbc_pic_auto', picAuto); } const lo = JSON.stringify(listOrder) !== JSON.stringify(d.listOrder || {}); listOrder = d.listOrder || {}; lsSet('kbc_box_order', boxOrder); lsSet('kbc_box_order_at', boxOrderAt); lsSet('kbc_sum_order', sumOrder); lsSet('kbc_view_hide', viewHide); lsSet('kbc_list_order', listOrder); applyBoxOrder(); const lt = listTypeNow(); if (lo && lt && vcSortOf(lt) === 'mine') redrawList(lt); } if (!d || !d.theme || !d.themeAt || d.themeAt <= themeRemoteAt) return; themeRemoteAt = d.themeAt;
     if (JSON.stringify(Object.assign({}, THEME_DEFAULT, d.theme)) !== JSON.stringify(themeCfg)) { applyTheme(d.theme, true); if (location.hash === '#/settings') drawThemeCard(); } }, () => {}); } catch (e) {}
 }
 /* Theme from a keycap set's palette: darkest (or lightest) color becomes the background, the most colorful ones the accents */
