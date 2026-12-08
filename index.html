@@ -135,6 +135,7 @@
   .favstrip { display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px 4px; scroll-snap-type: x proximity; } .favc { flex: 0 0 132px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: var(--text); font-size: 13px; }
   .favc .fph { width: 132px; height: 99px; border-radius: var(--radius-s); overflow: hidden; background: var(--surface-2); display: grid; place-items: center; border: var(--bw) var(--bs) var(--line); } .favc .fph img { width: 100%; height: 100%; object-fit: cover; } .favc .fph svg { width: 34px; height: 34px; color: var(--text-3); } .favc b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .favc span:last-child { color: var(--text-3); font-size: 12px; }
   .dw-sz-t .favstrip, .dw-sz-l .favstrip { flex-wrap: wrap; overflow: visible; }
+  .use-status { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 4px; font-size: 13px; } .use-status .chip { font-size: 12px; }
   .gl-h { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; margin: 12px 0 4px; } .gl-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: var(--bw) var(--bs) var(--line); text-decoration: none; color: var(--text); font-size: 13.5px; }
   .gl-row:last-child { border-bottom: 0; } .gl-n { min-width: 0; display: flex; flex-direction: column; } .gl-n b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .gl-n .sub { margin: 0; font-size: 12px; } .gl-d { white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
   .need { border-bottom: var(--bw) var(--bs) var(--line); padding: 7px 0; } .need:last-of-type { border-bottom: 0; } .need summary, .need .nrow { display: flex; justify-content: space-between; gap: 10px; cursor: pointer; font-size: 14px; } .need .nrow { cursor: default; color: var(--text-3); }
@@ -398,7 +399,7 @@
   .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .cover span { display: grid; justify-items: center; gap: 6px; } .cover svg { width: 36px; height: 36px; }
   .rc-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .rc-f { display: grid; gap: 4px; font-size: 12px; color: var(--text-2); min-width: 0; } .rc-f .input { width: 100%; box-sizing: border-box; min-width: 0; }
-  .vret-kits{margin:2px 0 0 10px;display:grid;gap:1px}.vret-kits .lnkbtn{font-size:12px}#vKit{min-width:0}
+  .vret-det summary{cursor:pointer;color:var(--text-2);margin-top:4px}.vret-kits{margin:2px 0 0 10px;display:grid;gap:1px}.vret-kits .lnkbtn{font-size:12px}#vKit{min-width:0}
   .rdfill-img{display:block;max-width:120px;max-height:90px;margin:6px 0 2px;border-radius:6px;object-fit:contain;background:var(--bg-2)}.rdfill-sel{display:block;margin:6px 0 2px;max-width:100%}
   .rq-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.rq-row:first-child{border-top:0}.rq-main{flex:1 1 260px;min-width:0}.rq-items{margin:2px 0 0;overflow-wrap:anywhere}.rq-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rq-done .rq-main{opacity:.65}
   .rc-row { border: var(--bw) var(--bs) var(--line); border-radius: var(--radius-s); padding: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; background: var(--bg-2); } .rc-row + .rc-row { margin-top: 8px; } .rc-row.skip { opacity: .6; }
@@ -887,7 +888,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ===================== App constants ===================== */
-const APP_VERSION = 'v0.141.0';
+const APP_VERSION = 'v0.143.0';
 (function takeSharedLink() {   // a page shared to the app from the phone's share sheet arrives as ?url= / ?text=
   try { const q = new URLSearchParams(location.search), raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' '), m = /https?:\/\/[^\s"'<>]+/i.exec(raw);
     if (m) { sessionStorage.setItem('kbc_link', m[0]); history.replaceState(null, '', location.pathname + '#/import/link'); } } catch (e) {}
@@ -1071,16 +1072,16 @@ function refreshIfShowing() {
   else if (PART_TYPES[id] && document.getElementById('ptResults')) drawPartResults(id);
   else if (id === 'keycaps' && document.getElementById('kcDetailFor')) {
     const s = editing && savedKeycaps.find(x => x.id === editing.id), c = document.getElementById('kcInstCard');
-    if (formDirty && s && c) { c.outerHTML = kitInstallCardHtml(s); wireKitInstall(s); }
-    else if (formDirty) toast('This set changed on another device. Save or discard to see it.'); else route(); }
+    if (formDirty && s) { if (c) { c.outerHTML = kitInstallCardHtml(s); wireKitInstall(s); } dirtyRefresh('keycaps', s); }   // v0.142.0
+    else if (!formDirty) route(); }
   else if (id === 'switches' && document.getElementById('swDetailFor')) {
     const w = savedSwitches.find(x => x.id === editing?.id), c = document.getElementById('allocCard');
-    if (formDirty && w && c) { c.outerHTML = installedOnCardHtml(w); wireInstalledOn(w); }
-    else if (formDirty) toast('These switches changed on another device. Save or discard to see it.'); else route();
+    if (formDirty && w) { if (c) { c.outerHTML = installedOnCardHtml(w); wireInstalledOn(w); } dirtyRefresh('switches', w); }   // v0.142.0
+    else if (!formDirty) route();
   }
   else if (id === 'keyboards' && document.getElementById('kbResults')) drawKeyboardResults();
   else if (id === 'keyboards' && document.getElementById('kbDetailFor')) {
-    if (formDirty) toast('This keyboard changed on another device. Save or discard to see it.');
+    if (formDirty) dirtyRefresh('keyboards', savedKeyboards.find(x => x.id === editing?.id));   // v0.142.0
     else route();
   }
 }
@@ -3296,8 +3297,10 @@ const HELP = [
     s: ['Press Delete on the entry (or Select → Delete on a list).', '"Undo" shows for 10 seconds and puts everything back (photos, recordings, installs). After that use a backup.'], go: '' },
 
   // ---------- Item pages ----------
+  { id: 'unsaved', t: 'Unsaved changes and updates from elsewhere', g: 'Item pages', ctx: ['item'], k: 'unsaved changes save overwrite lost retail price split fill page another device updated typing keeps both',
+    s: ['While an entry has unsaved changes, something else can still change it: the Market value card (a retail price), Fill from a webpage, Edit paid prices, or your other device.', 'Boxes you haven\'t touched show the new value right away (a message says the entry was just updated). Boxes you typed in keep your typing.', 'Save writes only what you changed, so it never puts old values back. A kit added elsewhere meanwhile is kept too.'], go: '' },
   { id: 'summary', t: 'The Summary tab', g: 'Item pages', ctx: ['item'], k: 'summary face card overview edit row hide unhide your details label description name',
-    s: ['The Summary is the first tab of every entry: everything filled in, the prices, links and pictures.', '✎ edits a row (Save at the top keeps it); Hide / "Show hidden rows" tidy it; "Your details" adds rows of your own (Lube, Films…).', '✎ next to the name or "+ Add a description" saves at once.'], go: '' },
+    s: ['The Summary is the first tab of every entry: everything filled in, the prices, links and pictures.', '✎ edits a row (Save at the top keeps it); Hide / "Show hidden rows" tidy it; "Your details" adds rows of your own (Lube, Films…).', '✎ next to the name or "+ Add a description" saves at once.', 'Linked leaves out what a box beside it already shows (Market value; Installed on / Installed on this board). Hide that box (Customize this view) and the rows come back here.'], go: '' },
   { id: 'boxes', t: 'Customize this view: move and hide boxes', g: 'Item pages', ctx: ['item', 'list'], k: 'customize view arrange boxes order side column move up down layout drag drop hide show summary sections kits order my order list gallery',
     s: ['On an item page: "⚙ Customize this view" at the top of the side column.', 'Drag a box by ⠿ (or use ▲ ▼) to move it; untick Show to hide it (hidden boxes stay faint while you customize). On the Summary tab, its sections move and hide the same way. Done ends it; "Show all, default order" undoes it.', 'It applies to every entry of that kind (every keyboard, every deskmat…), on all your devices.', 'Kits of a keycap set: on the Kits tab, drag a kit by ⠿ on its left edge, then Save. That order is used everywhere the kits are listed.', 'Lists (Keyboards, Keycaps, Deskmats…): Sort → "My order (drag to arrange)", then drag the cards (⠿ at the top left) or the rows. Items you add later go to the end. Works with a mouse or a finger.'], go: '' },
   { id: 'qr', t: 'QR labels', g: 'Item pages', ctx: ['item'], k: 'qr code label print sticker bag box scan',
@@ -3321,11 +3324,11 @@ const HELP = [
   { id: 'paidretail', t: 'Paid vs retail (red / green)', g: 'Prices and value', ctx: ['item'], k: 'paid retail difference overpaid underpaid profit savings red green compare price cost more less tax before tax shipping',
     s: ['Purchase tab: under Total paid, "Retail … · you paid … before tax and shipping · $X less than retail" — green = you paid less, red = more. It updates while you type.', 'Tax and shipping are left out of the comparison (item price − discounts vs the shop\'s price), so it is like for like; Total paid still includes both.', 'Summary → "Paid and retail" (keyboards: "Build cost") lists each item with a Difference column and the total.', 'Retail comes from reading the product page; GMK kits without one use the group-buy price.'], go: '' },
   { id: 'pack', t: 'Switch packs and price per switch', g: 'Prices and value', ctx: ['switches'], k: 'pack per switch count 35 10 retail each how many switches change price per switch',
-    s: ['The shop price covers a pack (10, 35, 36…). Summary → Paid and retail → Shop price shows "$12.25 for 35 switches" and the option chosen.', '"change" sets how many switches the shop price covers if it is wrong.', 'Purchase tab: "Price per switch" next to Price works both ways.'], go: '#/switches' },
+    s: ['The shop price covers a pack (10, 35, 36…). Summary → Paid and retail → Shop price shows "$12.25 for 35 switches" and the option chosen.', 'The pack size (how many switches the shop price covers) can be set or changed on the Market value card ("set pack size ✎" / "pack of 35 ✎") or on the Summary under Paid and retail ("set pack size" / "change pack size"). It starts as unknown unless the shop page says it; "Unknown" sets it back.', 'Purchase tab: "Price per switch" next to Price works both ways.'], go: '#/switches' },
   { id: 'pricesplit', t: 'Split the price over kits or purchases', g: 'Prices and value', ctx: ['keycaps', 'item'], k: 'split price share distribute spread kits percentage percent equally amount paid price wrong edit paid prices base kit holds whole price several kits more purchases receipt total',
     s: ['When one kit holds the price of several (an older set bought together), or a price paid was entered wrong: on the Summary, Paid and retail → "Edit paid prices…" (on a set, or any item with more than one purchase), or on a set in Edit, a kit → "Split the price…".', 'Tick the kits and purchases to include; extra purchases (from receipts or "Add as another purchase") are their own lines. The money to share is what the ticked lines hold now; change "Total to share" to correct the price paid.', 'Share it: Exact amounts (starts with today\'s prices), Equally, By percentage (type %, the $ follows; or type $, the % follows; it needs 100%), or By retail price (when every ticked kit has one, e.g. the GMK group-buy prices of a set linked to the GMK catalog). "Shared $135.00 of $135.00 ✓" must add up to the cent.', 'Save the prices: shipping and discounts are shared the same way, tax stays a rate, lines with no purchase details take them from the line the money came from (details a line already has are kept), and kits get a note. Undo for 10 seconds.', 'A "Full Set" line has its own tool ("Spread this full set over the kits…"), which also removes the Full Set line.'], go: '#/keycaps' },
   { id: 'value', t: 'Track market value', g: 'Prices and value', k: 'market value worth resale sell price history value page retail price typed switch back',
-    s: ['On an entry, the Market value card: value, date, source (e.g. eBay sold listings) → Add value. Newest date = current value.', 'Keycap sets with several kits: the card lists each kit\'s retail price; with source "Retail price" a box appears to pick the kit, Value fills with that kit\'s retail price, and "Set retail price" saves it for that kit only (no market value is added; ↩ next to a kit switches back). On the Kits tab each kit also has a Retail price ($) box (empty = the GMK group-buy price, shown faintly). Fill missing details reads each kit\'s price from a US shop\'s page and matches it to your kits by name (pick the right one when the names differ).', 'The card shows the retail price. Pick "Retail price" as the source and Value fills with it (switches: per switch × your count; a keycap set: its kits added up); type another amount if you like. Saving a different amount makes it the item\'s retail price ("Typed by you"); the one it replaced is kept, and "↩ Back to …" on the card switches back. For a keycap set with several kits, retail prices stay per kit, so only the value is saved.', 'Tools → Stats → Market value tab lists everything valued with what you paid; the Dashboard has a Market value tile.'], go: '#/value' },
+    s: ['On an entry, the Market value card: value, date, source (e.g. eBay sold listings) → Add value. Newest date = current value.', 'Keycap sets with several kits: the card lists each kit\'s retail price; with source "Retail price" a box appears to pick the kit, Value fills with that kit\'s retail price, and "Set retail price" saves it for that kit only (no market value is added; ↩ next to a kit switches back). On the Kits tab each kit also has a Retail price ($) box (empty = the GMK group-buy price, shown faintly). Fill missing details reads each kit\'s price from a US shop\'s page and matches it to your kits by name (pick the right one when the names differ).', 'The card shows the retail price. Pick "Retail price" as the source and Value fills with it (switches: per switch × your count; a keycap set: its kits added up); type another amount if you like. Saving a different amount makes it the item\'s retail price ("Typed by you"); the one it replaced is kept, and "↩ Back to …" on the card switches back. For a keycap set with several kits, retail prices stay per kit, so only the value is saved. The card shows the kits added up; "Each kit" opens each one with ↩ / Remove it. The same retail price shows on the Kits tab (on each kit\'s Purchase details line), the Kit gallery tile ("Retail $…"; "Group buy $…" when you have none) and Summary → Paid and retail.', 'Tools → Stats → Market value tab lists everything valued with what you paid; the Dashboard has a Market value tile.'], go: '#/value' },
   { id: 'stats', t: 'Spending and stats', g: 'Prices and value', k: 'spending stats total spent year month chart dashboard category seller',
     s: ['Dashboard: spending by category and period (the eye hides amounts).', 'Tools → Stats: the Spending tab has spend by year and month, paid vs value by category, top sellers, sizes, most-used switches ("Show as table" under charts); the Market value tab lists every item you valued.'], go: '#/stats' },
 
@@ -3345,7 +3348,7 @@ const HELP = [
   { id: 'pick', t: 'Pick my build (slot machine) and Future builds', g: 'Keyboards', k: 'pick my build random shuffle spin slot machine roulette hold reel suggest which keyboard today save future builds saved plan',
     s: ['Dashboard → "🎰 Pick my build": three reels spin for a keyboard, a keycap kit that is not on a board, and switches with enough loose ones.', 'Press Hold under a reel to keep it, then Spin again for the rest. Hold all three and it tells you to release one.', 'Like what you see? Press 💾 Save this build when the reels stop. It goes to the Future builds widget on the Dashboard (all your devices), with links to the three items.', 'Future builds warns you when a saved kit has since gone on another board or the switches no longer have enough loose; ✕ removes a build you have made or no longer want.'], go: '#/dashboard' },
   { id: 'dashcustom', t: 'Customize the Dashboard', g: 'Getting around', ctx: ['dashboard'], k: 'dashboard customize widgets move drag hide show size wide tall large full columns compact ultra compact title only big numbers preset layout phone computer budget spotlight favorites value over time gainers losers needs attention breakdown',
-    s: ['Dashboard → "⚙ Customize". Every block is a widget: drag it by ⠿ (or use ◀ ▶), untick Show to hide it (hidden ones stay faint until you press Done), and pick its size: Small, Wide, Tall, Large, Full width or Title only.', 'At the top: Columns (2–4 on a computer, 1–2 on a phone), Density (Comfortable; Compact hides the small print; Ultra-compact shows every widget as its title only) and Big numbers. Click a title-only widget to open it full width in place; ▴ Close folds it again.', 'Presets (Default, Compact, Big numbers, Ultra-compact) change the columns, density and sizes but keep your order and what is hidden. "💾 Save as my layout" keeps your own, and Presets → My layout brings it back. "Reset to default" undoes everything for this device.', 'Your computer and your phone each keep their own layout, saved to your account. "Show amounts" at the top un-blurs the money on every widget.', 'Widgets: Value over time (your valued items month by month against what you paid; hover or touch for the numbers), Gainers and losers ($ or %), Needs attention (no picture, price, retail price or receipt copy; a category opens its list showing just those — also in each list under Filter → Needs attention), Spending breakdown (by category and top sellers, for a period), Pinned favorites (items you starred), Monthly budget (set an amount; the bar shows this month), Spotlight (a different item each day; 🔀 Another) and Future builds (from Pick my build).'], go: '#/dashboard' },
+    s: ['Dashboard → "⚙ Customize". Every block is a widget: drag it by ⠿ (or use ◀ ▶), untick Show to hide it (hidden ones stay faint until you press Done), and pick its size: Small, Wide, Tall, Large, Full width or Title only.', 'At the top: Columns (2–4 on a computer, 1–2 on a phone), Density (Comfortable; Compact hides the small print; Ultra-compact shows every widget as its title only) and Big numbers. Click a title-only widget to open it full width in place; ▴ Close folds it again.', 'Presets (Default, Compact, Big numbers, Ultra-compact) change the columns, density and sizes but keep your order and what is hidden. "💾 Save as my layout" keeps your own, and Presets → My layout brings it back. "Reset to default" undoes everything for this device.', 'Your computer and your phone each keep their own layout, saved to your account. "Show amounts" at the top un-blurs the money on every widget.', 'Widgets: Value over time (your valued items month by month against what you paid; hover or touch for the numbers), Gainers and losers ($ or %), Needs attention (no picture, price, retail price or receipt copy; a category opens its list showing just those — also in each list under Filter → Needs attention), Spending (for a period: Bars by category and top sellers, or Table with items, pre-tax amounts and the check against your Excel list), Recent items (Latest 5, or Newest of each: keyboard, keycap set, switches), In use and not in use (with how many boards are built, partly built or empty, and their Status field; the Boards in use, Unallocated kits and Loose switches tiles open their list in it), Pinned favorites (items you starred), Monthly budget (set an amount; the bar shows this month), Spotlight (a different item each day; 🔀 Another) and Future builds (from Pick my build).'], go: '#/dashboard' },
 
   // ---------- Switches ----------
   { id: 'sounds', t: 'Record and compare switch sounds', g: 'Switches', ctx: ['switches', 'sounds'], k: 'sound test record recording audio typing compare listen play',
@@ -3555,20 +3558,25 @@ function spendRows(period) {
       excel: xl(id), importedSum: imported.reduce((t, k) => t + kbTotal(k), 0) };
   });
 }
-function spendCardHtml() {
+function spendCardHtml() {   // v0.142.0: Spending by category and Spending breakdown in one widget: Bars (categories, top sellers) or Table (with the Excel check)
+  const tbl = dashCfg.spendView === 'table';
+  return `<div class="card" id="spendCard"><div class="sec-title"><h3>📊 Spending</h3><div class="btnrow" style="margin:0;gap:8px;align-items:center"><div class="seg" role="group" aria-label="Show as"><button type="button" data-spendview="bars" class="${tbl ? '' : 'on'}">Bars</button><button type="button" data-spendview="table" class="${tbl ? 'on' : ''}">Table</button></div>
+    <select class="select" data-spendp aria-label="Period" style="width:auto">${Object.entries(PERIODS).map(([v, t]) => `<option value="${v}"${v === spendPeriod ? ' selected' : ''}>${t}</option>`).join('')}</select></div></div>
+    ${tbl ? spendTableHtml() : spendBarsHtml()}</div>`;
+}
+function spendTableHtml() {
   const rows = spendRows(spendPeriod), all = spendPeriod === 'all', sum = f => rows.reduce((t, r) => t + r[f], 0);
   const hide = v => `<span class="${spendHidden ? 'blur' : ''}">${money(v)}</span>`;
   const check = r => r.excel == null ? '<span style="color:var(--text-3)">not imported</span>'
     : `${hide(r.excel)} ${Math.abs(r.importedSum - r.excel) <= 0.05 ? '<span style="color:var(--ok-text)">✓</span>' : `<a class="lnk" href="#/import" style="color:var(--bad-text)">✗ check</a>`}`;
-  return `<div class="card" style="margin-top:16px" id="spendCard"><div class="sec-title"><h3>Spending by category</h3><span class="sub" style="margin:0">${esc(PERIODS[spendPeriod])} · change the period in the Total spent tile</span></div>
-    <table class="list" style="margin-top:10px"><thead><tr><th>Category</th><th style="text-align:right">Items</th><th style="text-align:right">Pre-tax</th><th style="text-align:right">Total</th><th style="text-align:right">${all ? 'Excel (imported rows)' : 'Excel'}</th></tr></thead><tbody>
+  return `<table class="list" style="margin-top:10px"><thead><tr><th>Category</th><th style="text-align:right">Items</th><th style="text-align:right">Pre-tax</th><th style="text-align:right">Total</th><th style="text-align:right">${all ? 'Excel (imported rows)' : 'Excel'}</th></tr></thead><tbody>
       ${rows.map(r => `<tr><td><a class="lnk" href="#/${r.id}" style="color:${r.sec.color}">${esc(r.sec.title)}</a>${r.id === 'accessories' ? ' <span class="sub" style="margin:0">(incl. cables)</span>' : r.id === 'keycaps' ? ' <span class="sub" style="margin:0">(per kit)</span>' : ''}</td>
         <td style="text-align:right">${r.n}</td><td style="text-align:right;font-variant-numeric:tabular-nums">${hide(r.pre)}</td><td style="text-align:right;font-variant-numeric:tabular-nums"><b>${hide(r.total)}</b></td>
         <td style="text-align:right;font-variant-numeric:tabular-nums">${all ? check(r) : '<span style="color:var(--text-3)">All time only</span>'}</td></tr>`).join('')}
       <tr><td><b>All categories</b></td><td style="text-align:right">${sum('n')}</td><td style="text-align:right"><b>${hide(sum('pre'))}</b></td><td style="text-align:right"><b>${hide(sum('total'))}</b></td>
         <td style="text-align:right">${all && rows.some(r => r.excel != null) ? hide(rows.reduce((t, r) => t + (r.excel || 0), 0)) : ''}</td></tr>
     </tbody></table>
-    <p class="sub" style="margin:8px 0 0">Total = price × (1 + tax) + shipping − discounts. Items without a purchase date only count in All time. Keycaps use each row's own math (D18).</p></div>`;
+    <p class="sub" style="margin:8px 0 0">Total = price × (1 + tax) + shipping − discounts. Items without a purchase date only count in All time. Keycaps use each row's own math (D18).</p>`;
 }
 function refreshDashMeta() {
   if (!db || isFile) return;
@@ -3605,8 +3613,9 @@ function latestHtml(kbs, sws, kcs) {
 const DASH_W = [   // [id, title, default size, icon]
   ['total', 'Total items', 's', 'boxes'], ['spent', 'Total spent', 's', 'wallet'], ['inuse', 'Boards in use', 's', 'pulse'], ['unalloc', 'Unallocated kits', 's', 'keycaps'], ['value', 'Market value', 's', 'value'], ['loose', 'Loose switches', 's', 'switches'],
   ['budget', 'Monthly budget', 's', '🎯'], ['spotlight', 'Spotlight', 's', '🔦'], ['valuechart', 'Value over time', 'f', '📈'], ['gainers', 'Gainers and losers', 's', '↕'], ['attention', 'Needs attention', 's', '⚠'],
-  ['future', 'Future builds', 'f', '🎰'], ['favs', 'Pinned favorites', 'f', '★'], ['spend', 'Spending by category', 'f', '🧾'], ['breakdown', 'Spending breakdown', 'f', '📊'], ['use', 'In use and not in use', 'f', '🔌'],
-  ['add', 'Add to your vault', 'f', '➕'], ['recent', 'Recent items', 'f', '🕘'], ['status', 'Board status', 's', '🛠'], ['latest', 'Latest in your vault', 's', '🆕'], ['sizes', 'Keyboard sizes', 's', '📏'], ['mix', 'Inventory mix', 's', '🧩']];
+  ['future', 'Future builds', 'f', '🎰'], ['favs', 'Pinned favorites', 'f', '★'], ['spend', 'Spending', 'f', '📊'], ['use', 'In use and not in use', 'f', '🔌'],
+  ['add', 'Add to your vault', 'f', '➕'], ['recent', 'Recent items', 'f', '🕘'], ['sizes', 'Keyboard sizes', 's', '📏'], ['mix', 'Inventory mix', 's', '🧩']];
+const DASH_MERGED = { spend: ['breakdown'], recent: ['latest'], use: ['status'] };   // v0.142.0: widgets folded into one; hidden only if you had hidden all of them
 const DASH_SIZES = { s: 'Small', w: 'Wide', t: 'Tall', l: 'Large', f: 'Full width', title: 'Title only' };
 const DASH_DEN = { comfy: 'Comfortable', compact: 'Compact', ultra: 'Ultra-compact' };
 const DASH_PRESETS = { def: { t: 'Default' }, compact: { t: 'Compact', desk: { cols: 3, density: 'compact' }, phone: { cols: 2, density: 'compact' } },
@@ -3618,10 +3627,12 @@ const dashDef = id => (DASH_W.find(w => w[0] === id) || [])[2] || 's';
 function dashLay(dev = dashDev()) {
   const c = dashCfg[dev] && typeof dashCfg[dev] === 'object' ? dashCfg[dev] : {}, ids = DASH_W.map(w => w[0]), colsOk = dev === 'phone' ? [1, 2] : [2, 3, 4];
   const order = (Array.isArray(c.order) ? c.order : []).filter(id => ids.includes(id)); ids.forEach(id => { if (!order.includes(id)) order.push(id); });
-  return { order, hidden: Array.isArray(c.hidden) ? c.hidden.filter(id => ids.includes(id)) : [], sizes: Object.assign({}, c.sizes || {}),
+  const hid0 = Array.isArray(c.hidden) ? c.hidden : [];
+  return { order, hidden: hid0.filter(id => ids.includes(id) && !(DASH_MERGED[id] || []).some(o => !hid0.includes(o))), sizes: Object.assign({}, c.sizes || {}),
     cols: colsOk.includes(Number(c.cols)) ? Number(c.cols) : colsOk[0], density: DASH_DEN[c.density] ? c.density : 'comfy', big: !!c.big };
 }
-function dashSet(fn) { const dev = dashDev(), l = dashLay(dev); fn(l); dashCfg = Object.assign({}, dashCfg, { [dev]: { order: l.order, hidden: l.hidden, sizes: l.sizes, cols: l.cols, density: l.density, big: l.big } }); saveDash(); }
+const dashHidSave = h => h.concat(...h.map(id => (DASH_MERGED[id] || []).filter(o => !h.includes(o))));   // v0.142.0: hiding a combined widget also hides what was folded into it
+function dashSet(fn) { const dev = dashDev(), l = dashLay(dev); fn(l); dashCfg = Object.assign({}, dashCfg, { [dev]: { order: l.order, hidden: dashHidSave(l.hidden), sizes: l.sizes, cols: l.cols, density: l.density, big: l.big } }); saveDash(); }
 function saveDash() { dashAt = Date.now(); lsSet('kbc_dash', dashCfg); lsSet('kbc_dash_at', dashAt);
   if (db && !isFile) { const d = { dashCfg, dashAt }; settingsRef().update(d).catch(() => settingsRef().set(d, { merge: true })).catch(() => {}); } }
 function saveFuture() { futureAt = Date.now(); lsSet('kbc_future', futureBuilds); lsSet('kbc_future_at', futureAt);
@@ -3679,7 +3690,7 @@ function valueChartHtml() {
   const lv = S.val[n - 1], lp = S.paid[n - 1], pctY = v => (Y(v) / 300 * 100).toFixed(2) + '%', hb = spendHidden ? ' blur' : '';
   let ey = [pctY(lv), pctY(lp)]; if (Math.abs(Y(lv) - Y(lp)) < 36) { const up = lv >= lp; ey = up ? [`calc(${pctY(lv)} - 9px)`, `calc(${pctY(lp)} + 9px)`] : [`calc(${pctY(lv)} + 9px)`, `calc(${pctY(lp)} - 9px)`]; }
   return `<div class="card" id="vcCard">${head}
-    <p class="sub" style="margin:2px 0 0">${S.n} valued item${S.n === 1 ? '' : 's'} · now ${dashAmt(lv)} against ${dashAmt(lp)} paid · <span class="${hb.trim()}">${deltaHtml(lp, lv)}</span></p>
+    <p class="sub" style="margin:2px 0 0">${S.n} valued item${S.n === 1 ? '' : 's'}${dashLay().hidden.includes('value') ? ` · now ${dashAmt(lv)} against ${dashAmt(lp)} paid · <span class="${hb.trim()}">${deltaHtml(lp, lv)}</span>` : ''}</p>
     <div class="chlegend" style="margin:8px 0 0"><span><span class="vc-key"></span>Market value</span><span><span class="vc-key p"></span>Price paid</span></div>
     <div class="vchart"><div class="vc-wrap"><div class="vc-y${hb}">${ticks.map(v => `<span style="top:${pctY(v)}">${shortMoney(v)}</span>`).join('')}</div>
       <div class="vc-plot" role="img" aria-label="Line chart: market value and price paid by month, ${esc(monthLbl(S.m[0]))} to ${esc(monthLbl(S.m[n - 1]))}">
@@ -3739,16 +3750,15 @@ function favsHtml() {
     ${L.length ? `<div class="favstrip">${L.map(({ t, x }) => { const src = cardPicOf(t, x) || coverSrcOf(t, x); return `<a class="favc" href="#/${t}/${esc(x.id)}"><span class="fph">${src ? `<img src="${src.startsWith('data:') ? src : esc(src)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : I[t] || ''}</span><b>${esc(x.name)}</b><span>${esc(kindOf(t))}</span></a>`; }).join('')}</div>`
       : '<p class="sub">Star ★ items (in a list, on a card, or Select → Favorite) and they are pinned here.</p>'}</div>`;
 }
-function breakdownHtml() {
+function spendBarsHtml() {
   const rows = spendRows(spendPeriod).filter(r => r.total > 0.004), tot = rows.reduce((a, r) => a + r.total, 0), mx = Math.max(1, ...rows.map(r => r.total));
   const sel = new Map(); dashAllPurchases().filter(k => inPeriod(k, spendPeriod)).forEach(k => { const nm = String(k.purchasedFrom || '').trim(); if (!nm) return; const key = nm.toLowerCase().replace(/\s+/g, ' '), e = sel.get(key) || { nm, v: 0, n: 0 }; e.v += kbTotal1(k); e.n++; sel.set(key, e); });
   const top = [...sel.values()].filter(e => e.v > 0).sort((a, b) => b.v - a.v).slice(0, 6), smx = Math.max(1, ...top.map(e => e.v));
-  const bar = (lbl, v, m, c, extra = '') => `<div class="bar" style="--c:${c}"><span title="${esc(lbl)}">${esc(lbl)}</span><span class="track"><span class="fill" style="width:${(v / m * 100).toFixed(1)}%"></span></span><span class="n">${dashAmt(v)}${extra}</span></div>`;
-  return `<div class="card" id="bdCard"><div class="sec-title"><h3>📊 Spending breakdown</h3><select class="select" data-spendp aria-label="Period">${Object.entries(PERIODS).map(([v, t]) => `<option value="${v}"${v === spendPeriod ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-    ${rows.length ? `<div class="bd-cols"><div><div class="gl-h">By category · ${dashAmt(tot)}</div><div class="bars">${rows.sort((a, b) => b.total - a.total).map(r => bar(`${r.sec.title} · ${(r.total / (tot || 1) * 100).toFixed(0)}%`, r.total, mx, r.sec.color)).join('')}</div></div>
+  const bar = (lbl, v, m, c) => `<div class="bar" style="--c:${c}"><span title="${esc(lbl)}">${esc(lbl)}</span><span class="track"><span class="fill" style="width:${(v / m * 100).toFixed(1)}%"></span></span><span class="n">${dashAmt(v)}</span></div>`;
+  return `${rows.length ? `<div class="bd-cols"><div><div class="gl-h">By category · ${dashAmt(tot)}</div><div class="bars">${rows.sort((a, b) => b.total - a.total).map(r => bar(`${r.sec.title} · ${(r.total / (tot || 1) * 100).toFixed(0)}%`, r.total, mx, r.sec.color)).join('')}</div></div>
       <div><div class="gl-h">Top sellers</div>${top.length ? `<div class="bars">${top.map(e => bar(`${e.nm} (${e.n})`, e.v, smx, 'var(--ch1)')).join('')}</div>` : '<p class="sub" style="margin:0">No seller recorded on these purchases.</p>'}</div></div>`
       : `<p class="sub">Nothing bought in ${esc(PERIODS[spendPeriod].toLowerCase())}.</p>`}
-    <p class="sub dw-desc" style="margin:8px 0 0">Totals include tax and shipping, less discounts. The number after a seller is how many purchases.</p></div>`;
+    <p class="sub dw-desc" style="margin:8px 0 0">Totals include tax and shipping, less discounts. The number after a seller is how many purchases. Table shows each category's items, pre-tax amounts and the check against your Excel list.</p>`;
 }
 function futureRowHtml(b) {
   const kb = savedKeyboards.find(x => x.id === b.kb), st = savedKeycaps.find(x => x.id === b.kcs), kit = st && kitsOf(st).find(k => k.id === b.kck), sw = savedSwitches.find(x => x.id === b.sw), nm = b.n || [];
@@ -3780,19 +3790,19 @@ function dashboardHtml() {
   const mix = SECTIONS.filter(s => s.singular).map(s => ({ s, n: s.id === 'keyboards' ? kbs.length : s.id === 'switches' ? sws.length : s.id === 'keycaps' ? kcs.length : savedParts[s.id] ? savedParts[s.id].length : 0 }));
   const total = mix.reduce((a, m) => a + m.n, 0) || 1;
   const W = {
-    total: () => `<a class="card tile" href="#/keyboards" style="--c:var(--kb)" title="Keyboards and switches"><span class="ic">${I.boxes}</span><div><div class="lbl">Total items</div><div class="big">${kbs.length + sws.length + kcs.length + pts.length}</div><div class="hint">${kbs.length} keyboards · ${sws.length} switch entries · ${kcs.length} keycap set${kcs.length === 1 ? '' : 's'}${PART_IDS.map(t => ` · ${savedParts[t].length} ${savedParts[t].length === 1 ? PART_TYPES[t].singular : t === 'pcbs' ? 'PCBs' : PART_TYPES[t].title.toLowerCase()}`).join('')}</div></div></a>`,
+    total: () => `<a class="card tile" href="#/keyboards" style="--c:var(--kb)" title="Keyboards and switches"><span class="ic">${I.boxes}</span><div><div class="lbl">Total items</div><div class="big">${kbs.length + sws.length + kcs.length + pts.length}</div><div class="hint">${!dashLay().hidden.includes('mix') ? 'Each category: Inventory mix below' : `${kbs.length} keyboards · ${sws.length} switch entries · ${kcs.length} keycap set${kcs.length === 1 ? '' : 's'}${PART_IDS.map(t => ` · ${savedParts[t].length} ${savedParts[t].length === 1 ? PART_TYPES[t].singular : t === 'pcbs' ? 'PCBs' : PART_TYPES[t].title.toLowerCase()}`).join('')}`}</div></div></a>`,
     spent: () => `<div class="card tile" style="--c:var(--kc)"><span class="ic">${I.wallet}</span><div><div class="lbl">Total spent</div>
       <div class="big ${spendHidden ? 'blur' : ''}" id="spendAmt">${money(spendFor(spendPeriod))}</div>
       <select class="select" id="spendPeriod" aria-label="Spend period">${Object.entries(PERIODS).map(([v, t]) => `<option value="${v}"${v === spendPeriod ? ' selected' : ''}>${t}</option>`).join('')}</select>
       <div class="hint" style="margin-top:6px">${spendHidden ? 'Amount hidden.' : 'Price + tax + shipping − discounts.'}</div></div>
       <button class="btn eye" id="spendEye" aria-label="${spendHidden ? 'Show' : 'Hide'} amount">${I.eye}</button></div>`,
-    inuse: () => `<a class="card tile" href="#/keyboards" style="--c:#34d399"><span class="ic">${I.pulse}</span><div><div class="lbl">Boards in use</div><div class="big">${kbs.filter(k => switchesOn(k.id).length || kitsOn(k.id).length || partsOn(k.id).length).length}</div><div class="hint ${kbs.some(k => switchesOn(k.id).length || kitsOn(k.id).length || partsOn(k.id).length) ? 'good' : ''}">With switches, keycaps or parts installed${kbs.length ? ` · of ${kbs.length}` : ''}</div></div></a>`,
-    unalloc: () => `<a class="card tile" href="#/keycaps" style="--c:var(--kc)"><span class="ic">${I.keycaps}</span><div><div class="lbl">Unallocated kits</div><div class="big">${unallocatedKits().length}</div><div class="hint">Not installed on a board${kcs.length ? ` · of ${kcs.reduce((n, s) => n + kitsOf(s).length, 0)} kits` : ''}</div></div></a>`,
+    inuse: () => `<a class="card tile" href="#/keyboards" data-usego="keyboards|used" style="--c:#34d399"><span class="ic">${I.pulse}</span><div><div class="lbl">Boards in use</div><div class="big">${kbs.filter(k => switchesOn(k.id).length || kitsOn(k.id).length || partsOn(k.id).length).length}</div><div class="hint ${kbs.some(k => switchesOn(k.id).length || kitsOn(k.id).length || partsOn(k.id).length) ? 'good' : ''}">With switches, keycaps or parts installed${kbs.length ? ` · of ${kbs.length}` : ''}</div></div></a>`,
+    unalloc: () => `<a class="card tile" href="#/keycaps" data-usego="keycaps|free" style="--c:var(--kc)"><span class="ic">${I.keycaps}</span><div><div class="lbl">Unallocated kits</div><div class="big">${unallocatedKits().length}</div><div class="hint">Not installed on a board${kcs.length ? ` · of ${kcs.reduce((n, s) => n + kitsOf(s).length, 0)} kits` : ''}</div></div></a>`,
     value: () => { const r = VALUE_TYPES.flatMap(t => itemsOfType(t).filter(x => !x.isSample && currentValue(x)).map(x => ({ p: paidFor(t, x), v: currentValue(x).value })));
       const p = r.reduce((s, x) => s + x.p, 0), v = r.reduce((s, x) => s + x.v, 0);
       return `<a class="card tile" href="#/value" style="--c:#34d399"><span class="ic">${I.value}</span><div><div class="lbl">Market value</div><div class="big ${spendHidden ? 'blur' : ''}">${r.length ? money(v) : '—'}</div><div class="hint">${r.length ? `${deltaHtml(p, v)} on ${r.length} valued item${r.length === 1 ? '' : 's'}` : 'Add values on item pages'}</div></div></a>`; },
-    loose: () => `<a class="card tile" href="#/switches" style="--c:var(--sw)"><span class="ic">${I.switches}</span><div><div class="lbl">Loose switches</div><div class="big">${sws.reduce((s, w) => s + (looseCount(w) || 0), 0).toLocaleString()}</div><div class="hint">Not installed on a board${sws.some(w => w.totalCount == null) ? ` · ${sws.filter(w => w.totalCount == null).length} entries have no count` : ''}</div></div></a>`,
-    budget: budgetHtml, spotlight: spotlightHtml, valuechart: valueChartHtml, gainers: gainersHtml, attention: needHtml, future: futureHtml, favs: favsHtml, breakdown: breakdownHtml,
+    loose: () => `<a class="card tile" href="#/switches" data-usego="switches|free" style="--c:var(--sw)"><span class="ic">${I.switches}</span><div><div class="lbl">Loose switches</div><div class="big">${sws.reduce((s, w) => s + (looseCount(w) || 0), 0).toLocaleString()}</div><div class="hint">Not installed on a board${sws.some(w => w.totalCount == null) ? ` · ${sws.filter(w => w.totalCount == null).length} entries have no count` : ''}</div></div></a>`,
+    budget: budgetHtml, spotlight: spotlightHtml, valuechart: valueChartHtml, gainers: gainersHtml, attention: needHtml, future: futureHtml, favs: favsHtml,
     spend: spendCardHtml, use: useCardHtml,
     add: () => `<div class="card"><h3>Add to your vault</h3><p class="sub">Save a new item. You can fill in the details later.</p>
     <div class="addrow">${SECTIONS.filter(s => s.singular).map(s => s.id === 'keyboards'
@@ -3801,10 +3811,10 @@ function dashboardHtml() {
       : s.id === 'keycaps' ? `<a class="btn" style="--c:${s.color}" href="#/keycaps/new">${I[s.id]}Add keycap set</a>`
       : PART_TYPES[s.id] && s.built ? `<a class="btn" style="--c:${s.color}" href="#/${s.id}/new">${I[s.id]}${PART_TYPES[s.id].addLabel}</a>`
       : `<button class="btn" style="--c:${s.color}" disabled title="Coming in ${s.when}">${I[s.id]}Add ${esc(s.singular)}</button>`).join('')}</div></div>`,
-    recent: () => `<div class="card"><div class="sec-title"><h3>Recent items</h3><span class="sub" style="margin:0">Latest 5 by purchase date (or date added)</span></div>
-    <div class="recent" style="margin-top:10px">${recent.map(k => `<a href="#/${k._t}/${esc(k.id)}" style="--c:${SEC[k._t] ? SEC[k._t].color : 'var(--kb)'}"><span class="th">${k.coverThumb ? `<img src="${k.coverThumb}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">` : I[k._t]}</span><div><b>${esc(k.name)}</b><span>${esc(k.brand || k.manufacturer || '')}</span></div></a>`).join('')}</div></div>`,
-    status: () => boardStatusCardHtml(kbs),
-    latest: () => `<div class="card"><h3>Latest in your vault</h3><p class="sub">Newest keyboard, keycap set and switches by purchase date.</p>${latestHtml(kbs, sws, kcs)}</div>`,
+    recent: () => { const each = dashCfg.recentMode === 'each';   // v0.142.0: Latest in your vault is the "Newest of each" view
+      return `<div class="card" id="recentCard"><div class="sec-title"><h3>Recent items</h3><div class="seg" role="group" aria-label="Show"><button type="button" data-recentmode="latest" class="${each ? '' : 'on'}">Latest 5</button><button type="button" data-recentmode="each" class="${each ? 'on' : ''}">Newest of each</button></div></div>
+    <p class="sub" style="margin:4px 0 0">${each ? 'Newest keyboard, keycap set and switches by purchase date.' : 'Latest 5 by purchase date (or date added).'}</p>
+    ${each ? `<div style="margin-top:10px">${latestHtml(kbs, sws, kcs)}</div>` : `<div class="recent" style="margin-top:10px">${recent.map(k => `<a href="#/${k._t}/${esc(k.id)}" style="--c:${SEC[k._t] ? SEC[k._t].color : 'var(--kb)'}"><span class="th">${k.coverThumb ? `<img src="${k.coverThumb}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">` : I[k._t]}</span><div><b>${esc(k.name)}</b><span>${esc(k.brand || k.manufacturer || '')}</span></div></a>`).join('')}</div>`}</div>`; },
     sizes: () => `<div class="card"><h3>Keyboard sizes</h3><p class="sub">Distribution of keyboards by size.</p><div class="bars">${Object.entries(sizes).sort((a, b) => b[1] - a[1]).map(([s, n]) => `<div class="bar"><span>${esc(s)}</span><span class="track"><span class="fill" style="width:${n / maxSize * 100}%"></span></span><span class="n">${n}</span></div>`).join('')}</div></div>`,
     mix: () => `<div class="card"><h3>Inventory mix</h3><p class="sub">Items by category.</p><div class="bars">${mix.map(m => `<div class="bar" style="--c:${m.s.color}"><span>${m.s.title}</span><span class="track"><span class="fill" style="width:${m.n / total * 100}%"></span></span><span class="n">${m.n} · ${(m.n / total * 100).toFixed(0)}%</span></div>`).join('')}</div></div>`
   };
@@ -3844,15 +3854,21 @@ function wireDashboard() {
   const vp = document.querySelector('#dashGrid .vc-plot'); if (vp) { vp.onpointermove = vcHover; vp.onpointerdown = vcHover; vp.onpointerleave = () => vcHover(null); }
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-dash],[data-dashcols],[data-dashden],[data-dwopen],[data-dwfold],[data-dwmove],[data-needgo],[data-fbdel],[data-spotnext],[data-budgetset],[data-budgetedit],[data-vrange],[data-glby]'); if (!b) return;
+  const b = e.target.closest && e.target.closest('[data-dash],[data-dashcols],[data-dashden],[data-dwopen],[data-dwfold],[data-dwmove],[data-needgo],[data-fbdel],[data-spotnext],[data-budgetset],[data-budgetedit],[data-vrange],[data-glby],[data-spendview],[data-recentmode],[data-usego]'); if (!b) return;
   const ds = b.dataset;
+  if (ds.usego && !dashEdit && !dashLay().hidden.includes('use')) {   // v0.142.0: a tile opens its list in the In use widget
+    e.preventDefault(); const [tab, mode] = ds.usego.split('|'); useState.tab = tab; useState.mode = mode; useState.q = '';
+    if (!document.getElementById('useCard')) dashOpenW.add('use'); dashRedraw(); const el = document.getElementById('useCard'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  if (ds.usego) return;
+  if (ds.spendview) { dashCfg = Object.assign({}, dashCfg, { spendView: ds.spendview }); saveDash(); dashRedraw(); return; }
+  if (ds.recentmode) { dashCfg = Object.assign({}, dashCfg, { recentMode: ds.recentmode }); saveDash(); dashRedraw(); return; }
   if (ds.needgo) { const [t, k] = ds.needgo.split('|'); listFilter[t] = 'need:' + k; if (t === 'keycaps' && typeof kcChip !== 'undefined') kcChip = ''; location.hash = '#/' + t; return; }
   if (!document.getElementById('dashGrid') && !ds.dash) return;
   if (ds.dash) { const a = ds.dash, dev = dashDev();
     if (a === 'eye') spendHidden = !spendHidden;
     else if (a === 'start') { dashEdit = true; dashOpenW.clear(); }
     else if (a === 'done') dashEdit = false;
-    else if (a === 'save') { dashCfg = Object.assign({}, dashCfg, { mine: Object.assign({}, dashCfg.mine, { [dev]: JSON.parse(JSON.stringify(dashLay(dev))) }) }); saveDash(); toast('Saved as your layout. Presets → My layout brings it back.'); }
+    else if (a === 'save') { dashCfg = Object.assign({}, dashCfg, { mine: Object.assign({}, dashCfg.mine, { [dev]: (l0 => Object.assign(l0, { hidden: dashHidSave(l0.hidden) }))(JSON.parse(JSON.stringify(dashLay(dev)))) }) }); saveDash(); toast('Saved as your layout. Presets → My layout brings it back.'); }
     else if (a === 'reset') { const c = Object.assign({}, dashCfg); delete c[dev]; dashCfg = c; saveDash(); toast(`Default dashboard for this ${dev === 'phone' ? 'phone' : 'computer'}`); }
     else return; dashRedraw(); return; }
   if (ds.dashcols) { dashSet(l => { l.cols = Number(ds.dashcols); }); dashRedraw(); return; }
@@ -4421,6 +4437,7 @@ async function saveEdits(data, btn, errBox, picks = {}) {
     if (data[n] !== undefined) upd[n] = data[n];
     else if (k[n] !== undefined) upd[n] = del;          // field was cleared
   });
+  keepUntouched(upd, k, del);   // v0.142.0
   if (picks._cw) upd.colorway = picks._cw;
   upd.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
   upd.appVersion = APP_VERSION;
@@ -4975,7 +4992,7 @@ async function saveSwitch() {
   if (editing) {
     const w = editing, del = firebase.firestore.FieldValue.delete(), upd = {};
     SW_TEXT.concat(SW_SPEC_FIELDS.map(f => f[0]), ['price', 'taxRate', 'shipping', 'discounts', 'totalCount', 'acquisition', 'isFavorite', 'preLubed'])
-      .forEach(n => { if (data[n] !== undefined) upd[n] = data[n]; else if (w[n] !== undefined) upd[n] = del; });
+      .forEach(n => { if (data[n] !== undefined) upd[n] = data[n]; else if (w[n] !== undefined) upd[n] = del; }); keepUntouched(upd, w, del);   // v0.142.0
     Object.assign(upd, { updatedAt: now, appVersion: APP_VERSION });
     const hash = location.hash; formDirty = false;
     try { await withTimeout(swCol().doc(w.id).update(upd)); toast('Changes saved'); const b2 = document.getElementById('btnSave'); if (b2) b2.textContent = 'Save changes'; }
@@ -5098,6 +5115,12 @@ function drawKeycapResults() {
   };
 }
 /* ---------- add / edit a set ---------- */
+function kitRetailSumHtml(k) {   // v0.142.0: the kit's retail price on its Purchase details line (the GMK group-buy price when you have none)
+  if (retHas(k.retailPrice)) return ` · retail <b class="k-rv">${money(Number(k.retailPrice))}</b>`;
+  const s0 = editing && editing.id && savedKeycaps.find(y => y.id === editing.id), r = s0 && k.id ? kitRetailOf(s0, Object.assign({}, k, { retailPrice: undefined })) : null;
+  return r && r.v != null ? ` · group buy <b class="k-rv">${money(r.v)}</b>` : '';
+}
+function kitRowRefresh(row) { const k = Object.assign({ id: row.dataset.kit }, readKitRow(row)), tot = row.querySelector('.k-total'), rs = row.querySelector('.k-rsum'); if (tot) tot.textContent = money(kbTotal(kitWithMore(k))); if (rs) rs.innerHTML = kitRetailSumHtml(k); }
 function newKitId() { return 'k' + Math.random().toString(36).slice(2, 10); }
 function kitRowHtml(k, i) {
   const tax = k.taxRate != null ? String(Math.round(k.taxRate * 1e8) / 1e6) : '';
@@ -5112,7 +5135,7 @@ function kitRowHtml(k, i) {
       <button type="button" class="btn danger k-del" aria-label="Remove kit">✕</button>
     </div>
     <div class="k-wishrow"><button type="button" class="btn k-wish" data-kwish="" title="Add this kit to your wishlist (Keycaps, Wanted)">+ Wishlist</button></div>
-    <details class="kit-more"${i === -1 ? ' open' : ''}><summary>Purchase details · <span class="k-total">${money(kbTotal(k))}</span>${k.datePurchased ? ' · ' + esc(fmtDate(k.datePurchased)) : ''}${k.purchasedFrom ? ' · ' + esc(k.purchasedFrom) : ''}${morePurchasesOf(k).length ? ` · ${morePurchasesOf(k).length + 1} purchases` : ''}</summary>
+    <details class="kit-more"${i === -1 ? ' open' : ''}><summary>Purchase details · <span class="k-total">${money(kbTotal(k))}</span><span class="k-rsum">${kitRetailSumHtml(k)}</span>${k.datePurchased ? ' · ' + esc(fmtDate(k.datePurchased)) : ''}${k.purchasedFrom ? ' · ' + esc(k.purchasedFrom) : ''}${morePurchasesOf(k).length ? ` · ${morePurchasesOf(k).length + 1} purchases` : ''}</summary>
       <div class="kit-grid">
         <label>Date purchased<input class="input k-date" type="date" value="${val(k.datePurchased)}"></label>
         <label>Purchased from<input class="input k-from" list="dlSellers" value="${val(k.purchasedFrom)}"></label>
@@ -5236,7 +5259,7 @@ function renderKeycapForm(s = null) {
   const formEl = view.querySelector('.form-grid');
   const markDirty = () => { if (s) { formDirty = location.hash; setEditState(true); } };
   formEl.addEventListener('input', e => {
-    if (e.target.closest('.kit')) { const k = e.target.closest('.kit'); k.querySelector('.k-total').textContent = money(kbTotal(kitWithMore(readKitRow(k)))); updateSetTotal(); }
+    if (e.target.closest('.kit')) { kitRowRefresh(e.target.closest('.kit')); updateSetTotal(); }
     const pc = e.target.closest('.pcard');
     if (pc && pc.dataset.source !== 'manual') { pc.dataset.source = 'manual'; const ch = pc.querySelector('.pfoot .chip'); if (ch) ch.textContent = 'Manual'; }   // your edit wins over the catalog
     if (pc) {
@@ -5348,6 +5371,7 @@ async function saveKeycapSet() {
   const problems = []; let kitBad = null;
   if (!data.name) problems.push(['name', 'Name is required']);
   const old = editing ? new Map(kitsOf(savedKeycaps.find(x => x.id === editing.id) || editing).map(k => [k.id, k])) : new Map();
+  const snapK = editing ? new Map(kitsOf(editing).map(k => [k.id, k])) : new Map();   // v0.142.0: the kits as the page showed them
   const kits = [...document.querySelectorAll('#kitList .kit')].map(row => {
     const k = readKitRow(row), bad = [];
     if (!k.name) bad.push('.k-name');
@@ -5359,17 +5383,19 @@ async function saveKeycapSet() {
     bad.forEach(c => row.querySelector(c).classList.add('bad'));
     if (bad.length) { kitBad = kitBad || row; if (bad.some(c => c !== '.k-name' && c !== '.k-qty')) row.querySelector('.kit-more').open = true; }
     // keep fields that only exist on the saved kit (Excel row, key, notes…), replace the editable ones
-    const merged = Object.assign({}, old.get(k.id) || {}, { id: k.id, name: k.name, quantity: k.quantity ?? 1 });
-    if (k.keyCount != null) merged.keyCount = k.keyCount; else delete merged.keyCount;
-    if (k.acquisition.length) merged.acquisition = k.acquisition; else delete merged.acquisition;
-    if (k.notOwned) merged.notOwned = true; else delete merged.notOwned;
-    [['kitType', k.kitType], ['datePurchased', k.datePurchased], ['dateReceived', k.dateReceived], ['purchasedFrom', k.purchasedFrom], ['receipt', k.receipt], ['kitNotes', k.kitNotes], ['cameWith', k.cameWith]].forEach(([f, x]) => { if (x) merged[f] = x; else delete merged[f]; });
+    const sk = snapK.get(k.id), lv = old.get(k.id), same = (f, x) => !!(sk && lv) && eqv(x, sk[f]);   // v0.142.0: a box you didn't change keeps what is saved now
+    const merged = Object.assign({}, lv || {}, { id: k.id, name: same('name', k.name) && lv.name ? lv.name : k.name, quantity: same('quantity', k.quantity ?? 1) && lv.quantity != null ? lv.quantity : k.quantity ?? 1 });
+    if (same('keyCount', k.keyCount)) {} else if (k.keyCount != null) merged.keyCount = k.keyCount; else delete merged.keyCount;
+    if (same('acquisition', k.acquisition)) {} else if (k.acquisition.length) merged.acquisition = k.acquisition; else delete merged.acquisition;
+    if (same('notOwned', k.notOwned)) {} else if (k.notOwned) merged.notOwned = true; else delete merged.notOwned;
+    [['kitType', k.kitType], ['datePurchased', k.datePurchased], ['dateReceived', k.dateReceived], ['purchasedFrom', k.purchasedFrom], ['receipt', k.receipt], ['kitNotes', k.kitNotes], ['cameWith', k.cameWith]].forEach(([f, x]) => { if (same(f, x)) return; if (x) merged[f] = x; else delete merged[f]; });
     [['price', k.price, 100], ['taxRate', k.taxRate, 1e8], ['shipping', k.shipping, 100], ['discounts', k.discounts, 100]].forEach(([f, x, r]) => {
       const o = old.get(k.id);
+      if (same(f, x)) return;
       if (x == null) delete merged[f];
       else if (o && o[f] != null && Math.round(o[f] * r) === Math.round(x * r)) merged[f] = o[f];   // unchanged on screen: keep Excel's full precision
       else merged[f] = Math.round(x * r) / r; });
-    if (k.retailPrice !== undefined) { const o = old.get(k.id) || {}, had = retHas(o.retailPrice);   // v0.139.0: a retail price typed on the Kits tab ("Typed by you"; the shop's one is kept to switch back to)
+    if (k.retailPrice !== undefined && !same('retailPrice', k.retailPrice)) { const o = old.get(k.id) || {}, had = retHas(o.retailPrice);   // v0.139.0: a retail price typed on the Kits tab ("Typed by you"; the shop's one is kept to switch back to)
       if (k.retailPrice == null) { if (had) ['retailPrice', 'retailSource', 'retailPriceAt', 'retailCount', 'retailPrev'].forEach(f => delete merged[f]); }
       else if (!had || Math.round(Number(o.retailPrice) * 100) !== Math.round(k.retailPrice * 100)) { Object.assign(merged, retTypedUpd(o, Math.round(k.retailPrice * 100) / 100)); delete merged.retailCount; } }
     return merged;
@@ -5390,6 +5416,8 @@ async function saveKeycapSet() {
   if (kitBad) { document.getElementById('errKits').textContent = '· check kits'; if (!problems.length) { document.querySelector('.tabs [data-tab="kits"]').click(); kitBad.querySelector('.bad')?.focus(); } }
   else document.getElementById('errKits').textContent = '';
   if (problems.length || kitBad || colorBad) return;
+  if (editing) { const live0 = savedKeycaps.find(x => x.id === editing.id), inSnap = new Set(kitsOf(editing).map(k => k.id)), inForm = new Set(kits.map(k => k.id));
+    if (live0) kitsOf(live0).forEach(lk => { if (!inSnap.has(lk.id) && !inForm.has(lk.id)) kits.push(lk); }); }   // v0.142.0: a kit added elsewhere while you were typing is kept
   data.kits = kits;
   if (palette.length) data.palette = palette;
   learnPantone(palette.filter(c => c.pantone && c.hex && !c.texture).map(c => [c.pantone, c.hex]));   // v0.97.0: remember Pantone codes you gave a hex
@@ -5398,7 +5426,7 @@ async function saveKeycapSet() {
   if (editing) {
     const s = editing, del = firebase.firestore.FieldValue.delete(), upd = {};
     ['manufacturer', 'name', 'profile', 'location', 'designer', 'material', 'legends', 'stemMount', 'font', 'keycapColor', 'legendColor', 'colorsText', 'notes', 'gmkRef', 'kitPicFrom', 'isFavorite', 'kits', 'palette']
-      .forEach(n => { if (data[n] !== undefined) upd[n] = data[n]; else if (s[n] !== undefined) upd[n] = del; });
+      .forEach(n => { if (data[n] !== undefined) upd[n] = data[n]; else if (s[n] !== undefined) upd[n] = del; }); keepUntouched(upd, s, del);   // v0.142.0
     Object.assign(upd, kitRenameMoves(savedKeycaps.find(x => x.id === s.id) || s, old, kits, data.gmkRef || ''));   // v0.101.0: renamed kits keep their catalog match, main picture and picture choice
     Object.assign(upd, { updatedAt: now, appVersion: APP_VERSION });
     const hash = location.hash; formDirty = false;
@@ -6005,8 +6033,8 @@ function startPartListeners() {
     if (location.hash.startsWith('#/' + t + '/') && document.getElementById('ptDetailFor')) {
       const cur = savedParts[t].find(x => x.id === editing?.id), card = document.getElementById('ptInstCard');
       if (formDirty && cur && swapValueCardIfOnly(t, cur)) {}
-      else if (formDirty && cur && card) { card.outerHTML = partInstallCardHtml(t, cur); wirePartInstall(t, cur); const sc = document.getElementById('ptSetCard'); if (sc) { sc.outerHTML = partSetCardHtml(t, cur); wirePartSet(t, cur); } }
-      else if (formDirty) toast('This item changed on another device. Save or discard to see it.'); else route();
+      else if (formDirty && cur && card) { card.outerHTML = partInstallCardHtml(t, cur); wirePartInstall(t, cur); const sc = document.getElementById('ptSetCard'); if (sc) { sc.outerHTML = partSetCardHtml(t, cur); wirePartSet(t, cur); } dirtyRefresh(t, cur); }
+      else if (formDirty) dirtyRefresh(t, cur); else route();   // v0.142.0
       return;
     }
     if (document.getElementById('ptResults')) drawPartResults(t);
@@ -6268,7 +6296,7 @@ async function savePart(t) {
   if (old) {
     const del = firebase.firestore.FieldValue.delete(), upd = {};
     partTextFields(t).concat(P.checks.map(c => c[0]), ['price', 'taxRate', 'shipping', 'discounts', 'acquisition', 'isFavorite'])
-      .forEach(n => { if (data[n] !== undefined) upd[n] = data[n]; else if (old[n] !== undefined) upd[n] = del; });
+      .forEach(n => { if (data[n] !== undefined) upd[n] = data[n]; else if (old[n] !== undefined) upd[n] = del; }); keepUntouched(upd, old, del);   // v0.142.0
     Object.assign(upd, { updatedAt: now, appVersion: APP_VERSION });
     const hash = location.hash; formDirty = false;
     try { await withTimeout(partCol(t).doc(old.id).update(upd)); toast('Changes saved'); const b2 = document.getElementById('btnSave'); if (b2) b2.textContent = 'Save changes'; }
@@ -6615,11 +6643,11 @@ function retailForValue(t, x) {   // { v, src, at } for the whole item as the va
 function retailLineHtml(t, x) {
   if (t === 'keycaps' && ownedKits(x).length > 1) {   // v0.139.0: each kit, with ↩ on one you typed
     const r = retailForValue(t, x), ks = ownedKits(x);
-    return `<div class="sub" id="vRetLine" style="margin:0 0 8px">Retail price${r.v != null ? `: <b>${money(r.v)}</b> (kits added up)` : ''}<div class="vret-kits">${ks.map(k => { const kr = kitRetailOf(x, k), pr = k.retailSource === RET_MINE && k.retailPrev && retHas(k.retailPrev.retailPrice) ? k.retailPrev : null;
-      return `<div>${esc(k.name)}: ${kr.v != null ? `<b>${money(kr.v)}</b>${kr.src && kr.src !== 'shop' ? ' · ' + esc(kr.src) : ''}` : 'none yet'}${k.retailSource === RET_MINE ? ` <button type="button" class="lnkbtn" data-retback="${esc(k.id)}">${pr ? `↩ Back to ${money(Number(pr.retailPrice))}${pr.retailSource ? ' (' + esc(pr.retailSource) + ')' : ''}` : 'Remove it'}</button>` : ''}</div>`; }).join('')}</div></div>`; }
+    return `<div class="sub" id="vRetLine" style="margin:0 0 8px">Retail price${r.v != null ? `: <b>${money(r.v)}</b> (kits added up)` : r.partial ? ': only some kits have one' : ': none yet'}<details class="vret-det"><summary>Each kit (${ks.length})</summary><div class="vret-kits">${ks.map(k => { const kr = kitRetailOf(x, k), pr = k.retailSource === RET_MINE && k.retailPrev && retHas(k.retailPrev.retailPrice) ? k.retailPrev : null;
+      return `<div>${esc(k.name)}: ${kr.v != null ? `<b>${money(kr.v)}</b>${kr.src && kr.src !== 'shop' ? ' · ' + esc(kr.src) : ''}` : 'none yet'}${k.retailSource === RET_MINE ? ` <button type="button" class="lnkbtn" data-retback="${esc(k.id)}">${pr ? `↩ Back to ${money(Number(pr.retailPrice))}${pr.retailSource ? ' (' + esc(pr.retailSource) + ')' : ''}` : 'Remove it'}</button>` : ''}</div>`; }).join('')}</div></details></div>`; }
   const r = retailForValue(t, x), tg = retailTarget(t, x), o = tg.obj, prev = o && o.retailSource === RET_MINE && o.retailPrev && retHas(o.retailPrev.retailPrice) ? o.retailPrev : null;
   const pv = prev ? (t === 'switches' ? (() => { const n = Number(x.totalCount) || 0, c = Number(prev.retailCount) || Number(switchRetail(Object.assign({}, x, { retailCount: prev.retailCount })).count) || 0; return c && n ? Number(prev.retailPrice) / c * n : null; })() : Number(prev.retailPrice)) : null;
-  return `<p class="sub" id="vRetLine" style="margin:0 0 8px">Retail price: ${r.v != null ? `<b>${money(r.v)}</b>${r.src ? ' · ' + esc(r.src) : ''}${r.at ? ', ' + esc(fmtDate(r.at)) : ''}` : r.partial ? 'only some kits have one' : 'none yet'}${prev ? ` · <button type="button" class="lnkbtn" id="vRetBack" title="Use the retail price you had before you typed one">↩ Back to ${pv != null ? money(pv) : 'the earlier one'}${prev.retailSource ? ' (' + esc(prev.retailSource) + ')' : ''}</button>` : o && o.retailSource === RET_MINE ? ` · <button type="button" class="lnkbtn" id="vRetBack">Remove it</button>` : ''}</p>`;
+  return `<p class="sub" id="vRetLine" style="margin:0 0 8px">Retail price: ${r.v != null ? `<b>${money(r.v)}</b>${r.src ? ' · ' + esc(r.src) : ''}${r.at ? ', ' + esc(fmtDate(r.at)) : ''}` : r.partial ? 'only some kits have one' : t === 'switches' && retHas(x.retailPrice) ? `shop price ${money(Number(x.retailPrice))}, pack size unknown` : 'none yet'}${t === 'switches' && retHas(x.retailPrice) ? (() => { const sr = switchRetail(x); return ` · <button type="button" class="lnkbtn" id="vPackEdit" title="How many switches the shop price covers">${sr.count ? `pack of ${sr.count}` : 'set pack size'} ✎</button><span id="vPackBox" hidden> <input class="input" id="vPackIn" type="number" min="1" step="1" placeholder="e.g. 35" aria-label="Pack size: switches the shop price covers" style="width:84px;display:inline-block;padding:4px 8px" value="${sr.count || ''}"> <button class="btn" type="button" id="vPackSave">Save</button>${sr.count ? ' <button class="btn" type="button" id="vPackUnknown">Unknown</button>' : ''}</span>`; })() : ''}${prev ? ` · <button type="button" class="lnkbtn" id="vRetBack" title="Use the retail price you had before you typed one">↩ Back to ${pv != null ? money(pv) : 'the earlier one'}${prev.retailSource ? ' (' + esc(prev.retailSource) + ')' : ''}</button>` : o && o.retailSource === RET_MINE ? ` · <button type="button" class="lnkbtn" id="vRetBack">Remove it</button>` : ''}</p>`;
 }
 function valueCardHtml(t, x) {
   const v = valuesOf(x), cur = currentValue(x), paid = paidFor(t, x);
@@ -6651,6 +6679,10 @@ function wireValueCard(t, x) {
   if (vs) vs.oninput = () => { const r = retailFor(t, latest(), kid()); if (RET_SRC.test(vs.value) && r.v != null && (vv.value.trim() === '' || vv.value === auto)) setVal(r.v); retHint(); };
   if (vk) vk.onchange = () => { const r = retailFor(t, latest(), kid()); if (vv.value.trim() === '' || vv.value === auto) { if (r.v != null) setVal(r.v); else { vv.value = ''; auto = ''; } } retHint(); };
   card.onclick = async e => {
+    if (e.target.id === 'vPackEdit') { const bx = document.getElementById('vPackBox'); bx.hidden = !bx.hidden; if (!bx.hidden) document.getElementById('vPackIn').focus(); return; }   // v0.143.0: the switches' pack size
+    if (e.target.id === 'vPackSave' || e.target.id === 'vPackUnknown') { const n = e.target.id === 'vPackUnknown' ? 0 : Math.round(Number(document.getElementById('vPackIn').value));
+      if (e.target.id === 'vPackSave' && !(n > 0)) { toast('Type how many switches the shop price is for'); return; } const x2 = latest();
+      if (await retWrite(t, x2, { obj: x2 }, { retailCount: n })) { toast(n ? `Pack size: ${n} switches` : 'Pack size: unknown'); const c2 = document.getElementById('valueCard'); if (c2) { c2.outerHTML = valueCardHtml(t, Object.assign({}, x2, { retailCount: n })); wireValueCard(t, Object.assign({}, x2, { retailCount: n })); } } return; }
     if (e.target.id === 'vRetUse') { const r = retailFor(t, latest(), kid()); if (r.v != null) setVal(r.v); return; }
     const rb = e.target.closest('[data-retback]');
     if (e.target.id === 'vRetBack' || rb) { const x2 = latest(), tg = retailTarget(t, x2, rb ? rb.dataset.retback : ''), o = tg.obj; if (!o) return; const pr = o.retailPrev && retHas(o.retailPrev.retailPrice) ? o.retailPrev : null;
@@ -6688,6 +6720,44 @@ async function retWrite(t, x, tg, upd, drop) {   // v0.134.0: upd = fields to se
       await withTimeout(colOfType(t).doc(x.id).update({ kits: ks, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })); }
     else { const u = Object.assign({}, upd, { updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); drop.forEach(a => { u[a] = firebase.firestore.FieldValue.delete(); }); await withTimeout(colOfType(t).doc(x.id).update(u)); }
     return true; } catch (e) { toast('Could not save the retail price: ' + explain(e)); return false; }
+}
+/* v0.142.0 (Faraz Dec 7): an open entry with unsaved changes that is changed by something else (the Market value card, a page fill,
+   Edit paid prices, another device). Boxes you haven't touched show the new value at once, your typing stays, and Save writes only the
+   fields you changed (keepUntouched; a keycap set's kits field by field), so it never puts old values back. */
+const eqvBlank = v => v == null || v === '' || v === false || (Array.isArray(v) && !v.length);
+function eqv(a, b) { if (eqvBlank(a) && eqvBlank(b)) return true; const num = v => typeof v === 'number' || (typeof v === 'string' && v.trim() !== '' && isFinite(Number(v)));
+  if ((typeof a === 'number' || typeof b === 'number') && num(a) && num(b)) return Math.abs(Number(a) - Number(b)) < 1e-6; return JSON.stringify(a) === JSON.stringify(b); }
+function keepUntouched(upd, snap, del) {   // drop the fields you didn't change, so what is saved now stays
+  if (!snap) return upd; Object.keys(upd).forEach(n => { if (n === 'kits') return; const v = upd[n] === del ? undefined : upd[n]; if (eqv(v, snap[n])) delete upd[n]; }); return upd; }
+const KIT_SYNC = [['.k-name', 'name'], ['.k-qty', 'quantity'], ['.k-date', 'datePurchased'], ['.k-from', 'purchasedFrom'], ['.k-price', 'price'], ['.k-retail', 'retailPrice'], ['.k-ship', 'shipping'], ['.k-disc', 'discounts'], ['.k-recv', 'dateReceived'], ['.k-keys', 'keyCount'], ['.k-notes', 'kitNotes'], ['.k-receipt', 'receipt']];
+function liveSync(t, live) {   // untouched boxes show the saved value; returns what was refreshed
+  if (!editing || !live || editing.id !== live.id) return [];
+  const snap = editing, out = [], add = {}, plain = v => v == null ? '' : String(v);
+  const put = (el, nv) => { if (el.tagName === 'SELECT' && ![...el.options].some(o => o.value === nv)) return false; el.value = nv; return el.value === nv; };
+  const okEl = el => !!el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(checkbox|radio|file|button|submit)$/.test(el.type);
+  new Set(Object.keys(snap).concat(Object.keys(live))).forEach(n => {
+    if (n === 'kits' || n === 'id') return; const a = snap[n], b = live[n]; if (eqv(a, b) || (b != null && typeof b === 'object')) return;
+    const el = document.getElementById('f_' + n); if (!okEl(el) || el.dataset.utouch || el.value !== plain(a)) return;   // you changed it, or it is shown another way (a %)
+    if (put(el, plain(b))) { add[n] = b; out.push(n); } });
+  if (t === 'keycaps') { const sk = kitsOf(snap), lk = new Map(kitsOf(live).map(k => [k.id, k])); let kits = null;
+    sk.forEach((o, i) => { const l = lk.get(o.id), row = l && document.querySelector(`#kitList .kit[data-kit="${CSS.escape(String(o.id))}"]`); if (!row) return; let ch = false; const nk = Object.assign({}, o);
+      KIT_SYNC.forEach(([sel, f]) => { if (eqv(o[f], l[f])) return; const el = row.querySelector(sel); if (!okEl(el) || el.dataset.utouch || el.value !== plain(o[f])) return; if (put(el, plain(l[f]))) { if (l[f] === undefined) delete nk[f]; else nk[f] = l[f]; ch = true; } });
+      ['retailSource', 'retailPriceAt', 'retailPrev', 'retailCount', 'installedOn', 'morePurchases'].forEach(f => { if (!eqv(o[f], l[f])) { if (l[f] === undefined) delete nk[f]; else nk[f] = l[f]; ch = true; } });
+      if (ch) { kits = kits || sk.slice(); kits[i] = nk; out.push('kit'); } });
+    if (kits) { add.kits = kits; editing = Object.assign({}, editing, { kits }); document.querySelectorAll('#kitList .kit').forEach(kitRowRefresh); if (typeof updateSetTotal === 'function') updateSetTotal(); } }
+  if (Object.keys(add).length) editing = Object.assign({}, editing, add);
+  return out;
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const el = e.target; if (el && el.closest && el.closest('#view') && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.dataset.utouch = '1'; }, true));   // boxes you typed in
+let dirtySeen = { id: '', sig: '' }, dirtyToastAt = 0;
+function dirtyRefresh(t, live) {   // called instead of redrawing the page while it has unsaved changes
+  if (!live || !editing || editing.id !== live.id) return; const strip = o => JSON.stringify(Object.assign({}, o, { updatedAt: null, appVersion: null, createdIso: null, createdAt: null }));
+  const sig = strip(live); if (dirtySeen.id === live.id && dirtySeen.sig === sig) return; const first = dirtySeen.id !== live.id; dirtySeen = { id: live.id, sig };
+  if (first && strip(editing) === sig) return;
+  const ch = liveSync(t, live);
+  const vc = document.getElementById('valueCard'); if (vc && !vc.contains(document.activeElement)) { try { vc.outerHTML = valueCardHtml(t, live); wireValueCard(t, live); if (typeof applyBoxOrder === 'function') applyBoxOrder(); } catch (e) {} }
+  const kg = document.getElementById('kitGallery'); if (kg && t === 'keycaps' && kg.offsetParent) { try { drawKitGallery(live); } catch (e) {} }
+  if (Date.now() - dirtyToastAt > 5000) { dirtyToastAt = Date.now(); toast(`This entry was just updated${ch.length ? ' and the new details are shown' : ''}. Your unsaved changes are still here; Save keeps both.`); }
 }
 /* while a form has unsaved typing, a value change only redraws the value card */
 function swapValueCardIfOnly(t, x) {
@@ -7348,7 +7418,7 @@ function drawKitGallery(s) {
     ${shown.length ? `<div class="kgrid">${shown.map(t => { const i = tiles.indexOf(t); return `<button type="button" class="kg ${t.owned ? 'own' : 'miss'}" data-kg="${i}" title="${t.owned ? 'You own this kit' : 'Not owned · click for details'}">
       <span class="kgimg">${t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="kgnone">${I.keycaps}<span>${t.inList ? 'No picture' : 'Your kit'}</span></span>`}
         <span class="kgbadge">${t.owned ? '✓ Owned' : 'Not owned'}</span>${t.owned ? '' : `<span class="kgwish" role="button" tabindex="0" data-kwish="${esc(t.name)}" title="Add this kit to your wishlist">+ Wishlist</span>`}</span>
-      <span class="kgname">${esc(t.name)}</span><span class="kgsub">${esc([t.price && t.price.replace(/<[^>]+>/g, ''), t.on ? 'On ' + t.on : '', t.mineNot ? 'You marked it not owned' : t.extra ? (kind === 'catalog' ? 'Not in the catalog' : 'Not in your old list') : ''].filter(Boolean).join(' · ')) || '&nbsp;'}</span></button>`; }).join('')}</div>`
+      <span class="kgname">${esc(t.name)}</span><span class="kgsub">${esc([t.kit && retHas(t.kit.retailPrice) ? 'Retail ' + money(Number(t.kit.retailPrice)) : t.price ? 'Group buy ' + t.price.replace(/<[^>]+>/g, '') : '', t.on ? 'On ' + t.on : '', t.mineNot ? 'You marked it not owned' : t.extra ? (kind === 'catalog' ? 'Not in the catalog' : 'Not in your old list') : ''].filter(Boolean).join(' · ')) || '&nbsp;'}</span></button>`; }).join('')}</div>`
     : `<p class="sub">${tiles.length ? 'No kits with this filter.' : 'No kits yet. Add the kits you own on the Kits tab.'}</p>`}
     ${ref ? `<p class="sub" style="margin:12px 0 0;font-size:11px">${tiles.some(t => t.yours) ? 'Pictures: your Keycap Collection photos, then ' : 'Pictures and kit list: '}${esc(GMK_CREDIT)}</p>` : ''}`;
   if (!box.dataset.wired) {
@@ -7418,7 +7488,7 @@ function openKitView(s, t) {
   const onWish = s && t.ck && wishHas(s.name, t.name);
   d.innerHTML = `<div class="card kv-card"><div class="sec-title"><h3>${esc(t.name)} <span class="chip ${t.owned ? 'kvown' : ''}">${t.owned ? '✓ Owned' : 'Not owned'}</span></h3><button class="btn" data-x>✕</button></div>
     ${imgs.length ? `<div class="kvimg"><img id="kvMain" src="${esc(imgs[0])}" alt="" referrerpolicy="no-referrer" title="Click to enlarge and zoom" style="cursor:zoom-in"></div>${imgs.length > 1 ? `<div class="kvthumbs">${imgs.map((u, i) => `<img src="${esc(u)}" data-kvi="${i}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}` : ''}
-    <p class="sub" style="margin:10px 0 0">${[t.price ? 'Group-buy price ' + t.price : '', t.qty ? 'Made: ' + esc(t.qty) : '', t.on ? 'Installed on ' + esc(t.on) : '', t.extra ? 'This kit of yours has no match in the kit list' : '', t.stock ? 'Your stock picture for this kit' : t.yours ? 'Picture from your Keycap Collection app' : ''].filter(Boolean).join(' · ')}</p>
+    <p class="sub" style="margin:10px 0 0">${[t.kit && retHas(t.kit.retailPrice) ? 'Your retail price ' + money(Number(t.kit.retailPrice)) : '', t.price ? 'Group-buy price ' + t.price : '', t.qty ? 'Made: ' + esc(t.qty) : '', t.on ? 'Installed on ' + esc(t.on) : '', t.extra ? 'This kit of yours has no match in the kit list' : '', t.stock ? 'Your stock picture for this kit' : t.yours ? 'Picture from your Keycap Collection app' : ''].filter(Boolean).join(' · ')}</p>
     ${(() => { const refId = document.getElementById('f_gmkRef')?.value || '', ref = refId && gmkSets ? gmkSets.find(x => x.id === refId) : null; if (!ref || !t.owned || !s || !s.id || !t.kit) return '';
       const live = savedKeycaps.find(x => x.id === s.id) || s, cur = (live.kitLinks || {})[kitKey(t.kit.name)] || '';
       return `<div class="fld" style="margin-top:12px"><label for="kvLink">Your kit “${esc(t.kit.name)}” is this catalog kit</label><select class="input" id="kvLink" data-kitname="${esc(t.kit.name)}"><option value="">Match by name (automatic)</option>${ref.kits.map(ck => `<option value="${esc(ck.name)}"${cur === ck.name ? ' selected' : ''}>${esc(ck.name)}</option>`).join('')}<option value="-"${cur === '-' ? ' selected' : ''}>Not in the catalog (counts as an extra kit)</option></select>
@@ -7620,6 +7690,7 @@ async function summaryAction(view, x, type, e) {
   if (e.target.id === 'retCountEdit') { const bx = document.getElementById('retCountBox'); bx.hidden = !bx.hidden; if (!bx.hidden) document.getElementById('retCountIn').focus(); return; }
   if (e.target.id === 'retCountSave') { const n = Math.round(Number(document.getElementById('retCountIn').value)); if (!(n > 0)) { toast('Type how many switches the shop price is for'); return; }
     if (await write({ retailCount: n })) { redraw({ retailCount: n }); toast('Saved'); } return; }
+  if (e.target.id === 'retCountUnknown') { if (await write({ retailCount: 0 })) { redraw({ retailCount: 0 }); toast('Pack size: unknown'); } return; }   // v0.143.0
   const xd = e.target.closest('[data-sumxdel]');
   if (xd) { const list = (latest().summaryExtra || []).filter(r => r.id !== xd.dataset.sumxdel);
     if (await write({ summaryExtra: list.length ? list : firebase.firestore.FieldValue.delete() })) { redraw({ summaryExtra: list }); toast('Row removed'); } return; }
@@ -7844,22 +7915,22 @@ function drawSummary(view, x, type) {
     if (rows.length || extra) secs.push(`<div class="sumsec"><div class="sec-title"><h4>${esc(title)}</h4><button class="lnk" data-goto="${t}">Edit</button></div>
       ${rows.length ? `<dl class="sumdl">${rows.map(r => `<dt class="${r.hid ? 'sumhid' : ''}">${esc(r.k)}</dt><dd class="sumrow${r.hid ? ' sumhid' : ''}" data-sk="${esc(r.key)}"${r.cid ? ` data-sc="${esc(r.cid)}"` : ''}><span class="sumv">${sumDd(r.v, r.kind)}</span><span class="sumacts">${r.cid && !r.hid ? '<button class="lnk" data-sumedit title="Change this value">✎</button>' : ''}<button class="lnk" data-sumhide title="${r.hid ? 'Show on the Summary' : 'Hide from the Summary'}">${r.hid ? 'Unhide' : 'Hide'}</button></span></dd>`).join('')}</dl>` : ''}${extra}</div>`);
   });
-  const links = [];
-  if (type === 'keyboards') {
-    switchesOn(live.id).forEach(({ w, a }) => links.push(['Switches', `${[w.manufacturer, w.name].filter(Boolean).join(' ')} × ${a.count}`, '#/switches/' + w.id]));
-    kitsOn(live.id).forEach(({ s, k, use }) => links.push(['Keycaps', `${s.name} — ${k.name}${kitUseShort(use) ? ' (' + kitUseShort(use) + ')' : ''}`, '#/keycaps/' + s.id]));
+  const links = [], sideOn = k => !vcHidden(type, 'side', k);   // v0.142.0: a row a box beside the Summary already shows is left out (unless that box is hidden)
+  if (type === 'keyboards') { const inst = !sideOn('installed on this board');
+    if (inst) switchesOn(live.id).forEach(({ w, a }) => links.push(['Switches', `${[w.manufacturer, w.name].filter(Boolean).join(' ')} × ${a.count}`, '#/switches/' + w.id]));
+    if (inst) kitsOn(live.id).forEach(({ s, k, use }) => links.push(['Keycaps', `${s.name} — ${k.name}${kitUseShort(use) ? ' (' + kitUseShort(use) + ')' : ''}`, '#/keycaps/' + s.id]));
     savedKeycaps.forEach(s => kitsOf(s).filter(k => k.cameWith === live.id).forEach(k => links.push(['Came with it', `${s.name} — ${k.name}`, '#/keycaps/' + s.id])));   // v0.106.0
-    partsOn(live.id).forEach(({ t, x: p }) => links.push([partRole(t, p), p.name, `#/${t}/${p.id}`]));
-  } else if (type === 'switches') allocsOf(live).forEach(a => { const kb = savedKeyboards.find(b => b.id === a.keyboardId); if (kb) links.push(['Installed on', `${kb.name} × ${a.count}`, '#/keyboards/' + kb.id]); });
+    if (inst) partsOn(live.id).forEach(({ t, x: p }) => links.push([partRole(t, p), p.name, `#/${t}/${p.id}`]));
+  } else if (type === 'switches') { if (!sideOn('installed on')) allocsOf(live).forEach(a => { const kb = savedKeyboards.find(b => b.id === a.keyboardId); if (kb) links.push(['Installed on', `${kb.name} × ${a.count}`, '#/keyboards/' + kb.id]); }); }
   else if (type === 'keycaps') { kitsOf(live).forEach(k => kitBoardsOf(k).forEach(id => { const kb = savedKeyboards.find(b => b.id === id), u = kitUseShort(kitUseOn(k, id)); if (kb) links.push(['Installed on', `${k.name} → ${kb.name}${u ? ' (' + u + ')' : ''}`, '#/keyboards/' + kb.id]); }));
     kitsOf(live).forEach(k => { const kb = k.cameWith && savedKeyboards.find(b => b.id === k.cameWith); if (kb) links.push(['Came with', `${k.name} ← ${kb.name}`, '#/keyboards/' + kb.id]); });   // v0.106.0
     const ref = live.gmkRef && gmkSets && gmkSets.find(r => r.id === live.gmkRef), c = completionOf(live); if (ref) links.push(['GMK catalog', `GMK ${ref.title}${c ? ` · ${c.have}/${c.total} kits` : ''}`, '']); }
-  else if (live.installedOn) { const kb = savedKeyboards.find(b => b.id === live.installedOn); if (kb) links.push(['Installed on', kb.name, '#/keyboards/' + kb.id]); }
+  else if (live.installedOn && !(PART_TYPES[type] && sideOn(type === 'accessories' ? 'used with' : 'installed on'))) { const kb = savedKeyboards.find(b => b.id === live.installedOn); if (kb) links.push(['Installed on', kb.name, '#/keyboards/' + kb.id]); }
   const vals = (live.values || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  if (vals.length) links.push(['Market value', `${money(vals[0].value)} (${fmtDate(vals[0].date)}${vals[0].source ? ', ' + vals[0].source : ''})`, '']);
+  if (vals.length && !(VALUE_TYPES.includes(type) && sideOn('market value'))) links.push(['Market value', `${money(vals[0].value)} (${fmtDate(vals[0].date)}${vals[0].source ? ', ' + vals[0].source : ''})`, '']);
   const linkedHtml = (() => { const rows = links.map(([k, v, h]) => { const key = 'linked|' + k + '|' + v, hid = hidden.includes(key); if (hid) nHidden++; return { k, v, h, key, hid }; }).filter(r => !r.hid || sumShowHidden);
       return rows.length ? `<div class="sumsec"><h4>Linked</h4><dl class="sumdl">${rows.map(r => `<dt class="${r.hid ? 'sumhid' : ''}">${esc(r.k)}</dt><dd class="sumrow${r.hid ? ' sumhid' : ''}" data-sk="${esc(r.key)}"><span class="sumv">${r.h ? `<a class="lnk" href="${r.h}">${esc(r.v)}</a>` : esc(r.v)}</span><span class="sumacts"><button class="lnk" data-sumhide title="${r.hid ? 'Show on the Summary' : 'Hide from the Summary'}">${r.hid ? 'Unhide' : 'Hide'}</button></span></dd>`).join('')}</dl></div>` : ''; })();
-  { let rdl = ''; if (type === 'switches' && live.retailPrice != null) { const sr = switchRetail(live); rdl = `<dl class="sumdl"><dt>Shop price</dt><dd><span class="sumv">${money(live.retailPrice)}${sr.count ? ` for ${sr.count} switches` : ' <span class="sub">(how many switches is that?)</span>'}${(() => { const ch = ((live.alsoAvailable || {}).groups || []).filter(g => g.chosen).map(g => g.chosen); return ch.length ? ` · ${esc(ch.join(', '))}` : ''; })()} <span class="sub">(${esc(live.retailSource || 'shop')}${live.retailPriceAt ? ', ' + esc(fmtDate(live.retailPriceAt)) : ''})</span> <button class="lnk" type="button" id="retCountEdit" title="How many switches the shop's price is for">change</button><span id="retCountBox" hidden> <input class="input" id="retCountIn" type="number" min="1" step="1" style="width:90px;display:inline-block" value="${sr.count || ''}"> <button class="btn" type="button" id="retCountSave">Save</button></span></span></dd></dl>`; }
+  { let rdl = ''; if (type === 'switches' && live.retailPrice != null) { const sr = switchRetail(live); rdl = `<dl class="sumdl"><dt>Shop price</dt><dd><span class="sumv">${money(live.retailPrice)}${sr.count ? ` for ${sr.count} switches` : ' <span class="sub">(pack size unknown)</span>'}${(() => { const ch = ((live.alsoAvailable || {}).groups || []).filter(g => g.chosen).map(g => g.chosen); return ch.length ? ` · ${esc(ch.join(', '))}` : ''; })()} <span class="sub">(${esc(live.retailSource || 'shop')}${live.retailPriceAt ? ', ' + esc(fmtDate(live.retailPriceAt)) : ''})</span> <button class="lnk" type="button" id="retCountEdit" title="How many switches the shop's price is for">${sr.count ? 'change pack size' : 'set pack size'}</button><span id="retCountBox" hidden> <input class="input" id="retCountIn" type="number" min="1" step="1" style="width:90px;display:inline-block" placeholder="e.g. 35" aria-label="Pack size: switches the shop price covers" value="${sr.count || ''}"> <button class="btn" type="button" id="retCountSave">Save</button>${sr.count ? ' <button class="btn" type="button" id="retCountUnknown" title="Forget the pack size">Unknown</button>' : ''}</span></span></dd></dl>`; }
     const cs = paidRetailHtml(type, live, rdl); if (cs) secs.splice(Math.min(1, secs.length), 0, cs); }
   if ((live.alsoAvailable && ((live.alsoAvailable.groups || []).length || (live.alsoAvailable.layouts || []).length)) || avSiblings(type, live).length) secs.push(`<div class="sumsec" id="sumAvail"><div class="sec-title"><h4>Also available in</h4></div>${availHtml(live, type)}</div>`);
   if (type !== 'keyboards' && live.included) secs.push(`<div class="sumsec" id="sumIncluded"><h4>Included with the kit</h4><ul class="incl">${String(live.included).split('\n').filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`);
@@ -9130,7 +9201,13 @@ function useCardHtml() {
     <div class="use-tools"><div class="seg" role="group" aria-label="Category">${tabs.map(([v, t]) => `<button type="button" data-use-tab="${v}" class="${v === useState.tab ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div class="seg" role="group" aria-label="Show">${modes.map(([v, t]) => `<button type="button" data-use-mode="${v}" class="${v === useState.mode ? 'on' : ''}">${t}</button>`).join('')}</div>
       <input class="input" id="useQ" type="search" placeholder="Search name or where it is installed" aria-label="Search in use list" value="${esc(useState.q)}"></div>
-    <div id="useBody">${useListHtml()}</div></div>`;
+    ${useStatusHtml()}<div id="useBody">${useListHtml()}</div></div>`;
+}
+function useStatusHtml() {   // v0.142.0: Board status lives here now
+  const real = allKeyboards().filter(k => !k.isSample); if (!real.length) return ''; const st = { built: 0, partly: 0, empty: 0 }; real.forEach(k => st[buildState(k)]++);
+  const sf = {}; real.forEach(k => { const v = k.status || 'Not set'; sf[v] = (sf[v] || 0) + 1; });
+  return `<div class="use-status"><span class="sub" style="margin:0">Boards:</span><span class="chip">✓ Built ${st.built}</span><span class="chip">◐ Partly built ${st.partly}</span><span class="chip">○ Nothing installed ${st.empty}</span>
+    <span class="sub" style="margin:0 0 0 8px">Status field:</span>${Object.entries(sf).sort((a, b) => b[1] - a[1]).map(([v, c]) => `<span class="chip">${esc(v)} · ${c}</span>`).join('')}</div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-use-tab],[data-use-mode]'); if (!b) return; if (b.dataset.useTab) useState.tab = b.dataset.useTab; else useState.mode = b.dataset.useMode; const c = document.getElementById('useCard'); if (c) c.outerHTML = useCardHtml(); });
 document.addEventListener('input', e => { if (e.target.id !== 'useQ') return; useState.q = e.target.value; const b = document.getElementById('useBody'); if (b) b.innerHTML = useListHtml(); });
@@ -10052,7 +10129,8 @@ function paidRetailHtml(type, x, retailDl) {
 }
 function switchRetail(x) {   // the shop's price is for a pack (or several): how many switches it covers, and how that compares with what you paid
   let count = Number(x.retailCount) || 0, from = 'saved';
-  if (!count) { const t = String(x.shopText || ''), m = /pack size:\s*(\d{1,4})/i.exec(t) || /(\d{1,4})\s+switch(?:es)?\s+(?:per|in each|in every|in a)\s+(?:order|pack|bag)/i.exec(t) || /(?:pack|bag|set) of\s*(\d{1,4})/i.exec(t) || /(\d{1,4})\s*(?:pcs|pieces|switches)\s*(?:\/|per)\s*(?:pack|bag)/i.exec(t) || /\b(\d{1,4})[- ]?(?:pack|pcs)\b/i.exec(t); if (m) { count = Number(m[1]); from = 'text'; } }
+  if (!count && x.retailCount === 0) from = 'unknown';   // v0.143.0: you set it to unknown
+  else if (!count) { const t = String(x.shopText || ''), m = /pack size:\s*(\d{1,4})/i.exec(t) || /(\d{1,4})\s+switch(?:es)?\s+(?:per|in each|in every|in a)\s+(?:order|pack|bag)/i.exec(t) || /(?:pack|bag|set) of\s*(\d{1,4})/i.exec(t) || /(\d{1,4})\s*(?:pcs|pieces|switches)\s*(?:\/|per)\s*(?:pack|bag)/i.exec(t) || /\b(\d{1,4})[- ]?(?:pack|pcs)\b/i.exec(t); if (m) { count = Number(m[1]); from = 'text'; } }
   const out = { price: Number(x.retailPrice), count, from, each: count ? Number(x.retailPrice) / count : null, cmp: '' };
   const n = Number(x.totalCount) || 0, paid = x.price === '' || x.price == null ? null : paidPreTax(x);
   if (out.each != null && n > 0) { const atRetail = Math.round(out.each * n * 100) / 100; out.cmp = `Your ${n} at retail: ${money(atRetail)}`;
