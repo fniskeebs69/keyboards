@@ -889,7 +889,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ===================== App constants ===================== */
-const APP_VERSION = 'v0.146.0';
+const APP_VERSION = 'v0.147.0';
 (function takeSharedLink() {   // a page shared to the app from the phone's share sheet arrives as ?url= / ?text=
   try { const q = new URLSearchParams(location.search), raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' '), m = /https?:\/\/[^\s"'<>]+/i.exec(raw);
     if (m) { sessionStorage.setItem('kbc_link', m[0]); history.replaceState(null, '', location.pathname + '#/import/link'); } } catch (e) {}
@@ -2392,10 +2392,10 @@ function listFilterHtml(t) {
   return `<select class="select" data-listfilter="${t}" aria-label="Filter" title="Filter">${o('', 'Filter: all')}${o('fav', '★ Favorites')}
     ${doneUi() ? `<optgroup label="Work">${o('todo', `Not done yet (${its.length - nd})`)}${o('done', `Done (${nd})`)}${o('done7', 'Done in the last 7 days')}${o('queue', `My work queue (${nq})`)}</optgroup>` : ''}
     <optgroup label="Last modified">${o('mod7', 'Changed in the last 7 days')}${o('mod30', 'Changed in the last 30 days')}${o('old30', 'Not changed for 30+ days')}</optgroup>
-    <optgroup label="Needs attention">${Object.entries(NEED).map(([k, [ic, lbl]]) => o('need:' + k, `${ic} ${lbl} (${its.filter(needPred(k)(t)).length})`)).join('')}</optgroup>
+    <optgroup label="Needs attention">${needFor(t).map(([k, [ic, lbl]]) => o('need:' + k, `${ic} ${lbl} (${its.filter(needPred(k)(t)).length})`)).join('')}</optgroup>
     ${t === 'accessories' ? (() => { const cs = new Map(); its.forEach(x => { const c = x.category || '(none)'; if (!cs.has(c)) cs.set(c, { n: 0, subs: new Map() }); const e = cs.get(c); e.n++; if (x.subCategory) e.subs.set(x.subCategory, (e.subs.get(x.subCategory) || 0) + 1); });
       return `<optgroup label="Category">${[...cs.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([c, e]) => o('cat:' + c, `${c} (${e.n})`) + [...e.subs.entries()].sort().map(([sc, n]) => o('sub:' + c + '|' + sc, `   ${c} › ${sc} (${n})`)).join('')).join('')}</optgroup>`; })() : ''}
-    ${t === 'keycaps' ? `<optgroup label="Keycaps">${o('kc:incomplete', 'Missing kits')}${savedKeycaps.some(x => { const c = completionOf(x); return c && c.check.length; }) ? o('kc:kitcheck', '⚠ Kit names to check') : ''}${[...new Set(savedKeycaps.map(x => x.profile).filter(Boolean))].sort().map(p2 => o('kc:profile:' + p2, 'Profile: ' + p2)).join('')}</optgroup>` : ''}</select>
+    ${t === 'keycaps' ? `<optgroup label="Keycaps">${(() => { const n = its.filter(x => ownedKits(x).length).length; return o('kc:owned', `Owned (${n})`) + o('kc:notowned', `Not owned (${its.length - n})`); })()}${o('kc:incomplete', 'Missing kits')}${savedKeycaps.some(x => { const c = completionOf(x); return c && c.check.length; }) ? o('kc:kitcheck', '⚠ Kit names to check') : ''}${[...new Set(savedKeycaps.map(x => x.profile).filter(Boolean))].sort().map(p2 => o('kc:profile:' + p2, 'Profile: ' + p2)).join('')}</optgroup>` : ''}</select>
     <select class="select" data-workmenu="${t}"${doneUi() ? '' : ' hidden'} aria-label="Work list actions" title="Done marks and work queue"><option value="">Work…</option><option value="finish"${nq ? '' : ' disabled'}>Finish my queue: mark all ${nq} done</option><option value="clearq"${nq ? '' : ' disabled'}>Empty my queue (no done marks)</option><option value="reset"${nd ? '' : ' disabled'}>Reset: clear all ${nd} done marks</option></select>`;
 }
 function finishList(t, list) {
@@ -3251,7 +3251,7 @@ const HELP = [
   { id: 'shortcuts', t: 'Keyboard shortcuts', g: 'Getting around', k: 'shortcut keys hotkey keyboard ctrl save quick jump',
     s: ['/ jumps to search, N starts a new item on a list page, Ctrl+S saves, Esc closes a box or leaves select mode.', 'G then D / K / S / C jumps to Dashboard, Keyboards, Switches, Keycaps.', 'Press ? (Shift + /) for the full list.'], go: '' },
   { id: 'filter', t: 'Sort, filter, card size and list view', g: 'Getting around', ctx: ['keyboards', 'switches', 'keycaps', 'accessories', 'pcbs', 'deskmats', 'artisans', 'switchparts'], k: 'sort filter order newest last modified favorites view gallery list card size big small tiny pictures only colors squares how many arrows next picture back scroll where i was star profile',
-    s: ['On every list, next to Add or modify: View ▾ (Gallery or List, card size, colors per card; keycaps also Main picture), Sort, Filter, Select, and More ▾ (Share as image, Stats, Work…).', 'Sort (newest, name, last modified, longest untouched…) and Filter (favorites, work, last modified; keycaps also missing kits and profiles; accessories also each category › sub-category).', 'The two buttons next to them switch between gallery cards and a list.', 'On a computer the size menu sets the cards: Tiny to Extra large, Wide pictures, or Pictures only. Each list remembers its own settings on this device.', 'Keycaps and Keyboards: the colors menu (default "3 colors") sets how many color squares each gallery card shows, from none to all; "+N" says how many more. List view and the item\'s page always show every color, the page right beside the name.', 'On Medium cards and bigger, point at a card\'s picture: ‹ › step through its pictures (keycaps: every kit picture, yours first; others: display, stock and shop pictures) without opening it.', 'The profile or type chip and the ★ sit at the bottom of each card, so the picture is clear.', 'Back from an item (the link at the top, or the browser\'s back) returns to the list you came from, Keycaps › GMK too, at the spot where you were; the card you opened is outlined for a moment.'], go: '#/keycaps' },
+    s: ['On every list, next to Add or modify: View ▾ (Gallery or List, card size, colors per card; keycaps also Main picture), Sort, Filter, Select, and More ▾ (Share as image, Stats, Work…).', 'Sort (newest, name, last modified, longest untouched…) and Filter (favorites, work, last modified, Needs attention; keycaps also Owned / Not owned, missing kits and profiles; accessories also each category › sub-category).', 'Keycaps → Filter → Owned: sets with at least one kit you own; Not owned: sets where no kit is owned. Needs attention → No colors: sets with nothing on their Colors tab.', 'A keycap set with no kit owned shows its card in black and white with "Not owned" (in color while you point at it), the same as a base you don\'t own.', 'The two buttons next to them switch between gallery cards and a list.', 'On a computer the size menu sets the cards: Tiny to Extra large, Wide pictures, or Pictures only. Each list remembers its own settings on this device.', 'Keycaps and Keyboards: the colors menu (default "3 colors") sets how many color squares each gallery card shows, from none to all; "+N" says how many more. List view and the item\'s page always show every color, the page right beside the name.', 'On Medium cards and bigger, point at a card\'s picture: ‹ › step through its pictures (keycaps: every kit picture, yours first; others: display, stock and shop pictures) without opening it.', 'The profile or type chip and the ★ sit at the bottom of each card, so the picture is clear.', 'Back from an item (the link at the top, or the browser\'s back) returns to the list you came from, Keycaps › GMK too, at the spot where you were; the card you opened is outlined for a moment.'], go: '#/keycaps' },
   { id: 'work', t: 'Done marks and the work queue', g: 'Getting around', k: 'hide show setting off done tick finished todo to do queue work progress checklist review mark',
     s: ['Every card has a Done tick; on an item page it is Tools ▾ → "Mark done".', 'Select several items → "Add to work queue". More ▾ → Work… on a list has "Finish my queue", "Empty my queue" and "Reset: clear all done marks".', 'Filter → Work shows Not done yet, Done, Done in the last 7 days or My work queue.', 'Not using them? Settings → "Done marks and work queue" → untick "Show done marks and the work queue" (your marks are kept; tick it again to bring them back).'], go: '#/keyboards' },
   { id: 'bulk', t: 'Select several items and change them together', g: 'Getting around', k: 'select bulk many several multiple all at once edit fields favorite location delete batch',
@@ -3658,7 +3658,9 @@ const monthLbl = ym => { const [y, m] = ym.split('-').map(Number); return new Da
 
 /* ---- Needs attention (also list filters: Filter → Needs attention) ---- */
 const NEED = { pic: ['📷', 'No picture', (t, x) => !coverSrcOf(t, x)], price: ['💲', 'No price paid', (t, x) => !(paidFor(t, x) > 0) && !/gift|free|trade/i.test([].concat(x.acquisition || []).map(a => typeof a === 'string' ? a : a && (a.type || a.how || '')).join(' '))],
-  retail: ['🏷', 'No retail price', (t, x) => retailForValue(t, x).v == null], receipt: ['🧾', 'No receipt copy', (t, x, rk) => !rk.has(t + ':' + x.id)] };
+  retail: ['🏷', 'No retail price', (t, x) => retailForValue(t, x).v == null], receipt: ['🧾', 'No receipt copy', (t, x, rk) => !rk.has(t + ':' + x.id)],
+  colors: ['🎨', 'No colors', (t, x) => t === 'keycaps' && !paletteOf(x).length, ['keycaps']] };   // v0.147.0: keycap sets with nothing on their Colors tab
+const needFor = t => Object.entries(NEED).filter(([, v]) => !v[3] || v[3].includes(t));
 const needKeys = () => new Set(savedReceipts.flatMap(r => r.refKeys || []));
 function needPred(k) { const f = NEED[k] && NEED[k][2]; if (!f) return null; const rk = k === 'receipt' ? needKeys() : null; return t => x => !x.isSample && f(t, x, rk); }
 function needHtml() {
@@ -5100,16 +5102,16 @@ function drawKeycapResults() {
     const nCards = cards.length;
     if (nCards !== list.length) document.getElementById('kcCount').textContent += ` · shown as ${nCards} cards (each base on its own)`;
     box.innerHTML = `${anySplit ? `<label class="check" style="display:inline-flex;gap:8px;align-items:center;margin:0 0 10px" title="Sets you ticked &quot;Show each base as its own card&quot; on show one card per base kit. Untick to show every set as one card."><input type="checkbox" id="kcSplit"${kcSplitOn ? ' checked' : ''}> Show each base as its own card</label>` : ''}<div class="gallery">${cards.map(({ s, k, i, n }) => `
-      <a class="kcard${k && !k.owned ? ' baseno' : ''}" href="#/keycaps/${esc(s.id)}${k ? '/base/' + encodeURIComponent(baseKey(k)) : ''}">
+      <a class="kcard${(k && !k.owned) || (!k && kitsOf(s).length && !ownedKits(s).length) ? ' baseno' : ''}" href="#/keycaps/${esc(s.id)}${k ? '/base/' + encodeURIComponent(baseKey(k)) : ''}">
         <div class="ph">${kcCardImg(s, k) || (I.keycaps.replace('<svg', '<svg class="big"') + '<span class="nophoto">No photo yet</span>')}
-          ${s.profile ? `<span class="badge chip">${esc(s.profile)}</span>` : ''}${k && !k.owned ? '<span class="basenotown">Not owned</span>' : ''}
+          ${s.profile ? `<span class="badge chip">${esc(s.profile)}</span>` : ''}${(k && !k.owned) || (!k && kitsOf(s).length && !ownedKits(s).length) ? '<span class="basenotown">Not owned</span>' : ''}
           <button class="fav${s.isFavorite ? ' on' : ''}" data-fav="${esc(s.id)}" aria-label="${s.isFavorite ? 'Remove from' : 'Add to'} favorites">${s.isFavorite ? I.starFill : I.star}</button></div>
         <div class="meta"><b>${esc(s.name)}${k ? `: ${esc(baseLabel(k))}` : ''}</b><span>${k ? esc([s.manufacturer, `Base ${i + 1} of ${n}${k.owned ? '' : ' · not owned'}`, (() => { const bk = new Set(splitBasesOf(s).map(baseKey)), sh = ownedKits(s).filter(x => !bk.has(kitKey(x.name))).length; return sh ? `+ ${sh} shared kit${sh === 1 ? '' : 's'}` : ''; })()].filter(Boolean).join(' · ')) : esc(sub(s))}</span>${completionHtml(s)}${paletteStripHtml(s)}</div></a>`).join('')}</div>`;
     const sp = document.getElementById('kcSplit'); if (sp) sp.onchange = () => { kcSplitOn = sp.checked; lsSet('kbc_kc_splitbases', kcSplitOn ? '1' : '0'); drawKeycapResults(); };
   } else {
     box.innerHTML = `<table class="list"><thead><tr><th style="width:44px"></th><th>Set</th><th>Maker</th><th>Profile</th><th style="text-align:right">Kits</th><th>Completion</th><th>Latest purchase</th></tr></thead><tbody>${list.map(s => `
       <tr class="row" data-href="#/keycaps/${esc(s.id)}"><td><button class="fav${s.isFavorite ? ' on' : ''}" style="position:static;width:28px;height:28px" data-fav="${esc(s.id)}" aria-label="Favorite">${s.isFavorite ? I.starFill : I.star}</button></td>
-      <td><b>${esc(s.name)}</b>${splitBasesOf(s).length ? `<div class="sub" style="font-size:12px">Bases: ${esc(splitBasesOf(s).map(b => baseLabel(b) + (b.owned ? '' : ' (not owned)')).join(' · '))}</div>` : ''}${paletteStripHtml(s)}</td><td>${esc(s.manufacturer || '')}</td><td>${esc(s.profile || '')}</td><td style="text-align:right">${kitsOf(s).length}</td><td>${completionHtml(s) || '<span style="color:var(--text-3)">—</span>'}</td><td>${esc(fmtDate(s._date)) || '<span style="color:var(--text-3)">—</span>'}</td></tr>`).join('')}</tbody></table>`;
+      <td><b>${esc(s.name)}</b>${kitsOf(s).length && !ownedKits(s).length ? ' <span class="sub">(not owned)</span>' : ''}${splitBasesOf(s).length ? `<div class="sub" style="font-size:12px">Bases: ${esc(splitBasesOf(s).map(b => baseLabel(b) + (b.owned ? '' : ' (not owned)')).join(' · '))}</div>` : ''}${paletteStripHtml(s)}</td><td>${esc(s.manufacturer || '')}</td><td>${esc(s.profile || '')}</td><td style="text-align:right">${kitsOf(s).length}</td><td>${completionHtml(s) || '<span style="color:var(--text-3)">—</span>'}</td><td>${esc(fmtDate(s._date)) || '<span style="color:var(--text-3)">—</span>'}</td></tr>`).join('')}</tbody></table>`;
   }
   box.onclick = async e => {
     const f = e.target.closest('[data-fav]');
@@ -8261,7 +8263,7 @@ function wireShareList(page, title, toItem) { const b = document.getElementById(
 /* ===================== Step 9.3: keycap extras from the Keycap Collection app =====================
    Completion = catalog kits you own / all kits in the linked GMK catalog set (only for linked sets).
    Kit names are compared loosely ("Novelty Kit" = "Novelties", "Neo-Tokyo Base Kit" = "Neo Tokyo"). */
-let kcChip = '';   // '' | 'fav' | 'incomplete' | 'profile:<name>'
+let kcChip = '';   // '' | 'fav' | 'owned' | 'notowned' | 'incomplete' | 'kitcheck' | 'profile:<name>'
 function kitKey(t) { return gmkNorm(t).replace(/kits?$/, '').replace(/ies$/, 'y').replace(/s$/, ''); }
 function kitMatch(a, b) { const x = kitKey(a), y = kitKey(b); return !!x && !!y && (x === y || (Math.min(x.length, y.length) >= 3 && (x.includes(y) || y.includes(x))) || (/^\d{2}$/.test(y) && x.startsWith(y)) || (/^\d{2}$/.test(x) && y.startsWith(x))); }   // v0.101.0: a 2-digit layout kit ("65%") matches "65% Base Kit"
 /* One owned kit counts for one catalog kit: exact names first, then loose matches, closest length first.
@@ -8290,12 +8292,14 @@ function completionHtml(s) { const c = completionOf(s); return c ? `<span class=
 function kcChipsHtml() {
   const profiles = [...new Set(savedKeycaps.map(s => s.profile).filter(Boolean))].sort();
   const chip = (v, t) => `<button class="pchip${kcChip === v ? ' on' : ''}" data-kchip="${esc(v)}">${t}</button>`;
-  return `<div class="pchips" id="kcChips">${chip('', 'All')}${chip('fav', '★ Favorites')}${chip('incomplete', 'Missing kits')}${(() => { const n = savedKeycaps.filter(x => { const c = completionOf(x); return c && c.check.length; }).length; return n ? chip('kitcheck', `⚠ Kit names to check (${n})`) : ''; })()}${profiles.map(p => chip('profile:' + p, esc(p))).join('')}</div>`;
+  return `<div class="pchips" id="kcChips">${chip('', 'All')}${chip('fav', '★ Favorites')}${chip('owned', 'Owned')}${chip('notowned', 'Not owned')}${chip('incomplete', 'Missing kits')}${(() => { const n = savedKeycaps.filter(x => { const c = completionOf(x); return c && c.check.length; }).length; return n ? chip('kitcheck', `⚠ Kit names to check (${n})`) : ''; })()}${profiles.map(p => chip('profile:' + p, esc(p))).join('')}</div>`;
 }
 function kcChipOk(s) {
   if (!kcChip) return true; if (kcChip === 'fav') return !!s.isFavorite;
   if (kcChip === 'incomplete') { const c = completionOf(s); return !!c && c.pct < 100; }
   if (kcChip === 'kitcheck') { const c = completionOf(s); return !!c && c.check.length > 0; }
+  if (kcChip === 'owned') return ownedKits(s).length > 0;   // v0.147.0: at least one kit owned
+  if (kcChip === 'notowned') return !ownedKits(s).length;   // v0.147.0: no kit owned
   return s.profile === kcChip.slice(8);
 }
 function wishHas(setName, kitName) { const nm = t => gmkNorm(t || '').replace(/^gmk/, ''); return savedWish.some(w => w.status !== 'bought' && nm(w.name) === nm(setName) && kitMatch(w.version || '', kitName)); }
